@@ -84,7 +84,38 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
+        ],
+        "start": [
+            "Composer\\Config::disableProcessTimeout",
+            "symfony serve"
+        ],
+        "test:phpcs": "php-cs-fixer check --diff",
+        "fix:phpcs": "php-cs-fixer fix",
+        "test:phpstan": "phpstan analyse",
+        "test:twigcs": "twig-cs-fixer lint templates",
+        "fix:twigcs": "twig-cs-fixer lint --fix templates",
+        "test:yaml": "php bin/console lint:yaml config",
+        "test": [
+            "@test:phpcs",
+            "@test:phpstan",
+            "@test:twigcs",
+            "@test:yaml"
+        ],
+        "fix": [
+            "@fix:phpcs",
+            "@fix:twigcs"
         ]
+    },
+    "scripts-descriptions": {
+        "start": "Lance le serveur web de développement Symfony",
+        "test:phpcs": "Vérifie le style du code PHP avec PHP CS Fixer",
+        "fix:phpcs": "Corrige le style du code PHP avec PHP CS Fixer",
+        "test:phpstan": "Analyse statique du code PHP avec PHPStan",
+        "test:twigcs": "Vérifie le style des templates Twig avec Twig CS Fixer",
+        "fix:twigcs": "Corrige le style des templates Twig avec Twig CS Fixer",
+        "test:yaml": "Vérifie la syntaxe des fichiers YAML du dossier config",
+        "test": "Lance tous les contrôles de qualité",
+        "fix": "Lance toutes les corrections automatiques de style"
     },
     "conflict": {
         "symfony/symfony": "*"
