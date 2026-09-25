@@ -5,7 +5,11 @@ services:
       - "5432:5432"
   ###< doctrine/doctrine-bundle ###
 
-###> symfony/mailer ###
+  adminer:
+    ports:
+      - "7080:8080"
+
+  ###> symfony/mailer ###
   mailer:
     image: axllent/mailpit
     ports:
