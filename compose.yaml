@@ -20,6 +20,7 @@ services:
 ###< doctrine/doctrine-bundle ###
 
 volumes:
-###> doctrine/doctrine-bundle ###
+  ###> doctrine/doctrine-bundle ###
   database_data:
+    name: ${USER:-app}_database_data
 ###< doctrine/doctrine-bundle ###
