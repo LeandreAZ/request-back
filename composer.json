@@ -1,4 +1,6 @@
 {
+    "name": "contributor/sae5-01-back",
+    "description": "Application de chasses au trésor Re'Quest, partie back-end et API",
     "type": "project",
     "license": "proprietary",
     "minimum-stability": "stable",
@@ -20,9 +22,6 @@
             "name": "Paul Tixier"
         }
     ],
-    "name": "contributor/sae5-01-back",
-    "description": "Application de chasses au trésor Re'Quest, partie back-end et API",
-    "type": "project",
     "require": {
         "php": ">=8.4",
         "ext-ctype": "*",
@@ -63,6 +62,19 @@
         "symfony/yaml": "7.4.*",
         "twig/extra-bundle": "^2.12|^3.0",
         "twig/twig": "^2.12|^3.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpro/grumphp": "^2.23",
+        "phpstan/phpstan": "^2.2",
+        "phpunit/phpunit": "^13.3",
+        "symfony/browser-kit": "7.4.*",
+        "symfony/css-selector": "7.4.*",
+        "symfony/debug-bundle": "7.4.*",
+        "symfony/maker-bundle": "^1.0",
+        "symfony/stopwatch": "7.4.*",
+        "symfony/web-profiler-bundle": "7.4.*",
+        "vincentlanglet/twig-cs-fixer": "^4.1"
     },
     "config": {
         "allow-plugins": {
@@ -110,12 +122,18 @@
             "Composer\\Config::disableProcessTimeout",
             "symfony serve"
         ],
+        "db:reset": [
+            "symfony console doctrine:database:drop --force --if-exists",
+            "symfony console doctrine:database:create",
+            "symfony console doctrine:migrations:migrate --no-interaction",
+            "symfony console doctrine:fixtures:load --no-interaction"
+        ],
         "test:phpcs": "php-cs-fixer check --diff",
         "fix:phpcs": "php-cs-fixer fix",
         "test:phpstan": "phpstan analyse",
         "test:twigcs": "twig-cs-fixer lint templates",
-        "fix:twigcs": "twig-cs-fixer lint --fix templates",
         "test:yaml": "php bin/console lint:yaml config",
+        "fix:twigcs": "twig-cs-fixer lint --fix templates",
         "test": [
             "@test:phpcs",
             "@test:phpstan",
@@ -129,6 +147,7 @@
     },
     "scripts-descriptions": {
         "start": "Lance le serveur web de développement Symfony",
+        "db:reset": "Recrée la base de données et recharge le jeu d'essai",
         "test:phpcs": "Vérifie le style du code PHP avec PHP CS Fixer",
         "fix:phpcs": "Corrige le style du code PHP avec PHP CS Fixer",
         "test:phpstan": "Analyse statique du code PHP avec PHPStan",
@@ -146,20 +165,5 @@
             "allow-contrib": false,
             "require": "7.4.*"
         }
-    },
-    "require-dev": {
-        "doctrine/doctrine-fixtures-bundle": "^4.3",
-        "friendsofphp/php-cs-fixer": "^3.95",
-        "phpro/grumphp": "^2.23",
-        "phpstan/phpstan": "^2.2",
-        "phpunit/phpunit": "^13.3",
-        "symfony/browser-kit": "7.4.*",
-        "symfony/css-selector": "7.4.*",
-        "symfony/debug-bundle": "7.4.*",
-        "symfony/maker-bundle": "^1.0",
-        "symfony/stopwatch": "7.4.*",
-        "symfony/web-profiler-bundle": "7.4.*",
-        "vincentlanglet/twig-cs-fixer": "^4.1",
-        "zenstruck/foundry": "^2.13"
     }
 }
