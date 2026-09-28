@@ -4,11 +4,13 @@
     --request-cream: #fbf6ec;
     --request-chocolate: #2a2016;
 
+    --font-title: "Potta One", cursive;
+    --font-text: "Sour Gummy", sans-serif;
+
     --bs-primary: var(--request-cream);
     --bs-secondary: var(--request-chocolate);
     --bs-dark: var(--request-dark-purple);
 }
-
 
 /* NAVBAR */
 
@@ -29,6 +31,7 @@
 /* Logo */
 
 .request-logo {
+    font-family: var(--font-title);
     color: var(--request-cream) !important;
 
     font-size: 20px;
@@ -45,6 +48,7 @@
 /* Liens */
 
 .request-link {
+    font-family: var(--font-text);
     color: var(--request-cream) !important;
 
     font-size: 16px;
