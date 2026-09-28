@@ -5,6 +5,8 @@ namespace App\Entity;
 use App\Enum\RiddleDifficulty;
 use App\Enum\RiddleType;
 use App\Repository\RiddleRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -49,6 +51,17 @@ class Riddle
     #[ORM\ManyToOne(inversedBy: 'riddles')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Hunt $hunt = null;
+
+    /**
+     * @var Collection<int, Choice>
+     */
+    #[ORM\OneToMany(targetEntity: Choice::class, mappedBy: 'riddleId', orphanRemoval: true)]
+    private Collection $choices;
+
+    public function __construct()
+    {
+        $this->choices = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -183,6 +196,36 @@ class Riddle
     public function setHunt(?Hunt $hunt): static
     {
         $this->hunt = $hunt;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Choice>
+     */
+    public function getChoices(): Collection
+    {
+        return $this->choices;
+    }
+
+    public function addChoice(Choice $choice): static
+    {
+        if (!$this->choices->contains($choice)) {
+            $this->choices->add($choice);
+            $choice->setRiddleId($this);
+        }
+
+        return $this;
+    }
+
+    public function removeChoice(Choice $choice): static
+    {
+        if ($this->choices->removeElement($choice)) {
+            // set the owning side to null (unless already changed)
+            if ($choice->getRiddleId() === $this) {
+                $choice->setRiddleId(null);
+            }
+        }
 
         return $this;
     }
