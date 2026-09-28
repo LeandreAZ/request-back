@@ -5,6 +5,6 @@ namespace App\Enum;
 enum RiddleDifficulty: string
 {
     case EASY = 'easy';
-    case MEDIUM = 'medium';
+    case intermediate = 'intermediate';
     case HARD = 'hard';
 }
