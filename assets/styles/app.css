@@ -1,3 +1,10 @@
-body {
-    background-color: skyblue;
+:root {
+    --request-gold: #c9a227;
+    --request-dark-purple: #7b2d42;
+    --request-cream: #fbf6ec;
+    --request-chocolate: #2a2016;
+
+    --bs-primary: var(--request-cream);
+    --bs-secondary: var(--request-chocolate);
+    --bs-dark: var(--request-dark-purple);
 }
