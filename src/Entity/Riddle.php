@@ -46,6 +46,10 @@ class Riddle
     #[ORM\Column(enumType: RiddleDifficulty::class)]
     private ?RiddleDifficulty $difficulty = null;
 
+    #[ORM\ManyToOne(inversedBy: 'riddles')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Hunt $hunt = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -167,6 +171,18 @@ class Riddle
     public function setDifficulty(RiddleDifficulty $difficulty): static
     {
         $this->difficulty = $difficulty;
+
+        return $this;
+    }
+
+    public function getHunt(): ?Hunt
+    {
+        return $this->hunt;
+    }
+
+    public function setHunt(?Hunt $hunt): static
+    {
+        $this->hunt = $hunt;
 
         return $this;
     }
