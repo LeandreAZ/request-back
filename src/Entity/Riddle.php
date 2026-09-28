@@ -1,0 +1,173 @@
+<?php
+
+namespace App\Entity;
+
+use App\Enum\RiddleDifficulty;
+use App\Enum\RiddleType;
+use App\Repository\RiddleRepository;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: RiddleRepository::class)]
+class Riddle
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(enumType: RiddleType::class)]
+    private ?RiddleType $type = null;
+
+    #[ORM\Column(length: 50)]
+    private ?string $title = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $locationImage = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $locationText = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $solution = null;
+
+    #[ORM\Column]
+    private ?int $riddleOrder = null;
+
+    #[ORM\Column(type: Types::DECIMAL, precision: 9, scale: 6, nullable: true)]
+    private ?string $longitude = null;
+
+    #[ORM\Column(type: Types::DECIMAL, precision: 9, scale: 6, nullable: true)]
+    private ?string $latitude = null;
+
+    #[ORM\Column]
+    private ?int $malus = null;
+
+    #[ORM\Column(enumType: RiddleDifficulty::class)]
+    private ?RiddleDifficulty $difficulty = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getType(): ?RiddleType
+    {
+        return $this->type;
+    }
+
+    public function setType(RiddleType $type): static
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    public function setTitle(string $title): static
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    public function getLocationImage(): ?string
+    {
+        return $this->locationImage;
+    }
+
+    public function setLocationImage(?string $locationImage): static
+    {
+        $this->locationImage = $locationImage;
+
+        return $this;
+    }
+
+    public function getLocationText(): ?string
+    {
+        return $this->locationText;
+    }
+
+    public function setLocationText(?string $locationText): static
+    {
+        $this->locationText = $locationText;
+
+        return $this;
+    }
+
+    public function getSolution(): ?string
+    {
+        return $this->solution;
+    }
+
+    public function setSolution(?string $solution): static
+    {
+        $this->solution = $solution;
+
+        return $this;
+    }
+
+    public function getRiddleOrder(): ?int
+    {
+        return $this->riddleOrder;
+    }
+
+    public function setRiddleOrder(int $riddleOrder): static
+    {
+        $this->riddleOrder = $riddleOrder;
+
+        return $this;
+    }
+
+    public function getLongitude(): ?string
+    {
+        return $this->longitude;
+    }
+
+    public function setLongitude(?string $longitude): static
+    {
+        $this->longitude = $longitude;
+
+        return $this;
+    }
+
+    public function getLatitude(): ?string
+    {
+        return $this->latitude;
+    }
+
+    public function setLatitude(?string $latitude): static
+    {
+        $this->latitude = $latitude;
+
+        return $this;
+    }
+
+    public function getMalus(): ?int
+    {
+        return $this->malus;
+    }
+
+    public function setMalus(int $malus): static
+    {
+        $this->malus = $malus;
+
+        return $this;
+    }
+
+    public function getDifficulty(): ?RiddleDifficulty
+    {
+        return $this->difficulty;
+    }
+
+    public function setDifficulty(RiddleDifficulty $difficulty): static
+    {
+        $this->difficulty = $difficulty;
+
+        return $this;
+    }
+}
