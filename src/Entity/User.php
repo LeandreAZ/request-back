@@ -58,10 +58,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Play::class, mappedBy: 'participant', orphanRemoval: true)]
     private Collection $plays;
 
+    /**
+     * @var Collection<int, Belong>
+     */
+    #[ORM\OneToMany(targetEntity: Belong::class, mappedBy: 'participant', orphanRemoval: true)]
+    private Collection $belongs;
+
     public function __construct()
     {
         $this->participations = new ArrayCollection();
         $this->plays = new ArrayCollection();
+        $this->belongs = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -247,6 +254,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($play->getParticipant() === $this) {
                 $play->setParticipant(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Belong>
+     */
+    public function getBelongs(): Collection
+    {
+        return $this->belongs;
+    }
+
+    public function addBelong(Belong $belong): static
+    {
+        if (!$this->belongs->contains($belong)) {
+            $this->belongs->add($belong);
+            $belong->setParticipant($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBelong(Belong $belong): static
+    {
+        if ($this->belongs->removeElement($belong)) {
+            // set the owning side to null (unless already changed)
+            if ($belong->getParticipant() === $this) {
+                $belong->setParticipant(null);
             }
         }
 
