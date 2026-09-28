@@ -15,28 +15,28 @@ class Hunt
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
-    private ?string $huntLabel = null;
+    private ?string $label = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $huntDescription = null;
+    private ?string $description = null;
 
     #[ORM\Column(enumType: HuntDifficulty::class)]
-    private HuntDifficulty $huntDifficulty;
+    private HuntDifficulty $difficulty;
 
     #[ORM\Column(nullable: true)]
-    private ?int $huntDuration = null;
+    private ?int $duration = null;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $huntDateStart = null;
+    private ?\DateTimeImmutable $dateStart = null;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $huntDateEnd = null;
+    private ?\DateTimeImmutable $dateEnd = null;
 
     #[ORM\Column]
-    private ?bool $huntAvailable = null;
+    private ?bool $available = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $huntImage = null;
+    private ?string $image = null;
 
     #[ORM\ManyToOne(inversedBy: 'hunts')]
     #[ORM\JoinColumn(nullable: false)]
@@ -47,98 +47,98 @@ class Hunt
         return $this->id;
     }
 
-    public function getHuntLabel(): ?string
+    public function getLabel(): ?string
     {
-        return $this->huntLabel;
+        return $this->label;
     }
 
-    public function setHuntLabel(string $huntLabel): static
+    public function setLabel(string $label): static
     {
-        $this->huntLabel = $huntLabel;
+        $this->label = $label;
 
         return $this;
     }
 
-    public function getHuntDescription(): ?string
+    public function getDescription(): ?string
     {
-        return $this->huntDescription;
+        return $this->description;
     }
 
-    public function setHuntDescription(?string $huntDescription): static
+    public function setDescription(?string $description): static
     {
-        $this->huntDescription = $huntDescription;
+        $this->description = $description;
 
         return $this;
     }
 
-    public function getHuntDifficulty(): HuntDifficulty
+    public function getDifficulty(): HuntDifficulty
     {
-        return $this->huntDifficulty;
+        return $this->difficulty;
     }
 
-    public function setHuntDifficulty(HuntDifficulty $huntDifficulty): static
+    public function setDifficulty(HuntDifficulty $difficulty): static
     {
-        $this->huntDifficulty = $huntDifficulty;
+        $this->difficulty = $difficulty;
 
         return $this;
     }
 
-    public function getHuntDuration(): ?int
+    public function getDuration(): ?int
     {
-        return $this->huntDuration;
+        return $this->duration;
     }
 
-    public function setHuntDuration(?int $huntDuration): static
+    public function setDuration(?int $duration): static
     {
-        $this->huntDuration = $huntDuration;
+        $this->duration = $duration;
 
         return $this;
     }
 
-    public function getHuntDateStart(): ?\DateTimeImmutable
+    public function getDateStart(): ?\DateTimeImmutable
     {
-        return $this->huntDateStart;
+        return $this->dateStart;
     }
 
-    public function setHuntDateStart(\DateTimeImmutable $huntDateStart): static
+    public function setDateStart(\DateTimeImmutable $dateStart): static
     {
-        $this->huntDateStart = $huntDateStart;
+        $this->dateStart = $dateStart;
 
         return $this;
     }
 
-    public function getHuntDateEnd(): ?\DateTimeImmutable
+    public function getDateEnd(): ?\DateTimeImmutable
     {
-        return $this->huntDateEnd;
+        return $this->dateEnd;
     }
 
-    public function setHuntDateEnd(\DateTimeImmutable $huntDateEnd): static
+    public function setDateEnd(\DateTimeImmutable $dateEnd): static
     {
-        $this->huntDateEnd = $huntDateEnd;
+        $this->dateEnd = $dateEnd;
 
         return $this;
     }
 
-    public function isHuntAvailable(): ?bool
+    public function isAvailable(): ?bool
     {
-        return $this->huntAvailable;
+        return $this->available;
     }
 
-    public function setHuntAvailable(bool $huntAvailable): static
+    public function setAvailable(bool $available): static
     {
-        $this->huntAvailable = $huntAvailable;
+        $this->available = $available;
 
         return $this;
     }
 
-    public function getHuntImage(): ?string
+    public function getImage(): ?string
     {
-        return $this->huntImage;
+        return $this->image;
     }
 
-    public function setHuntImage(?string $huntImage): static
+    public function setImage(?string $image): static
     {
-        $this->huntImage = $huntImage;
+        $this->image = $image;
 
         return $this;
     }
