@@ -8,3 +8,125 @@
     --bs-secondary: var(--request-chocolate);
     --bs-dark: var(--request-dark-purple);
 }
+
+
+/* NAVBAR */
+
+.request-navbar {
+    margin: 4px 10px 0;
+
+    min-height: 32px;
+
+    background-color: #26191f;
+
+    border: 1px solid rgba(251, 246, 236, 0.15);
+    border-radius: 8px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+
+
+/* Logo */
+
+.request-logo {
+    color: var(--request-cream) !important;
+
+    font-size: 20px;
+    line-height: 1;
+
+    letter-spacing: -.3px;
+}
+
+.request-logo:hover {
+    color: var(--request-gold) !important;
+}
+
+
+/* Liens */
+
+.request-link {
+    color: var(--request-cream) !important;
+
+    font-size: 16px;
+    line-height: 1;
+
+    padding: .5rem 0 !important;
+
+    opacity: .9;
+}
+
+
+
+.request-link:hover {
+    color: var(--request-gold) !important;
+}
+
+
+/* Flèche Bootstrap du dropdown */
+
+.request-link.dropdown-toggle::after {
+    margin-left: .25rem;
+
+    vertical-align: .1em;
+}
+
+
+/* Séparateur */
+
+.request-divider {
+    width: 1px;
+    height: 14px;
+
+    margin: 0 2px;
+
+    background-color: rgba(251, 246, 236, .2);
+}
+
+
+/* Slash */
+
+.request-slash {
+    color: rgba(251, 246, 236, .5) !important;
+
+    font-size: 16px;
+
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+
+/* Dropdown */
+
+.request-dropdown {
+    background-color: #26191f;
+
+    border: 1px solid rgba(251, 246, 236, .15);
+}
+
+.request-dropdown .dropdown-item {
+    color: var(--request-cream);
+
+    font-size: 16px;
+}
+
+.request-dropdown .dropdown-item:hover {
+    background-color: var(--request-dark-purple);
+    color: var(--request-cream);
+}
+
+
+/* Burger Bootstrap */
+
+.request-navbar .navbar-toggler {
+    border-color: rgba(251, 246, 236, .25);
+
+    padding: .25rem .4rem;
+}
+
+.request-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 .15rem rgba(201, 162, 39, .2);
+}
+
+.request-navbar .navbar-toggler-icon {
+    filter: invert(1);
+}
