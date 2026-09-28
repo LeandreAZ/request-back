@@ -52,9 +52,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Participate::class, mappedBy: 'participant', orphanRemoval: true)]
     private Collection $participations;
 
+    /**
+     * @var Collection<int, Play>
+     */
+    #[ORM\OneToMany(targetEntity: Play::class, mappedBy: 'participant', orphanRemoval: true)]
+    private Collection $plays;
+
     public function __construct()
     {
         $this->participations = new ArrayCollection();
+        $this->plays = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -210,6 +217,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($participation->getParticipant() === $this) {
                 $participation->setParticipant(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Play>
+     */
+    public function getPlays(): Collection
+    {
+        return $this->plays;
+    }
+
+    public function addPlay(Play $play): static
+    {
+        if (!$this->plays->contains($play)) {
+            $this->plays->add($play);
+            $play->setParticipant($this);
+        }
+
+        return $this;
+    }
+
+    public function removePlay(Play $play): static
+    {
+        if ($this->plays->removeElement($play)) {
+            // set the owning side to null (unless already changed)
+            if ($play->getParticipant() === $this) {
+                $play->setParticipant(null);
             }
         }
 
