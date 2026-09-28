@@ -134,3 +134,566 @@
 .request-navbar .navbar-toggler-icon {
     filter: invert(1);
 }
+
+
+
+body {
+    margin: 0;
+
+    background-color: #24151f;
+    color: var(--request-cream);
+
+    font-family: var(--font-text);
+
+    overflow-x: hidden;
+}
+
+main {
+    min-height: 100vh;
+}
+
+
+
+
+.hero-section {
+    position: relative;
+
+    min-height: 580px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(36, 21, 31, .72) 0%,
+            rgba(36, 21, 31, .50) 45%,
+            rgba(36, 21, 31, .72) 100%
+        );
+
+    border-bottom: 1px solid rgba(251, 246, 236, .12);
+}
+
+
+
+.hero-section::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(36, 21, 31, .15),
+            #24151f 100%
+        );
+
+    pointer-events: none;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+
+.hero-content {
+    min-height: 485px;
+
+    padding-top: 65px;
+    padding-bottom: 40px;
+}
+
+
+
+.hero-title {
+    max-width: 530px;
+
+    margin: 0 0 20px;
+
+    color: var(--request-cream);
+
+    font-family: var(--font-title);
+
+    font-size: clamp(40px, 4vw, 58px);
+
+    line-height: .95;
+
+    letter-spacing: -.5px;
+}
+
+.hero-title span {
+    color: var(--request-gold);
+}
+
+
+
+.hero-description {
+    max-width: 410px;
+
+    margin-bottom: 22px;
+
+    color: rgba(251, 246, 236, .82);
+
+    font-family: var(--font-text);
+
+    font-size: 20px;
+
+    line-height: 1.35;
+}
+
+
+
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+}
+
+
+.request-btn {
+    padding: 9px 16px;
+
+    background-color: var(--request-gold);
+
+    border: 1px solid var(--request-gold);
+    border-radius: 2px;
+
+    color: var(--request-chocolate);
+
+    font-family: var(--font-text);
+    font-weight: 700;
+
+    font-size: 13px;
+
+    transition: all .2s ease;
+}
+
+.request-btn:hover {
+    background-color: #dfba32;
+    border-color: #dfba32;
+
+    color: var(--request-chocolate);
+
+    transform: translateY(-1px);
+}
+
+
+.request-link-arrow {
+    color: var(--request-cream);
+
+    font-family: var(--font-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.request-link-arrow span {
+    margin-left: 4px;
+
+    color: var(--request-gold);
+}
+
+.request-link-arrow:hover {
+    color: var(--request-gold);
+}
+
+
+.hero-stats {
+    display: flex;
+    align-items: center;
+
+    margin-top: 30px;
+
+    gap: 20px;
+}
+
+
+.stat-item {
+    text-align: center;
+}
+
+
+.stat-number {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid var(--request-gold);
+
+    border-radius: 50%;
+
+    color: var(--request-gold);
+
+    font-family: var(--font-title);
+
+    font-size: 18px;
+}
+
+
+.stat-label {
+    margin-top: 7px;
+
+    color: rgba(251, 246, 236, .75);
+
+    font-size: 14px;
+}
+
+
+.stat-separator {
+    width: 45px;
+
+    height: 1px;
+
+    background-color: rgba(201, 162, 39, .5);
+
+    border-top: 1px dashed var(--request-gold);
+}
+
+
+.riddle-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 100%;
+}
+
+
+.riddle-card {
+    position: relative;
+
+    width: 310px;
+
+    padding: 14px;
+
+    background-color: rgba(38, 25, 31, .95);
+
+    border: 1px solid rgba(201, 162, 39, .25);
+
+    border-radius: 6px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .35),
+        inset 0 0 20px rgba(123, 45, 66, .15);
+
+    transform: rotate(-1deg);
+}
+
+
+/* petit timer */
+
+.riddle-time {
+    position: absolute;
+
+    top: -8px;
+    right: 8px;
+
+    padding: 4px 7px;
+
+    background-color: #3a2630;
+
+    border: 1px solid rgba(201, 162, 39, .25);
+
+    border-radius: 3px;
+
+    color: var(--request-cream);
+
+    font-size: 8px;
+}
+
+
+/* top */
+
+.riddle-top {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 12px;
+}
+
+
+.riddle-icon {
+    width: 26px;
+    height: 26px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--request-gold);
+
+    border-radius: 6px;
+
+    color: var(--request-chocolate);
+
+    font-size: 12px;
+}
+
+
+.riddle-category {
+    color: var(--request-gold);
+
+    font-size: 7px;
+    font-weight: 700;
+}
+
+
+.riddle-title {
+    color: var(--request-cream);
+
+    font-family: var(--font-title);
+
+    font-size: 9px;
+}
+
+
+/* grille */
+
+.riddle-grid {
+    position: relative;
+
+    height: 90px;
+
+    margin: 5px 0 12px;
+
+    background-color: #241b22;
+
+    background-image:
+        linear-gradient(
+            rgba(201, 162, 39, .15) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(201, 162, 39, .15) 1px,
+            transparent 1px
+        );
+
+    background-size: 25px 25px;
+
+    border: 1px solid rgba(201, 162, 39, .12);
+}
+
+
+.grid-dot {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 10px;
+    height: 10px;
+
+    background-color: #9b3453;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px rgba(155, 52, 83, .5);
+}
+
+
+.riddle-question {
+    margin: 0 0 10px;
+
+    color: rgba(251, 246, 236, .75);
+
+    font-size: 8px;
+
+    line-height: 1.4;
+}
+
+
+.riddle-footer {
+    padding: 5px 7px;
+
+    background-color: rgba(123, 45, 66, .35);
+
+    color: var(--request-gold);
+
+    font-size: 8px;
+
+    font-weight: 700;
+}
+
+
+.campus-info {
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 4px;
+
+    border-top: 1px solid rgba(251, 246, 236, .12);
+    border-bottom: 1px solid rgba(251, 246, 236, .12);
+
+    color: rgba(251, 246, 236, .8);
+
+    font-size: 14px;
+}
+
+.campus-info span {
+    white-space: nowrap;
+}
+
+
+.steps-section {
+    padding: 58px 0 85px;
+
+    background-color: #24151f;
+}
+
+
+.steps-heading {
+    margin-bottom: 45px;
+}
+
+
+.steps-heading h2 {
+    margin: 0 0 8px;
+
+    color: var(--request-cream);
+
+    font-family: var(--font-title);
+
+    font-size: 30px;
+
+    line-height: 1;
+}
+
+
+.steps-heading p {
+    margin: 0;
+
+    color: rgba(251, 246, 236, .65);
+
+    font-size: 14px;
+}
+
+
+.steps-row {
+    text-align: center;
+}
+
+
+.step {
+    padding: 0 30px;
+}
+
+
+.step-number {
+    margin-bottom: 4px;
+
+    color: var(--request-gold);
+
+    font-family: var(--font-title);
+
+    font-size: 48px;
+
+    line-height: 1;
+}
+
+
+.step h3 {
+    margin: 5px 0 8px;
+
+    color: var(--request-cream);
+
+    font-family: var(--font-text);
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+
+.step p {
+    max-width: 190px;
+
+    margin: auto;
+
+    color: rgba(251, 246, 236, .65);
+
+    font-size: 14px;
+
+    line-height: 1.4;
+}
+
+
+
+
+@media (max-width: 991.98px) {
+
+    .hero-content {
+        padding-top: 50px;
+    }
+
+    .hero-title {
+        font-size: 46px;
+    }
+
+    .riddle-wrapper {
+        margin-top: 40px;
+    }
+
+    .campus-info {
+        overflow-x: auto;
+        gap: 25px;
+        justify-content: flex-start;
+    }
+
+    .campus-info span {
+        flex-shrink: 0;
+    }
+}
+
+
+@media (max-width: 767.98px) {
+
+    .hero-section {
+        min-height: auto;
+    }
+
+    .hero-content {
+        padding-top: 45px;
+        padding-bottom: 35px;
+    }
+
+    .hero-title {
+        font-size: 39px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .riddle-card {
+        width: 100%;
+        max-width: 310px;
+    }
+
+    .steps-section {
+        padding-top: 45px;
+    }
+
+    .steps-heading h2 {
+        font-size: 27px;
+    }
+
+    .step {
+        margin-bottom: 45px;
+    }
+}
+
