@@ -19,7 +19,8 @@ services:
   ###< doctrine/doctrine-bundle ###
 
   adminer:
-    image: butopea/adminer
+    image: butopea/adminer:latest
+    platform: linux/amd64
     depends_on:
       - database
     environment:
