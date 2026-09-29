@@ -2,46 +2,70 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\BooleanFilter;
+use ApiPlatform\Metadata\ApiFilter;
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
 use App\Enum\HuntDifficulty;
 use App\Repository\HuntRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: HuntRepository::class)]
+#[ApiResource(
+    operations: [
+        new GetCollection(),
+        new Get(),
+    ],
+    normalizationContext: ['groups' => ['hunt:read']],
+)]
+#[ApiFilter(BooleanFilter::class, properties: ['available'])]
 class Hunt
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['hunt:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
+    #[Groups(['hunt:read'])]
     private ?string $label = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['hunt:read'])]
     private ?string $description = null;
 
     #[ORM\Column(enumType: HuntDifficulty::class)]
+    #[Groups(['hunt:read'])]
     private HuntDifficulty $difficulty;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['hunt:read'])]
     private ?int $duration = null;
 
     #[ORM\Column]
+    #[Groups(['hunt:read'])]
     private ?\DateTimeImmutable $dateStart = null;
 
     #[ORM\Column]
+    #[Groups(['hunt:read'])]
     private ?\DateTimeImmutable $dateEnd = null;
 
     #[ORM\Column]
+    #[Groups(['hunt:read'])]
     private ?bool $available = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['hunt:read'])]
     private ?string $image = null;
 
     #[ORM\ManyToOne(inversedBy: 'hunts')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['hunt:read'])]
     private ?Team $team = null;
 
     /**
