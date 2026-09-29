@@ -7,30 +7,37 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use App\Repository\PlayRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: PlayRepository::class)]
 #[ApiResource(
     operations: [new GetCollection(), new Get()],
+    normalizationContext: ['groups' => ['play:read']],
 )]
 class Play
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['play:read'])]
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'plays')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['play:read'])]
     private ?User $participant = null;
 
     #[ORM\ManyToOne(inversedBy: 'plays')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['play:read'])]
     private ?Riddle $riddle = null;
 
     #[ORM\Column]
+    #[Groups(['play:read'])]
     private ?int $attempts = null;
 
     #[ORM\Column]
+    #[Groups(['play:read'])]
     private ?int $riddleTime = null;
 
     public function getId(): ?int

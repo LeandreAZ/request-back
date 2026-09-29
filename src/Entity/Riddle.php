@@ -12,34 +12,42 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: RiddleRepository::class)]
 #[ApiResource(
     operations: [new GetCollection(), new Get()],
+    normalizationContext: ['groups' => ['riddle:read']],
 )]
 class Riddle
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['riddle:read'])]
     private ?int $id = null;
 
     #[ORM\Column(enumType: RiddleType::class)]
+    #[Groups(['riddle:read'])]
     private ?RiddleType $type = null;
 
     #[ORM\Column(length: 50)]
+    #[Groups(['riddle:read'])]
     private ?string $title = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['riddle:read'])]
     private ?string $locationImage = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['riddle:read'])]
     private ?string $locationText = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $solution = null;
 
     #[ORM\Column]
+    #[Groups(['riddle:read'])]
     private ?int $riddleOrder = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 9, scale: 6, nullable: true)]
@@ -49,19 +57,23 @@ class Riddle
     private ?string $latitude = null;
 
     #[ORM\Column]
+    #[Groups(['riddle:read'])]
     private ?int $malus = null;
 
     #[ORM\Column(enumType: RiddleDifficulty::class)]
+    #[Groups(['riddle:read'])]
     private ?RiddleDifficulty $difficulty = null;
 
     #[ORM\ManyToOne(inversedBy: 'riddles')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['riddle:read'])]
     private ?Hunt $hunt = null;
 
     /**
      * @var Collection<int, Choice>
      */
     #[ORM\OneToMany(targetEntity: Choice::class, mappedBy: 'riddleId', orphanRemoval: true)]
+    #[Groups(['riddle:read'])]
     private Collection $choices;
 
     /**

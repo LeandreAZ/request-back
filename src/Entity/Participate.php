@@ -10,39 +10,54 @@ use ApiPlatform\Metadata\Post;
 use App\Enum\ParticipationStatus;
 use App\Repository\ParticipateRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: ParticipateRepository::class)]
 #[ApiResource(
-    operations: [new GetCollection(), new Get(), new Post(), new Patch()],
+    operations: [
+        new GetCollection(),
+        new Get(),
+        new Post(denormalizationContext: ['groups' => ['participate:create']]),
+        new Patch(denormalizationContext: ['groups' => ['participate:update']]),
+    ],
+    normalizationContext: ['groups' => ['participate:read']],
 )]
 class Participate
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['participate:read'])]
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'participations')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['participate:create', 'participate:read'])]
     private ?User $participant = null;
 
     #[ORM\ManyToOne(inversedBy: 'participations')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['participate:create', 'participate:read'])]
     private ?Hunt $hunt = null;
 
     #[ORM\Column(enumType: ParticipationStatus::class)]
+    #[Groups(['participate:read', 'participate:update'])]
     private ?ParticipationStatus $participationStatus = null;
 
     #[ORM\Column]
+    #[Groups(['participate:read'])]
     private ?int $score = null;
 
     #[ORM\Column]
+    #[Groups(['participate:read'])]
     private ?int $currentRiddle = null;
 
     #[ORM\Column]
+    #[Groups(['participate:read'])]
     private ?int $currentTime = null;
 
     #[ORM\Column]
+    #[Groups(['participate:read'])]
     private ?int $currentMalus = null;
 
     public function getId(): ?int
