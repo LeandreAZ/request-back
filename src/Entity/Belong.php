@@ -9,22 +9,14 @@ use Doctrine\ORM\Mapping as ORM;
 class Belong
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
-    private ?int $id = null;
-
     #[ORM\ManyToOne(inversedBy: 'belongs')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn]
     private ?Team $team = null;
 
+    #[ORM\Id]
     #[ORM\ManyToOne(inversedBy: 'belongs')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn]
     private ?User $participant = null;
-
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
 
     public function getTeam(): ?Team
     {

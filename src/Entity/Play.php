@@ -17,18 +17,14 @@ use Symfony\Component\Serializer\Attribute\Groups;
 class Play
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
-    #[Groups(['play:read'])]
-    private ?int $id = null;
-
     #[ORM\ManyToOne(inversedBy: 'plays')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn]
     #[Groups(['play:read'])]
     private ?User $participant = null;
 
+    #[ORM\Id]
     #[ORM\ManyToOne(inversedBy: 'plays')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn]
     #[Groups(['play:read'])]
     private ?Riddle $riddle = null;
 
@@ -39,11 +35,6 @@ class Play
     #[ORM\Column]
     #[Groups(['play:read'])]
     private ?int $riddleTime = null;
-
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
 
     public function getParticipant(): ?User
     {

@@ -25,18 +25,14 @@ use Symfony\Component\Serializer\Attribute\Groups;
 class Participate
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
-    #[Groups(['participate:read'])]
-    private ?int $id = null;
-
     #[ORM\ManyToOne(inversedBy: 'participations')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn]
     #[Groups(['participate:create', 'participate:read'])]
     private ?User $participant = null;
 
+    #[ORM\Id]
     #[ORM\ManyToOne(inversedBy: 'participations')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn]
     #[Groups(['participate:create', 'participate:read'])]
     private ?Hunt $hunt = null;
 
@@ -59,11 +55,6 @@ class Participate
     #[ORM\Column]
     #[Groups(['participate:read'])]
     private ?int $currentMalus = null;
-
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
 
     public function getParticipant(): ?User
     {
