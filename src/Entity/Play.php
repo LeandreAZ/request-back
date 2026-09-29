@@ -14,6 +14,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
     operations: [new GetCollection(), new Get()],
     normalizationContext: ['groups' => ['play:read']],
 )]
+#[ORM\UniqueConstraint(name: 'UNIQ_PLAY', columns: ['participant_id', 'riddle_id'])]
 class Play
 {
     #[ORM\Id]

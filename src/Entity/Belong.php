@@ -6,6 +6,7 @@ use App\Repository\BelongRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: BelongRepository::class)]
+#[ORM\UniqueConstraint(name: 'UNIQ_BELONG', columns: ['participant_id', 'team_id'])]
 class Belong
 {
     #[ORM\Id]

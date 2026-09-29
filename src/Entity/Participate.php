@@ -22,6 +22,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
     ],
     normalizationContext: ['groups' => ['participate:read']],
 )]
+#[ORM\UniqueConstraint(name: 'UNIQ_PARTICIPATE', columns: ['participant_id', 'hunt_id'])]
 class Participate
 {
     #[ORM\Id]
