@@ -3,11 +3,15 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
 use App\Repository\PlayRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PlayRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    operations: [new GetCollection(), new Get()],
+)]
 class Play
 {
     #[ORM\Id]

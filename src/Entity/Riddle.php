@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
 use App\Enum\RiddleDifficulty;
 use App\Enum\RiddleType;
 use App\Repository\RiddleRepository;
@@ -12,7 +14,9 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: RiddleRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    operations: [new GetCollection(), new Get()],
+)]
 class Riddle
 {
     #[ORM\Id]
