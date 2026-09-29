@@ -4,7 +4,6 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
 use App\Enum\RiddleDifficulty;
 use App\Enum\RiddleType;
 use App\Repository\RiddleRepository;
@@ -16,7 +15,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: RiddleRepository::class)]
 #[ApiResource(
-    operations: [new GetCollection(), new Get()],
+    operations: [new Get()],
     normalizationContext: ['groups' => ['riddle:read']],
 )]
 class Riddle
