@@ -2,11 +2,13 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
 use App\Enum\ParticipationStatus;
 use App\Repository\ParticipateRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ParticipateRepository::class)]
+#[ApiResource]
 class Participate
 {
     #[ORM\Id]
