@@ -7,42 +7,63 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Repository\UserRepository;
+use App\State\MeProvider;
 use App\State\UserPasswordHasherProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
-
+#[UniqueEntity(fields: ['email'], message: 'This email is already used.')]
 #[ApiResource(
     operations: [
         new Get(),
-        new Post(
-            denormalizationContext: ['groups' => ['user:write', 'user:create']],
+        new Get(
+            uriTemplate: '/me',
+            normalizationContext: ['groups' => ['user:read', 'me:read']],
+            security: "is_granted('ROLE_USER')",
+            provider: MeProvider::class,
+        ),
+        new Patch(
+            uriTemplate: '/me',
+            normalizationContext: ['groups' => ['user:read', 'me:read']],
+            denormalizationContext: ['groups' => ['user:write']],
+            security: "is_granted('ROLE_USER')",
+            provider: MeProvider::class,
             processor: UserPasswordHasherProcessor::class,
         ),
-        new Patch(processor: UserPasswordHasherProcessor::class),
+        new Post(
+            denormalizationContext: ['groups' => ['user:write', 'user:create']],
+            validationContext: ['groups' => ['Default', 'user:create']],
+            processor: UserPasswordHasherProcessor::class,
+        ),
     ],
     normalizationContext: ['groups' => ['user:read']],
-    denormalizationContext: ['groups' => ['user:write']],
 )]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['user:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
-    #[Groups(['user:read', 'user:create'])]
+    #[Groups(['me:read', 'user:create'])]
+    #[Assert\NotBlank(groups: ['user:create'])]
+    #[Assert\Email]
     private ?string $email = null;
 
     #[Groups(['user:write'])]
+    #[Assert\NotBlank(groups: ['user:create'])]
+    #[Assert\Length(min: 8)]
     private ?string $plainPassword = null;
 
     /**
@@ -59,10 +80,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 50)]
     #[Groups(['user:read', 'user:write'])]
+    #[Assert\NotBlank(groups: ['user:create'])]
     private ?string $lastName = null;
 
     #[ORM\Column(length: 255)]
     #[Groups(['user:read', 'user:write'])]
+    #[Assert\NotBlank(groups: ['user:create'])]
     private ?string $firstName = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -70,7 +93,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $image = null;
 
     #[ORM\Column]
-    #[Groups(['user:read'])]
+    #[Groups(['me:read'])]
     private ?\DateTimeImmutable $createdAt = null;
 
     /**
