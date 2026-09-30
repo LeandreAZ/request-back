@@ -34,10 +34,10 @@ final class PlayFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'attempts' => self::faker()->randomNumber(),
+            'attempts' => self::faker()->numberBetween(1, 5),
             'participant' => UserFactory::new(),
             'riddle' => RiddleFactory::new(),
-            'riddleTime' => self::faker()->randomNumber(),
+            'riddleTime' => self::faker()->numberBetween(10, 1200),
         ];
     }
 
