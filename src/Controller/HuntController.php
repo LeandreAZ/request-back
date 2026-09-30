@@ -6,6 +6,8 @@ use App\Entity\Hunt;
 use App\Form\CreateHuntType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -20,11 +22,23 @@ final class HuntController extends AbstractController
     }
 
     #[Route('/hunt/new', name: 'app_hunt_new')]
-    public function create(EntityManagerInterface $entityManager): Response
+    public function create(Request $request, EntityManagerInterface $entityManager): Response
     {
         $hunt = new Hunt();
         $form = $this->createForm(CreateHuntType::class, $hunt);
+        $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+            /** @var UploadedFile|null $imageFile */
+            $imageFile = $form->get('image')->getData();
+
+            if ($imageFile) {
+                $newFilename = bin2hex(random_bytes(8)).'.'.$imageFile->guessExtension();
+                $imageFile->move(
+                    $this->getParameter('kernel.project_dir').'/public/uploads/hunts',
+                    $newFilename
+                );
+                $hunt->setImage($newFilename);
+            }
             $hunt->setAvailable(true);
             $entityManager->persist($hunt);
             $entityManager->flush();
@@ -32,7 +46,7 @@ final class HuntController extends AbstractController
             return $this->redirectToRoute('app_hunt');
         }
 
-        return $this->render('hunt/_form.html.twig', [
+        return $this->render('hunt/form.html.twig', [
             'form' => $form,
         ]);
     }
