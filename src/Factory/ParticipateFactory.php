@@ -35,13 +35,13 @@ final class ParticipateFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'currentMalus' => self::faker()->randomNumber(),
-            'currentRiddle' => self::faker()->randomNumber(),
-            'currentTime' => self::faker()->randomNumber(),
+            'currentMalus' => self::faker()->numberBetween(0, 100),
+            'currentRiddle' => self::faker()->numberBetween(1, 10),
+            'currentTime' => self::faker()->numberBetween(0, 3600),
             'hunt' => HuntFactory::new(),
             'participant' => UserFactory::new(),
             'participationStatus' => self::faker()->randomElement(ParticipationStatus::cases()),
-            'score' => self::faker()->randomNumber(),
+            'score' => self::faker()->numberBetween(0, 5000),
         ];
     }
 
