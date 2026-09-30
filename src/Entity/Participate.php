@@ -49,7 +49,7 @@ class Participate
     #[Groups(['participate:read'])]
     private ?int $currentRiddle = null;
 
-    #[ORM\Column]
+    #[ORM\Column(name: '`current_time`')]
     #[Groups(['participate:read'])]
     private ?int $currentTime = null;
 
