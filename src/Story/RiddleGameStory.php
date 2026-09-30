@@ -11,6 +11,8 @@ use App\Factory\RiddleFactory;
 use App\Factory\TeamFactory;
 use Zenstruck\Foundry\Story;
 
+use function Zenstruck\Foundry\faker;
+
 final class RiddleGameStory extends Story
 {
     public function build(): void
@@ -177,5 +179,20 @@ final class RiddleGameStory extends Story
 
     private function buildFakeData(): void
     {
+        foreach (UserTeamHuntStory::getPool('fakeHunts') as $hunt) {
+            $count = faker()->numberBetween(3, 5);
+
+            for ($order = 1; $order <= $count; ++$order) {
+                $riddle = RiddleFactory::createOne([
+                    'hunt' => $hunt,
+                    'riddleOrder' => $order,
+                ]);
+
+                if (RiddleType::MULTIPLE_CHOICE === $riddle->getType()) {
+                    ChoiceFactory::createOne(['riddleId' => $riddle, 'isCorrect' => true]);
+                    ChoiceFactory::createMany(3, ['riddleId' => $riddle, 'isCorrect' => false]);
+                }
+            }
+        }
     }
 }

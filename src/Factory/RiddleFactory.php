@@ -36,17 +36,20 @@ final class RiddleFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'difficulty' => self::faker()->randomElement(RiddleDifficulty::cases()),
             'hunt' => HuntFactory::new(),
-            'latitude' => self::faker()->randomFloat(),
-            'locationImage' => self::faker()->text(255),
-            'locationText' => self::faker()->text(255),
-            'longitude' => self::faker()->randomFloat(),
-            'malus' => self::faker()->randomNumber(),
-            'riddleOrder' => self::faker()->randomNumber(),
-            'solution' => self::faker()->text(255),
             'title' => self::faker()->text(50),
             'type' => self::faker()->randomElement(RiddleType::cases()),
+            'difficulty' => self::faker()->randomElement(RiddleDifficulty::cases()),
+            'riddleOrder' => self::faker()->numberBetween(1, 15),
+            'malus' => self::faker()->numberBetween(5, 50),
+
+            // Pour les champs nullable :
+
+            'locationText' => self::faker()->optional()->text(255),
+            'locationImage' => self::faker()->optional()->imageUrl(),
+            'solution' => self::faker()->optional()->word(),
+            'latitude' => self::faker()->optional()->latitude(),
+            'longitude' => self::faker()->optional()->longitude(),
         ];
     }
 
@@ -56,8 +59,6 @@ final class RiddleFactory extends PersistentObjectFactory
     #[\Override]
     protected function initialize(): static
     {
-        return $this
-            // ->afterInstantiate(function(Riddle $riddle): void {})
-        ;
+        return $this;
     }
 }

@@ -6,15 +6,12 @@ use App\Entity\Belong;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**
+ * Appartenance d'un utilisateur (concepteur) à une équipe.
+ *
  * @extends PersistentObjectFactory<Belong>
  */
 final class BelongFactory extends PersistentObjectFactory
 {
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#factories-as-services
-     *
-     * @todo inject services if required
-     */
     public function __construct()
     {
     }
@@ -25,28 +22,18 @@ final class BelongFactory extends PersistentObjectFactory
         return Belong::class;
     }
 
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#model-factories
-     *
-     * @todo add your default values here
-     */
     #[\Override]
     protected function defaults(): array|callable
     {
         return [
-            'participant' => UserFactory::new(),
+            'participant' => UserFactory::new()->designer(),
             'team' => TeamFactory::new(),
         ];
     }
 
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
-     */
     #[\Override]
     protected function initialize(): static
     {
-        return $this
-            // ->afterInstantiate(function(Belong $belong): void {})
-        ;
+        return $this;
     }
 }
