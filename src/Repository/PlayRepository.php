@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Participate;
 use App\Entity\Play;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -14,6 +15,20 @@ class PlayRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Play::class);
+    }
+
+    public function findCurrentPlay(Participate $participation): ?Play
+    {
+        return $this->createQueryBuilder('p')
+            ->join('p.riddle', 'r')
+            ->andWhere('p.participant = :player')
+            ->andWhere('r.hunt = :hunt')
+            ->andWhere('r.riddleOrder = :order')
+            ->setParameter('player', $participation->getParticipant())
+            ->setParameter('hunt', $participation->getHunt())
+            ->setParameter('order', $participation->getCurrentRiddle())
+            ->getQuery()
+            ->getOneOrNullResult();
     }
 
     //    /**

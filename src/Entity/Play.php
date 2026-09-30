@@ -84,4 +84,11 @@ class Play
 
         return $this;
     }
+
+    public function addRiddleTime(int $seconds): static
+    {
+        $this->riddleTime = ($this->riddleTime ?? 0) + $seconds;
+
+        return $this;
+    }
 }

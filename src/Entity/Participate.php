@@ -5,11 +5,13 @@ namespace App\Entity;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Enum\ParticipationStatus;
 use App\Repository\ParticipateRepository;
 use App\State\JoinHuntProcessor;
 use App\State\MyParticipationProvider;
+use App\State\PauseResumeProcessor;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -27,6 +29,13 @@ use Symfony\Component\Serializer\Attribute\Groups;
             uriTemplate: '/hunts/{huntId}/participation',
             uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
             provider: MyParticipationProvider::class,
+        ),
+        new Patch(
+            uriTemplate: '/hunts/{huntId}/participation',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            denormalizationContext: ['groups' => ['participate:update']],
+            provider: MyParticipationProvider::class,
+            processor: PauseResumeProcessor::class,
         ),
     ],
     normalizationContext: ['groups' => ['participate:read']],
@@ -47,7 +56,7 @@ class Participate
     private ?Hunt $hunt = null;
 
     #[ORM\Column(enumType: ParticipationStatus::class)]
-    #[Groups(['participate:read'])]
+    #[Groups(['participate:read', 'participate:update'])]
     private ?ParticipationStatus $participationStatus = null;
 
     #[ORM\Column]
@@ -163,5 +172,18 @@ class Participate
         $this->resumedAt = $resumedAt;
 
         return $this;
+    }
+
+    public function addElapsedTime(\DateTimeImmutable $now): int
+    {
+        if (null === $this->resumedAt) {
+            return 0;
+        }
+
+        $elapsed = max(0, $now->getTimestamp() - $this->resumedAt->getTimestamp());
+        $this->currentTime = ($this->currentTime ?? 0) + $elapsed;
+        $this->resumedAt = $now;
+
+        return $elapsed;
     }
 }
