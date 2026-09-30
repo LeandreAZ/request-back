@@ -16,11 +16,6 @@ final class UserFactory extends PersistentObjectFactory
     /** Mot de passe en clair des comptes générés (pratique pour se connecter en démo). */
     public const DEFAULT_PASSWORD = 'Player2026!';
 
-    /**
-     * Hachage mis en cache par mot de passe en clair...
-     */
-    private static array $hashCache = [];
-
     public function __construct()
     {
     }
@@ -42,7 +37,7 @@ final class UserFactory extends PersistentObjectFactory
             '%contributor@example.test',
             u($firstName)->ascii()->lower()->replaceMatches('/[^a-z]/', ''),
             u($lastName)->ascii()->lower()->replaceMatches('/[^a-z]/', ''),
-            self::faker()->unique()->numberBetween(1, 99999),
+            self::faker()->unique()->numberBetween(1, 99999)
         );
 
         return [
@@ -74,12 +69,21 @@ final class UserFactory extends PersistentObjectFactory
     protected function initialize(): static
     {
         return $this
-            // Le mot de passe passé à la factory est toujours en clair : on le hache ici.
             ->afterInstantiate(function (User $user): void {
                 static $hashCache = [];
-                $plain = $user->getPassword();
-                self::$hashCache[$plain] ??= new NativePasswordHasher()->hash($plain);
-                $user->setPassword(self::$hashCache[$plain]);
+                static $hasher = null;
+
+                if (null === $hasher) {
+                    $hasher = new NativePasswordHasher();
+                }
+
+                $plain = (string) $user->getPassword();
+
+                if (!isset($hashCache[$plain])) {
+                    $hashCache[$plain] = $hasher->hash($plain);
+                }
+
+                $user->setPassword($hashCache[$plain]);
             })
         ;
     }
