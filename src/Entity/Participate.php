@@ -8,8 +8,11 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use App\Dto\AnswerInput;
+use App\Dto\AnswerResult;
 use App\Enum\ParticipationStatus;
 use App\Repository\ParticipateRepository;
+use App\State\AnswerProcessor;
 use App\State\JoinHuntProcessor;
 use App\State\MyParticipationProvider;
 use App\State\MyParticipationsProvider;
@@ -42,6 +45,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new GetCollection(
             uriTemplate: '/me/participations',
             provider: MyParticipationsProvider::class,
+        ),
+        new Post(
+            uriTemplate: '/hunts/{huntId}/answer',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            status: 200,
+            normalizationContext: ['groups' => ['answer:read']],
+            denormalizationContext: ['groups' => ['answer:write']],
+            input: AnswerInput::class,
+            output: AnswerResult::class,
+            read: false,
+            processor: AnswerProcessor::class,
         ),
     ],
     normalizationContext: ['groups' => ['participate:read']],
