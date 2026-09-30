@@ -1,0 +1,220 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Re'Quest{% endblock %}
+
+{% block body %}
+
+    <main>
+
+        <section class="hero-section">
+            <div class="container">
+
+                <div class="row align-items-center hero-content">
+
+                    <div class="col-lg-6">
+
+                        <h1 class="hero-title">
+                            Débloque ta créativité,
+                            <br>
+                            Créer des <span>chasses</span>,
+                            <br>
+                            et des <span>énigmes</span>
+                        </h1>
+
+                        <div class="hero-actions">
+                            {# lien pour creer une chasse a implementer #}
+                            <a href="{{ path('app_hunt_new') }}" class="btn request-btn">
+                                Créer une chasse
+                            </a>
+
+                            {# lien pour voir ses chasse a implementer #}
+                            <a href="#" class="request-link-arrow">
+                                Voir mes chasses
+                                <span>→</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-stats">
+
+                            <div class="stat-item">
+                                <div class="stat-number">27</div>
+                                <div class="stat-label">
+                                    chasses ouvertes
+                                </div>
+                            </div>
+
+                            <div class="stat-separator"></div>
+
+                            <div class="stat-item">
+                                <div class="stat-number">1340</div>
+                                <div class="stat-label">
+                                    énigmes résolues
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6">
+
+                        <div class="riddle-wrapper">
+
+                            <div class="riddle-card">
+
+                                <div class="riddle-top">
+                                    <div class="riddle-icon">
+                                        ✦
+                                    </div>
+
+                                    <div>
+                                        <div class="riddle-category">
+                                            ÉNIGME • #07
+                                        </div>
+
+                                        <div class="riddle-title">
+                                            Connecteur Adipiscing
+                                        </div>
+                                    </div>
+
+                                    <div class="riddle-time">
+                                        ◷ 01:42
+                                    </div>
+                                </div>
+
+                                <div class="riddle-grid">
+
+                                    <div class="grid-dot"></div>
+
+                                </div>
+
+                                <p class="riddle-question">
+                                    « Lorem ipsum dolor sit amet,
+                                    consectetur adipiscing elit,
+                                    sed do eiusmod ? »
+                                </p>
+
+                                <div class="riddle-footer">
+                                    <span>⚑</span>
+                                    +120 pts
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="campus-info">
+
+                    <span>♜ Lorem Campus</span>
+                    <span>✦ Ipsum Faculté</span>
+                    <span>◉ Dolor Bibliothèque</span>
+                    <span>⚑ St Amet Institut</span>
+                    <span>⌂ Connecteur Centre</span>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="steps-section">
+
+            <div class="container">
+
+                <div class="steps-heading">
+
+                    <h2>
+                        Trois étapes, un
+                        <br>
+                        seul objectif : le
+                        <br>
+                        sommet du classement
+                    </h2>
+
+                    <p>
+                        Ce texte décrit le déroulement d'une chasse au trésor
+                        en trois étapes.
+                    </p>
+
+                </div>
+
+                <div class="row steps-row">
+
+                    <div class="col-md-4">
+
+                        <div class="step">
+
+                            <div class="step-number">
+                                01
+                            </div>
+
+                            <h3>
+                                Inscris-toi
+                            </h3>
+
+                            <p>
+                                Lorem ipsum dolor sit amet,
+                                consectetur adipiscing elit,
+                                sed do eiusmod tempor incididunt.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="step">
+
+                            <div class="step-number">
+                                02
+                            </div>
+
+                            <h3>
+                                Résous les énigmes
+                            </h3>
+
+                            <p>
+                                Ut enim ad minim veniam,
+                                quis nostrud exercitation ullamco
+                                laboris nisi ut aliquip ex ea.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="step">
+
+                            <div class="step-number">
+                                03
+                            </div>
+
+                            <h3>
+                                Grimpe au classement
+                            </h3>
+
+                            <p>
+                                Duis aute irure dolor in reprehenderit
+                                in voluptate velit esse cillum dolore
+                                eu fugiat.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+{% endblock %}

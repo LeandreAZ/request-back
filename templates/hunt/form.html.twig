@@ -1,0 +1,90 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer une chasse au trésor{% endblock %}
+
+{% block body %}
+    {# En-tête de page #}
+    <header class="page-header">
+        <div class="container">
+            <ul class="breadcrumb-request">
+                <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li>Création d'une chasse</li>
+            </ul>
+
+            <p class="page-eyebrow">Espace concepteur</p>
+            <h1 class="page-title">Créer une chasse au trésor</h1>
+        </div>
+    </header>
+
+    {# Formulaire #}
+    <section class="form-section">
+        <div class="container">
+            <div class="request-form-card">
+                <h2>Informations de la chasse</h2>
+                <p class="form-team">
+                    Équipe organisatrice : <strong>{{ team|default('Équipe M') }}</strong>
+                </p>
+
+                {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+
+                {# Nom #}
+                <div class="request-field">
+                    {{ form_label(form.label, null, {label_attr: {class: 'request-label is-required'}}) }}
+                    {{ form_widget(form.label, {attr: {class: 'request-input', placeholder: 'Chasse du bâtiment M'}}) }}
+                    <div class="request-error">{{ form_errors(form.label) }}</div>
+                </div>
+
+                {# Description #}
+                <div class="request-field">
+                    {{ form_label(form.description, null, {label_attr: {class: 'request-label'}}) }}
+                    {{ form_widget(form.description, {attr: {class: 'request-textarea', rows: 3, placeholder: 'Parcours en quatre étapes dans le bâtiment M'}}) }}
+                    <div class="request-error">{{ form_errors(form.description) }}</div>
+                </div>
+
+                {# Difficulté + Durée #}
+                <div class="form-row-2">
+                    <div class="request-field">
+                        {{ form_label(form.difficulty, null, {label_attr: {class: 'request-label'}}) }}
+                        {{ form_widget(form.difficulty, {attr: {class: 'request-select'}}) }}
+                        <div class="request-error">{{ form_errors(form.difficulty) }}</div>
+                    </div>
+
+                    <div class="request-field">
+                        {{ form_label(form.duration, null, {label_attr: {class: 'request-label'}}) }}
+                        {{ form_widget(form.duration, {attr: {class: 'request-input', placeholder: '45', min: 1}}) }}
+                        <div class="request-error">{{ form_errors(form.duration) }}</div>
+                    </div>
+                </div>
+
+                {# Dates #}
+                <div class="form-row-2">
+                    <div class="request-field">
+                        {{ form_label(form.dateStart, null, {label_attr: {class: 'request-label is-required'}}) }}
+                        {{ form_widget(form.dateStart, {attr: {class: 'request-input'}}) }}
+                        <div class="request-error">{{ form_errors(form.dateStart) }}</div>
+                    </div>
+
+                    <div class="request-field">
+                        {{ form_label(form.dateEnd, null, {label_attr: {class: 'request-label is-required'}}) }}
+                        {{ form_widget(form.dateEnd, {attr: {class: 'request-input'}}) }}
+                        <div class="request-error">{{ form_errors(form.dateEnd) }}</div>
+                    </div>
+                </div>
+
+                {# Image (facultative) #}
+                <div class="request-field">
+                    {{ form_label(form.image, null, {label_attr: {class: 'request-label d-inline-block'}}) }}
+                    <span class="request-optional">facultatif</span>
+                    {{ form_widget(form.image, {attr: {class: 'request-input request-file', accept: 'image/jpeg,image/png,image/webp'}}) }}
+                    <div class="request-error">{{ form_errors(form.image) }}</div>
+                </div>
+
+                <button type="submit" class="request-submit">
+                    {{ button_label|default('Créer la chasse') }}
+                </button>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </section>
+{% endblock %}
