@@ -3,22 +3,24 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
 use App\Enum\ParticipationStatus;
 use App\Repository\ParticipateRepository;
+use App\State\JoinHuntProcessor;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: ParticipateRepository::class)]
 #[ApiResource(
     operations: [
-        new GetCollection(),
-        new Get(),
-        new Post(denormalizationContext: ['groups' => ['participate:create']]),
-        new Patch(denormalizationContext: ['groups' => ['participate:update']]),
+        new Post(
+            uriTemplate: '/hunts/{huntId}/participation',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            input: false,
+            read: false,
+            processor: JoinHuntProcessor::class,
+        ),
     ],
     normalizationContext: ['groups' => ['participate:read']],
 )]
@@ -28,17 +30,17 @@ class Participate
     #[ORM\Id]
     #[ORM\ManyToOne(inversedBy: 'participations')]
     #[ORM\JoinColumn]
-    #[Groups(['participate:create', 'participate:read'])]
+    #[Groups(['participate:read'])]
     private ?User $participant = null;
 
     #[ORM\Id]
     #[ORM\ManyToOne(inversedBy: 'participations')]
     #[ORM\JoinColumn]
-    #[Groups(['participate:create', 'participate:read'])]
+    #[Groups(['participate:read'])]
     private ?Hunt $hunt = null;
 
     #[ORM\Column(enumType: ParticipationStatus::class)]
-    #[Groups(['participate:read', 'participate:update'])]
+    #[Groups(['participate:read'])]
     private ?ParticipationStatus $participationStatus = null;
 
     #[ORM\Column]
