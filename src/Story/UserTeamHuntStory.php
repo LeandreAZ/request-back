@@ -25,8 +25,7 @@ final class UserTeamHuntStory extends Story
      */
     private function buildNonFakeData(): void
     {
-        // TODO: implémenter la méthode design() (?) pour que cette personne devienne une designeuse.
-        $claire = UserFactory::new()->create([
+        $claire = UserFactory::new()->designer()->create([
             'lastName' => 'Demo',
             'firstName' => 'Demo',
             'email' => 'contributor@example.test',
@@ -34,8 +33,7 @@ final class UserTeamHuntStory extends Story
             'image' => '/images/users/1.jpg',
             'createdAt' => new \DateTimeImmutable('2026-09-01 09:00:00'),
         ]);
-        // TODO: implémenter la méthode design() (?) pour que cette personne devienne une designeuse.
-        $hugo = UserFactory::new()->create([
+        $hugo = UserFactory::new()->designer()->create([
             'lastName' => 'Demo',
             'firstName' => 'Demo',
             'email' => 'contributor@example.test',
@@ -43,8 +41,7 @@ final class UserTeamHuntStory extends Story
             'image' => null,
             'createdAt' => new \DateTimeImmutable('2026-09-01 09:10:00'),
         ]);
-        // TODO: implémenter la méthode admin() (?) pour que cette personne devienne un administrateur.
-        $nadia = UserFactory::new()->create([
+        $nadia = UserFactory::new()->admin()->create([
             'lastName' => 'Demo',
             'firstName' => 'Demo',
             'email' => 'contributor@example.test',
@@ -104,8 +101,7 @@ final class UserTeamHuntStory extends Story
             'image' => '/images/hunts/2.jpg',
             'team' => $teamCroixRouge,
         ]);
-        // TODO: implémenter la méthode unavailable() (?) pour que ce parcours devienne indisponible..
-        $huntNoel = HuntFactory::new()->create([
+        $huntNoel = HuntFactory::new()->unavailable()->create([
             'label' => 'Chasse de Noël',
             'description' => 'Parcours festif en cours de conception',
             'difficulty' => HuntDifficulty::HARD,
