@@ -3,18 +3,24 @@
 namespace App\Factory;
 
 use App\Entity\User;
+use Symfony\Component\PasswordHasher\Hasher\NativePasswordHasher;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
+
+use function Symfony\Component\String\u;
 
 /**
  * @extends PersistentObjectFactory<User>
  */
 final class UserFactory extends PersistentObjectFactory
 {
+    /** Mot de passe en clair des comptes générés (pratique pour se connecter en démo). */
+    public const DEFAULT_PASSWORD = 'Player2026!';
+
     /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#factories-as-services
-     *
-     * @todo inject services if required
+     * Hachage mis en cache par mot de passe en clair...
      */
+    private static array $hashCache = [];
+
     public function __construct()
     {
     }
@@ -25,33 +31,56 @@ final class UserFactory extends PersistentObjectFactory
         return User::class;
     }
 
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#model-factories
-     *
-     * @todo add your default values here
-     */
     #[\Override]
     protected function defaults(): array|callable
     {
+        $firstName = mb_substr(self::faker()->firstName(), 0, 50);
+        $lastName = mb_substr(self::faker()->lastName(), 0, 50);
+
+        // contributor@example.test : réaliste et unique grâce au suffixe numérique
+        $email = sprintf(
+            '%contributor@example.test',
+            u($firstName)->ascii()->lower()->replaceMatches('/[^a-z]/', ''),
+            u($lastName)->ascii()->lower()->replaceMatches('/[^a-z]/', ''),
+            self::faker()->unique()->numberBetween(1, 99999),
+        );
+
         return [
-            'createdAt' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
-            'email' => self::faker()->text(180),
-            'firstName' => self::faker()->text(255),
-            'image' => self::faker()->text(255),
-            'lastName' => self::faker()->text(50),
-            'password' => self::faker()->text(),
-            'roles' => [],
+            'firstName' => $firstName,
+            'lastName' => mb_strtoupper($lastName),
+            'email' => $email,
+            'password' => self::DEFAULT_PASSWORD,
+            'roles' => ['ROLE_USER'],
+            'image' => null,
+            'createdAt' => \DateTimeImmutable::createFromMutable(
+                self::faker()->dateTimeBetween('-1 year', 'now')
+            ),
         ];
     }
 
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
-     */
+    /** Concepteur : peut créer et modifier les chasses de ses équipes. */
+    public function designer(): static
+    {
+        return $this->with(['roles' => ['ROLE_USER', 'ROLE_DESIGNER']]);
+    }
+
+    /** Administrateur : concepteur + gestion des utilisateurs et des équipes. */
+    public function admin(): static
+    {
+        return $this->with(['roles' => ['ROLE_USER', 'ROLE_DESIGNER', 'ROLE_ADMIN']]);
+    }
+
     #[\Override]
     protected function initialize(): static
     {
         return $this
-            // ->afterInstantiate(function(User $user): void {})
+            // Le mot de passe passé à la factory est toujours en clair : on le hache ici.
+            ->afterInstantiate(function (User $user): void {
+                static $hashCache = [];
+                $plain = $user->getPassword();
+                self::$hashCache[$plain] ??= new NativePasswordHasher()->hash($plain);
+                $user->setPassword(self::$hashCache[$plain]);
+            })
         ;
     }
 }
