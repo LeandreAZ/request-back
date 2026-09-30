@@ -7,11 +7,13 @@ use App\Enum\HuntDifficulty;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\Image;
 
 class CreateHuntType extends AbstractType
 {
@@ -39,7 +41,18 @@ class CreateHuntType extends AbstractType
                 'widget' => 'single_text',
                 'label' => 'Date de fin',
             ])
-            ->add('image')
+            ->add('image', FileType::class, [
+                'label' => 'Image de la chasse',
+                'mapped' => false,
+                'required' => false,
+                'constraints' => [
+                    new Image(
+                        maxSize: '2M',
+                        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+                        mimeTypesMessage: 'Merci de choisir une image JPG, PNG ou WebP.',
+                    ),
+                ],
+            ])
         ;
     }
 
