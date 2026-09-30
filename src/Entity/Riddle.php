@@ -5,6 +5,7 @@ namespace App\Entity;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\NotExposed;
 use App\Enum\RiddleDifficulty;
 use App\Enum\RiddleType;
 use App\Repository\RiddleRepository;
@@ -19,7 +20,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\UniqueConstraint(name: 'UNIQ_RIDDLE_ORDER', columns: ['hunt_id', 'riddle_order'])]
 #[ApiResource(
     operations: [
-        new Get(),
+        new NotExposed(),
         new Get(
             uriTemplate: '/hunts/{huntId}/riddle',
             uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
