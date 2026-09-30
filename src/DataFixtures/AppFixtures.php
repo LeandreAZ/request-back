@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+use App\Story\GameProgressStory;
 use App\Story\RiddleGameStory;
 use App\Story\UserTeamHuntStory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -13,5 +14,6 @@ class AppFixtures extends Fixture
     {
         UserTeamHuntStory::load();
         RiddleGameStory::load();
+        GameProgressStory::load();
     }
 }
