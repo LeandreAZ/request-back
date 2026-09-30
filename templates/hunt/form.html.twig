@@ -71,11 +71,19 @@
                     </div>
                 </div>
 
+                {# Image (facultative) #}
+                <div class="request-field">
+                    {{ form_label(form.image, null, {label_attr: {class: 'request-label d-inline-block'}}) }}
+                    <span class="request-optional">facultatif</span>
+                    {{ form_widget(form.image, {attr: {class: 'request-input request-file', accept: 'image/jpeg,image/png,image/webp'}}) }}
+                    <div class="request-error">{{ form_errors(form.image) }}</div>
+                </div>
+
                 <button type="submit" class="request-submit">
                     {{ button_label|default('Créer la chasse') }}
                 </button>
 
-                {{ form_end(form, {render_rest: false}) }}
+                {{ form_end(form) }}
             </div>
         </div>
     </section>
