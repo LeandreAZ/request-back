@@ -57,6 +57,9 @@ class Participate
     #[Groups(['participate:read'])]
     private ?int $currentMalus = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $resumedAt = null;
+
     public function getParticipant(): ?User
     {
         return $this->participant;
@@ -137,6 +140,18 @@ class Participate
     public function setCurrentMalus(int $currentMalus): static
     {
         $this->currentMalus = $currentMalus;
+
+        return $this;
+    }
+
+    public function getResumedAt(): ?\DateTimeImmutable
+    {
+        return $this->resumedAt;
+    }
+
+    public function setResumedAt(?\DateTimeImmutable $resumedAt): static
+    {
+        $this->resumedAt = $resumedAt;
 
         return $this;
     }
