@@ -9,6 +9,8 @@ use App\Factory\TeamFactory;
 use App\Factory\UserFactory;
 use Zenstruck\Foundry\Story;
 
+use function Zenstruck\Foundry\faker;
+
 final class UserTeamHuntStory extends Story
 {
     public function build(): void
@@ -119,5 +121,18 @@ final class UserTeamHuntStory extends Story
 
     private function buildFakeData(): void
     {
+        UserFactory::createMany(30, ['roles' => ['ROLE_USER']]);
+
+        $teams = TeamFactory::createMany(4);
+        foreach ($teams as $team) {
+            BelongFactory::createMany(2, [
+                'team' => $team,
+                'participant' => UserFactory::new(['roles' => ['ROLE_USER', 'ROLE_DESIGNER']]),
+            ]);
+        }
+
+        $this->addToPool('fakeHunts', HuntFactory::createMany(10, fn () => [
+            'team' => faker()->randomElement($teams),
+        ]));
     }
 }
