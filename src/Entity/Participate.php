@@ -3,11 +3,13 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
 use App\Enum\ParticipationStatus;
 use App\Repository\ParticipateRepository;
 use App\State\JoinHuntProcessor;
+use App\State\MyParticipationProvider;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -20,6 +22,11 @@ use Symfony\Component\Serializer\Attribute\Groups;
             input: false,
             read: false,
             processor: JoinHuntProcessor::class,
+        ),
+        new Get(
+            uriTemplate: '/hunts/{huntId}/participation',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            provider: MyParticipationProvider::class,
         ),
     ],
     normalizationContext: ['groups' => ['participate:read']],
