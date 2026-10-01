@@ -14,7 +14,9 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: RiddleRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_RIDDLE_ORDER', columns: ['hunt_id', 'riddle_order'])]
@@ -29,6 +31,8 @@ use Symfony\Component\Serializer\Attribute\Groups;
     ],
     normalizationContext: ['groups' => ['riddle:read']],
 )]
+#[ORM\UniqueConstraint(name: 'UNIQ_RIDDLE_ORDER', columns: ['hunt_id', 'riddle_order'])]
+#[UniqueEntity(fields: ['hunt', 'riddleOrder'], errorPath: 'riddleOrder', message: 'Cet ordre est déjà utilisé par une autre énigme de cette chasse.')]
 class Riddle
 {
     #[ORM\Id]
@@ -43,6 +47,8 @@ class Riddle
 
     #[ORM\Column(length: 50)]
     #[Groups(['riddle:read'])]
+    #[Assert\NotBlank(message: 'Le titre de l\'énigme est obligatoire.')]
+    #[Assert\Length(max: 50)]
     private ?string $title = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -58,6 +64,8 @@ class Riddle
 
     #[ORM\Column]
     #[Groups(['riddle:read'])]
+    #[Assert\NotNull(message: 'L\'ordre est obligatoire.')]
+    #[Assert\Positive(message: 'L\'ordre doit être supérieur à 0.')]
     private ?int $riddleOrder = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 9, scale: 6, nullable: true)]
