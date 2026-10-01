@@ -3,10 +3,8 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\NotExposed;
 use App\Repository\TeamRepository;
-use App\State\MyTeamsProvider;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -14,14 +12,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: TeamRepository::class)]
 #[ApiResource(
-    operations: [
-        new GetCollection(),
-        new Get(),
-        new GetCollection(
-            uriTemplate: '/me/teams',
-            provider: MyTeamsProvider::class,
-        ),
-    ],
+    operations: [new NotExposed()],
     normalizationContext: ['groups' => ['team:read']],
 )]
 class Team
