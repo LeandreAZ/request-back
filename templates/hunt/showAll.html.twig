@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Les chasses - Re'Quest{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+
+        <!-- Fil d'ariane -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}" class="request-link-arrow">Accueil</a></li>
+                <li class="breadcrumb-item active text-white fw-semibold" aria-current="page">Les chasses</li>
+            </ol>
+        </nav>
+
+        <!-- En-tête de la page -->
+        <div class="mb-5">
+            <span class="text-uppercase tracking-wider small hunt-meta fw-bold d-block mb-2">Découvrir</span>
+            <h1 class="page-title fw-bold mb-3">Les chasses</h1>
+            <p class="hunt-meta lead mb-0">
+                Parcours l'ensemble des chasses disponibles et choisis celle qui te donne envie de te lancer.
+            </p>
+        </div>
+
+        <!-- Grille des chasses (Responsive) -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for hunt in hunts %}
+                <div class="col">
+                    <div class="card h-100 hunt-card rounded-3 p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <!-- Titre -->
+                            <h3 class="hunt-card-title fw-bold mb-3">{{ hunt.label }}</h3>
+
+                            <!-- Difficulté (Enum) -->
+                            <div class="mb-4">
+                                <span class="badge badge-difficulty text-uppercase rounded-1">
+                                    {{ hunt.difficulty.value|upper }}
+                                </span>
+                            </div>
+
+                            <!-- Énigmes et participants -->
+                            <div class="d-flex flex-wrap gap-3 mb-4 hunt-meta small">
+                                <span>
+                                    ✦ {{ hunt.riddles|length }} {{ hunt.riddles|length > 1 ? 'énigmes' : 'énigme' }}
+                                </span>
+                                <span>
+                                    👥 {{ hunt.participations|length }} {{ hunt.participations|length > 1 ? 'participants inscrits' : 'participant inscrit' }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Action unique : consulter -->
+                        <div>
+                            <a href="#" class="btn-request-action primary text-decoration-none">Voir la chasse</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <!-- Aucune chasse en base -->
+                <div class="col-12 text-center py-5">
+                    <div class="p-5 hunt-card rounded-3">
+                        <p class="hunt-meta mb-0">Aucune chasse disponible pour le moment.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+{% endblock %}
