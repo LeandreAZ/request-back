@@ -9,11 +9,13 @@ use ApiPlatform\State\ProcessorInterface;
 use App\Entity\Participate;
 use App\Entity\Play;
 use App\Enum\ParticipationStatus;
+use App\Repository\BelongRepository;
 use App\Repository\HuntRepository;
 use App\Repository\ParticipateRepository;
 use App\Repository\RiddleRepository;
 use App\Service\CurrentPlayer;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
@@ -29,6 +31,7 @@ final class JoinHuntProcessor implements ProcessorInterface
         private readonly HuntRepository $huntRepository,
         private readonly ParticipateRepository $participateRepository,
         private readonly RiddleRepository $riddleRepository,
+        private readonly BelongRepository $belongRepository,
     ) {
     }
 
@@ -45,6 +48,11 @@ final class JoinHuntProcessor implements ProcessorInterface
 
         if (null !== $this->participateRepository->findOneBy(['participant' => $player, 'hunt' => $hunt])) {
             throw new ConflictHttpException('You already joined this hunt.');
+        }
+
+        // A designer cannot play a hunt created by his own team
+        if (null !== $this->belongRepository->findOneBy(['participant' => $player, 'team' => $hunt->getTeam()])) {
+            throw new AccessDeniedHttpException('You cannot play a hunt designed by your own team.');
         }
 
         $firstRiddle = $this->riddleRepository->findOneBy(['hunt' => $hunt], ['riddleOrder' => 'ASC'])

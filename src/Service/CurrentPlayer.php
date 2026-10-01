@@ -5,18 +5,13 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Entity\User;
-use App\Repository\UserRepository;
 use Symfony\Bundle\SecurityBundle\Security;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 final class CurrentPlayer
 {
     public function __construct(
         private readonly Security $security,
-        private readonly UserRepository $userRepository,
-        #[Autowire('%kernel.environment%')]
-        private readonly string $environment,
     ) {
     }
 
@@ -27,15 +22,6 @@ final class CurrentPlayer
             return $user;
         }
 
-        // supprimer ce bloc de code ci-dessous
-        // temporairement présent tant que le jeton JWT n'a pas été implémenté
-        if ('dev' === $this->environment) {
-            $fallback = $this->userRepository->findOneBy([], ['id' => 'ASC']);
-            if (null !== $fallback) {
-                return $fallback;
-            }
-        }
-
-        throw new AccessDeniedHttpException('Authentication required.');
+        throw new UnauthorizedHttpException('Bearer', 'Authentication required.');
     }
 }

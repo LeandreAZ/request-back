@@ -36,6 +36,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['user:read', 'me:read']],
             denormalizationContext: ['groups' => ['user:write']],
             security: "is_granted('ROLE_USER')",
+            read: true,
             provider: MeProvider::class,
             processor: UserPasswordHasherProcessor::class,
         ),
