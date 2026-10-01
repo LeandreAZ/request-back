@@ -955,3 +955,129 @@ body {
     color: rgba(251, 246, 236, .75);
     font-size: 14px;
 }
+
+/* ============================================================
+   PAGE INSCRIPTION
+   ============================================================ */
+
+.register-page {
+    background-color: #24151f;
+}
+
+
+/* Description du header */
+
+.page-header .hero-description {
+    max-width: 620px;
+
+    color: rgba(251, 246, 236, .78);
+
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.register-card {
+    background-color: #2a1a26;
+
+    border: 1px solid rgba(251, 246, 236, .12);
+    border-radius: 8px;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .30);
+}
+
+.register-card h2 {
+    margin: 0 0 6px;
+
+    color: var(--request-cream);
+
+    font-family: var(--font-title);
+    font-size: 28px;
+}
+
+.register-card .form-control {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    background-color: #241520;
+    color: var(--request-cream);
+
+    border: 1px solid rgba(251, 246, 236, .18);
+    border-radius: 4px;
+
+    font-family: var(--font-text);
+    font-size: 16px;
+}
+
+.register-card .form-control::placeholder {
+    color: rgba(251, 246, 236, .35);
+}
+
+.register-card .form-control:focus {
+    background-color: #241520;
+    color: var(--request-cream);
+
+    border-color: var(--request-gold);
+
+    box-shadow: 0 0 0 .15rem rgba(201, 162, 39, .2);
+}
+
+
+.register-card .form-check {
+    padding-left: 1.7em;
+}
+
+.register-card .form-check-input {
+    background-color: #241520;
+
+    border-color: rgba(251, 246, 236, .3);
+}
+
+.register-card .form-check-input:checked {
+    background-color: var(--request-gold);
+    border-color: var(--request-gold);
+}
+
+.register-card .form-check-label {
+    color: rgba(251, 246, 236, .8);
+
+    font-size: 14px;
+}
+
+
+.register-card .request-link-arrow {
+    color: var(--request-gold);
+}
+
+.register-card .request-link-arrow:hover {
+    color: #dfba32;
+}
+
+
+.register-card .form-error-message,
+.register-card .invalid-feedback,
+.register-card .form-errors {
+    color: #e88aa1;
+    font-size: 13px;
+}
+
+
+@media (max-width: 767.98px) {
+
+    .page-header {
+        padding-top: 30px;
+    }
+
+    .page-header .hero-description {
+        font-size: 16px;
+    }
+
+    .form-section {
+        padding-top: 35px;
+    }
+
+    .request-form-card {
+        padding: 22px 20px 24px;
+    }
+}
+
