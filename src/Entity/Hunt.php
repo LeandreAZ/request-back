@@ -13,6 +13,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: HuntRepository::class)]
 #[ApiResource(
@@ -33,10 +34,13 @@ class Hunt
 
     #[ORM\Column(length: 50)]
     #[Groups(['hunt:read'])]
+    #[Assert\NotBlank(message: 'Le titre de la chasse est obligatoire.')]
+    #[Assert\Length(max: 50)]
     private ?string $label = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     #[Groups(['hunt:read'])]
+    #[Assert\Length(max: 255)]
     private ?string $description = null;
 
     #[ORM\Column(enumType: HuntDifficulty::class)]
@@ -49,10 +53,13 @@ class Hunt
 
     #[ORM\Column]
     #[Groups(['hunt:read'])]
+    #[Assert\NotNull(message: 'La date de début est obligatoire.')]
     private ?\DateTimeImmutable $dateStart = null;
 
     #[ORM\Column]
     #[Groups(['hunt:read'])]
+    #[Assert\NotNull(message: 'La date de fin est obligatoire.')]
+    #[Assert\GreaterThan(propertyPath: 'dateStart', message: 'La date de fin doit être postérieure à la date de début.')]
     private ?\DateTimeImmutable $dateEnd = null;
 
     #[ORM\Column]

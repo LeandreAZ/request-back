@@ -6,6 +6,7 @@ use ApiPlatform\Metadata\ApiResource;
 use App\Repository\ChoiceRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ChoiceRepository::class)]
 #[ApiResource(
@@ -21,6 +22,8 @@ class Choice
 
     #[ORM\Column(length: 50)]
     #[Groups(['riddle:read'])]
+    #[Assert\NotBlank(message: 'Le libellé du choix est obligatoire.')]
+    #[Assert\Length(max: 50)]
     private ?string $label = null;
 
     #[ORM\Column]
