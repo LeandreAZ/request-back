@@ -859,3 +859,72 @@ body {
     font-size: 14px;
     color: rgba(251, 246, 236, .8);
 }
+
+/* ============================================================
+   ESPACE CONCEPTEUR : MES CHASSES
+   ============================================================ */
+
+/* Breadcrumb customisé */
+.breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(251, 246, 236, .35);
+}
+
+/* Carte de chasse */
+.hunt-card {
+    background-color: #2b1a26;
+    border: 1px solid rgba(201, 162, 39, .22);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.hunt-card:hover {
+    border-color: rgba(201, 162, 39, .45);
+    transform: translateY(-2px);
+}
+
+.hunt-card-title {
+    font-family: var(--font-title);
+    font-size: 19px;
+    color: var(--request-cream);
+    line-height: 1.2;
+}
+
+/* Badge Difficulté */
+.badge-difficulty {
+    background-color: rgba(123, 45, 66, .45);
+    border: 1px solid rgba(123, 45, 66, .75);
+    color: #f7aab9;
+    font-size: 10px;
+    letter-spacing: .5px;
+    padding: 4px 10px;
+}
+
+/* Boutons d'action principaux */
+.btn-request-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-family: var(--font-text);
+    font-size: 13px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.btn-request-action.primary {
+    background-color: var(--request-gold);
+    color: var(--request-chocolate);
+    border: 1px solid var(--request-gold);
+}
+
+.btn-request-action.primary:hover {
+    background-color: #dfba32;
+    border-color: #dfba32;
+    transform: translateY(-1px);
+}
+
+.hunt-meta {
+    color: rgba(251, 246, 236, .75);
+    font-size: 14px;
+}
