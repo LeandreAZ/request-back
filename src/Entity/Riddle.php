@@ -4,9 +4,12 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\NotExposed;
 use App\Enum\RiddleDifficulty;
 use App\Enum\RiddleType;
 use App\Repository\RiddleRepository;
+use App\State\CurrentRiddleProvider;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -14,8 +17,16 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: RiddleRepository::class)]
+#[ORM\UniqueConstraint(name: 'UNIQ_RIDDLE_ORDER', columns: ['hunt_id', 'riddle_order'])]
 #[ApiResource(
-    operations: [new Get()],
+    operations: [
+        new NotExposed(),
+        new Get(
+            uriTemplate: '/hunts/{huntId}/riddle',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            provider: CurrentRiddleProvider::class,
+        ),
+    ],
     normalizationContext: ['groups' => ['riddle:read']],
 )]
 class Riddle
@@ -50,9 +61,11 @@ class Riddle
     private ?int $riddleOrder = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 9, scale: 6, nullable: true)]
+    #[Groups(['riddle:read'])]
     private ?string $longitude = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 9, scale: 6, nullable: true)]
+    #[Groups(['riddle:read'])]
     private ?string $latitude = null;
 
     #[ORM\Column]

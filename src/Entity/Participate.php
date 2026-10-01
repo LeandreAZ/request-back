@@ -5,20 +5,68 @@ namespace App\Entity;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use App\Dto\AnswerInput;
+use App\Dto\AnswerResult;
+use App\Dto\LeaderboardEntry;
 use App\Enum\ParticipationStatus;
 use App\Repository\ParticipateRepository;
+use App\State\AnswerProcessor;
+use App\State\JoinHuntProcessor;
+use App\State\LeaderboardProvider;
+use App\State\MyParticipationProvider;
+use App\State\MyParticipationsProvider;
+use App\State\PauseResumeProcessor;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: ParticipateRepository::class)]
 #[ApiResource(
     operations: [
-        new GetCollection(),
-        new Get(),
-        new Post(denormalizationContext: ['groups' => ['participate:create']]),
-        new Patch(denormalizationContext: ['groups' => ['participate:update']]),
+        new Post(
+            uriTemplate: '/hunts/{huntId}/participation',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            input: false,
+            read: false,
+            processor: JoinHuntProcessor::class,
+        ),
+        new Get(
+            uriTemplate: '/hunts/{huntId}/participation',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            provider: MyParticipationProvider::class,
+        ),
+        new Patch(
+            uriTemplate: '/hunts/{huntId}/participation',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            denormalizationContext: ['groups' => ['participate:update']],
+            provider: MyParticipationProvider::class,
+            processor: PauseResumeProcessor::class,
+        ),
+        new GetCollection(
+            uriTemplate: '/me/participations',
+            provider: MyParticipationsProvider::class,
+        ),
+        new Post(
+            uriTemplate: '/hunts/{huntId}/answer',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            status: 200,
+            normalizationContext: ['groups' => ['answer:read']],
+            denormalizationContext: ['groups' => ['answer:write']],
+            input: AnswerInput::class,
+            output: AnswerResult::class,
+            read: false,
+            processor: AnswerProcessor::class,
+        ),
+        new GetCollection(
+            uriTemplate: '/hunts/{huntId}/leaderboard',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            paginationEnabled: false,
+            normalizationContext: ['groups' => ['leaderboard:read']],
+            output: LeaderboardEntry::class,
+            provider: LeaderboardProvider::class,
+        ),
     ],
     normalizationContext: ['groups' => ['participate:read']],
 )]
@@ -28,13 +76,13 @@ class Participate
     #[ORM\Id]
     #[ORM\ManyToOne(inversedBy: 'participations')]
     #[ORM\JoinColumn]
-    #[Groups(['participate:create', 'participate:read'])]
+    #[Groups(['participate:read'])]
     private ?User $participant = null;
 
     #[ORM\Id]
     #[ORM\ManyToOne(inversedBy: 'participations')]
     #[ORM\JoinColumn]
-    #[Groups(['participate:create', 'participate:read'])]
+    #[Groups(['participate:read'])]
     private ?Hunt $hunt = null;
 
     #[ORM\Column(enumType: ParticipationStatus::class)]
@@ -56,6 +104,9 @@ class Participate
     #[ORM\Column]
     #[Groups(['participate:read'])]
     private ?int $currentMalus = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $resumedAt = null;
 
     public function getParticipant(): ?User
     {
@@ -139,5 +190,30 @@ class Participate
         $this->currentMalus = $currentMalus;
 
         return $this;
+    }
+
+    public function getResumedAt(): ?\DateTimeImmutable
+    {
+        return $this->resumedAt;
+    }
+
+    public function setResumedAt(?\DateTimeImmutable $resumedAt): static
+    {
+        $this->resumedAt = $resumedAt;
+
+        return $this;
+    }
+
+    public function addElapsedTime(\DateTimeImmutable $now): int
+    {
+        if (null === $this->resumedAt) {
+            return 0;
+        }
+
+        $elapsed = max(0, $now->getTimestamp() - $this->resumedAt->getTimestamp());
+        $this->currentTime = ($this->currentTime ?? 0) + $elapsed;
+        $this->resumedAt = $now;
+
+        return $elapsed;
     }
 }
