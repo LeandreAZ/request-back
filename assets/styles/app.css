@@ -148,13 +148,6 @@ body {
     overflow-x: hidden;
 }
 
-main {
-    min-height: 100vh;
-}
-
-
-
-
 .hero-section {
     position: relative;
 
@@ -527,113 +520,6 @@ main {
 }
 
 
-.campus-info {
-    min-height: 48px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 4px;
-
-    border-top: 1px solid rgba(251, 246, 236, .12);
-    border-bottom: 1px solid rgba(251, 246, 236, .12);
-
-    color: rgba(251, 246, 236, .8);
-
-    font-size: 14px;
-}
-
-.campus-info span {
-    white-space: nowrap;
-}
-
-
-.steps-section {
-    padding: 58px 0 85px;
-
-    background-color: #24151f;
-}
-
-
-.steps-heading {
-    margin-bottom: 45px;
-}
-
-
-.steps-heading h2 {
-    margin: 0 0 8px;
-
-    color: var(--request-cream);
-
-    font-family: var(--font-title);
-
-    font-size: 30px;
-
-    line-height: 1;
-}
-
-
-.steps-heading p {
-    margin: 0;
-
-    color: rgba(251, 246, 236, .65);
-
-    font-size: 14px;
-}
-
-
-.steps-row {
-    text-align: center;
-}
-
-
-.step {
-    padding: 0 30px;
-}
-
-
-.step-number {
-    margin-bottom: 4px;
-
-    color: var(--request-gold);
-
-    font-family: var(--font-title);
-
-    font-size: 48px;
-
-    line-height: 1;
-}
-
-
-.step h3 {
-    margin: 5px 0 8px;
-
-    color: var(--request-cream);
-
-    font-family: var(--font-text);
-
-    font-size: 14px;
-
-    font-weight: 800;
-}
-
-
-.step p {
-    max-width: 190px;
-
-    margin: auto;
-
-    color: rgba(251, 246, 236, .65);
-
-    font-size: 14px;
-
-    line-height: 1.4;
-}
-
-
-
-
 @media (max-width: 991.98px) {
 
     .hero-content {
@@ -646,16 +532,6 @@ main {
 
     .riddle-wrapper {
         margin-top: 40px;
-    }
-
-    .campus-info {
-        overflow-x: auto;
-        gap: 25px;
-        justify-content: flex-start;
-    }
-
-    .campus-info span {
-        flex-shrink: 0;
     }
 }
 
@@ -682,18 +558,6 @@ main {
     .riddle-card {
         width: 100%;
         max-width: 310px;
-    }
-
-    .steps-section {
-        padding-top: 45px;
-    }
-
-    .steps-heading h2 {
-        font-size: 27px;
-    }
-
-    .step {
-        margin-bottom: 45px;
     }
 }
 
