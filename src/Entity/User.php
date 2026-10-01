@@ -21,7 +21,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
-#[UniqueEntity(fields: ['email'], message: 'This email is already used.')]
+#[UniqueEntity(fields: ['email'], message: 'Cet email est déjà utilisé.')]
 #[ApiResource(
     operations: [
         new Get(),
@@ -57,9 +57,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
+    #[Assert\Email(message: 'L\'email n\'est pas valide.')]
+    #[Assert\Length(max: 180)]
     #[Groups(['me:read', 'user:create'])]
     #[Assert\NotBlank(groups: ['user:create'])]
-    #[Assert\Email]
     private ?string $email = null;
 
     #[Groups(['user:write'])]
@@ -81,12 +82,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 50)]
     #[Groups(['user:read', 'user:write'])]
-    #[Assert\NotBlank(groups: ['user:create'])]
+    #[Assert\NotBlank(message: 'Le nom est obligatoire.', groups: ['user:create'])]
+    #[Assert\Length(max: 50)]
     private ?string $lastName = null;
 
     #[ORM\Column(length: 255)]
     #[Groups(['user:read', 'user:write'])]
-    #[Assert\NotBlank(groups: ['user:create'])]
+    #[Assert\NotBlank(message: 'Le prénom est obligatoire.', groups: ['user:create'])]
+    #[Assert\Length(max: 255)]
     private ?string $firstName = null;
 
     #[ORM\Column(length: 255, nullable: true)]
