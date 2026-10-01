@@ -13,6 +13,7 @@ use App\Dto\AnswerResult;
 use App\Dto\LeaderboardEntry;
 use App\Enum\ParticipationStatus;
 use App\Repository\ParticipateRepository;
+use App\Validator\NotOwnTeamHunt;
 use App\State\AnswerProcessor;
 use App\State\JoinHuntProcessor;
 use App\State\LeaderboardProvider;
@@ -20,6 +21,7 @@ use App\State\MyParticipationProvider;
 use App\State\MyParticipationsProvider;
 use App\State\PauseResumeProcessor;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: ParticipateRepository::class)]
@@ -71,6 +73,8 @@ use Symfony\Component\Serializer\Attribute\Groups;
     normalizationContext: ['groups' => ['participate:read']],
 )]
 #[ORM\UniqueConstraint(name: 'UNIQ_PARTICIPATE', columns: ['participant_id', 'hunt_id'])]
+#[UniqueEntity(fields: ['participant', 'hunt'], message: 'Ce joueur participe déjà à cette chasse.', errorPath: 'hunt')]
+#[NotOwnTeamHunt]
 class Participate
 {
     #[ORM\Id]
