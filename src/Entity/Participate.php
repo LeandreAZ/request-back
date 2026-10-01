@@ -10,10 +10,12 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Dto\AnswerInput;
 use App\Dto\AnswerResult;
+use App\Dto\LeaderboardEntry;
 use App\Enum\ParticipationStatus;
 use App\Repository\ParticipateRepository;
 use App\State\AnswerProcessor;
 use App\State\JoinHuntProcessor;
+use App\State\LeaderboardProvider;
 use App\State\MyParticipationProvider;
 use App\State\MyParticipationsProvider;
 use App\State\PauseResumeProcessor;
@@ -56,6 +58,14 @@ use Symfony\Component\Serializer\Attribute\Groups;
             output: AnswerResult::class,
             read: false,
             processor: AnswerProcessor::class,
+        ),
+        new GetCollection(
+            uriTemplate: '/hunts/{huntId}/leaderboard',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            paginationEnabled: false,
+            normalizationContext: ['groups' => ['leaderboard:read']],
+            output: LeaderboardEntry::class,
+            provider: LeaderboardProvider::class,
         ),
     ],
     normalizationContext: ['groups' => ['participate:read']],
