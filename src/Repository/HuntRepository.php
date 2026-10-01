@@ -16,6 +16,18 @@ class HuntRepository extends ServiceEntityRepository
         parent::__construct($registry, Hunt::class);
     }
 
+    /**
+     * @return Hunt[]
+     */
+    public function findAllOrderedByTitle(): array
+    {
+        $qb = $this->createQueryBuilder('h')
+            ->orderBy('h.label', 'ASC');
+        $query = $qb->getQuery();
+
+        return $query->getResult();
+    }
+
     //    /**
     //     * @return Hunt[] Returns an array of Hunt objects
     //     */

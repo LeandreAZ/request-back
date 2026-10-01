@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Hunt;
 use App\Form\CreateHuntType;
+use App\Repository\HuntRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -18,6 +19,16 @@ final class HuntController extends AbstractController
     {
         return $this->render('hunt/index.html.twig', [
             'controller_name' => 'HuntController',
+        ]);
+    }
+
+    #[Route('/hunt/all', name: 'all_hunts', methods: ['GET'])]
+    public function showAll(HuntRepository $huntRepository): Response
+    {
+        $hunts = $huntRepository->findAllOrderedByTitle();
+
+        return $this->render('hunt/showAll.html.twig', [
+            'hunts' => $hunts,
         ]);
     }
 
