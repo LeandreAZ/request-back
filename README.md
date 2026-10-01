@@ -17,6 +17,8 @@ Back-end and API part of Re'Quest, a treasure hunt application for the computer 
 git clone https://example.invalid
 cd sae5-01-back
 composer install
+echo "JWT_PASSPHRASE=choose_your_own_passphrase" >> .env.local
+php bin/console lexik:jwt:generate-keypair
 docker compose up -d
 composer db:reset
 composer start
@@ -70,6 +72,35 @@ This single command drops the database, recreates it, runs the migrations and lo
 
 The fixtures contain two kinds of data: handwritten data covering every business rule (test accounts, one hunt per difficulty, one riddle of each type), and generated data produced by Foundry to provide realistic volume.
 
+### API authentication (JWT)
+
+The API authenticates its users with a JWT token. The token is signed with a private key and checked with a public key. These keys are never versioned: each developer generates their own after cloning.
+
+First define a passphrase of your choice in `.env.local` (never in `.env`, which is versioned):
+
+```bash
+echo "JWT_PASSPHRASE=choose_your_own_passphrase" >> .env.local
+```
+
+Then generate the key pair, which uses this passphrase:
+
+```bash
+php bin/console lexik:jwt:generate-keypair
+```
+
+The keys are created in `config/jwt/` and ignored by Git. If you change the passphrase later, regenerate the keys:
+
+```bash
+php bin/console lexik:jwt:generate-keypair --overwrite
+```
+
+To check that authentication works, request a token with a test account:
+
+```bash
+curl -X POST https://127.0.0.1:8000/api/login -k -H "Content-Type: application/json" -d '{"email":"contributor@example.test","password":"Player2026!"}'
+```
+
+The response contains a `token`. Send it in the `Authorization: Bearer <token>` header to call the protected routes (current participation, riddle, answers, profile).
 ### Running
 
 ```bash

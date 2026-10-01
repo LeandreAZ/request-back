@@ -30,6 +30,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new Post(
             uriTemplate: '/hunts/{huntId}/participation',
             uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            security: "is_granted('ROLE_USER')",
             input: false,
             read: false,
             processor: JoinHuntProcessor::class,
@@ -37,17 +38,20 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new Get(
             uriTemplate: '/hunts/{huntId}/participation',
             uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            security: "is_granted('ROLE_USER')",
             provider: MyParticipationProvider::class,
         ),
         new Patch(
             uriTemplate: '/hunts/{huntId}/participation',
             uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
             denormalizationContext: ['groups' => ['participate:update']],
+            security: "is_granted('ROLE_USER')",
             provider: MyParticipationProvider::class,
             processor: PauseResumeProcessor::class,
         ),
         new GetCollection(
             uriTemplate: '/me/participations',
+            security: "is_granted('ROLE_USER')",
             provider: MyParticipationsProvider::class,
         ),
         new Post(
@@ -56,6 +60,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
             status: 200,
             normalizationContext: ['groups' => ['answer:read']],
             denormalizationContext: ['groups' => ['answer:write']],
+            security: "is_granted('ROLE_USER')",
             input: AnswerInput::class,
             output: AnswerResult::class,
             read: false,
