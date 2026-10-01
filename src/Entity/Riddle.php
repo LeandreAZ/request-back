@@ -26,6 +26,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         new Get(
             uriTemplate: '/hunts/{huntId}/riddle',
             uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            security: "is_granted('ROLE_USER')",
             provider: CurrentRiddleProvider::class,
         ),
     ],

@@ -13,10 +13,31 @@ Back-end and API part of Re'Quest, a treasure hunt application for the computer 
 
 ### Quick start
 
+Copy the whole block and paste it in a terminal. It installs everything and starts the server.
+
+To copy a block, hover it and click the copy icon in its top-right corner. This works for every command block in this README.
+
+Linux, macOS, Git Bash:
+
 ```bash
 git clone https://example.invalid
 cd sae5-01-back
 composer install
+echo "JWT_PASSPHRASE=request_dev_passphrase" >> .env.local
+php bin/console lexik:jwt:generate-keypair
+docker compose up -d
+composer db:reset
+composer start
+```
+
+Windows PowerShell:
+
+```powershell
+git clone https://example.invalid
+cd sae5-01-back
+composer install
+Add-Content -Path .env.local -Value "JWT_PASSPHRASE=request_dev_passphrase"
+php bin/console lexik:jwt:generate-keypair
 docker compose up -d
 composer db:reset
 composer start
@@ -46,7 +67,13 @@ docker compose up -d
 | --- | --- | --- |
 | PostgreSQL | Application database server | `localhost:5432` |
 | Adminer | Web interface to inspect the database | http://localhost:7080 (automatic login) |
-| Mailpit | Catches the emails sent by the application | run `docker compose port mailer 8025` to get the address |
+| Mailpit | Catches the emails sent by the application | given by the command below |
+
+To get the Mailpit address:
+
+```bash
+docker compose port mailer 8025
+```
 
 Check that the database answers:
 
@@ -69,6 +96,52 @@ composer db:reset
 This single command drops the database, recreates it, runs the migrations and loads the fixtures. Use it whenever an entity changes.
 
 The fixtures contain two kinds of data: handwritten data covering every business rule (test accounts, one hunt per difficulty, one riddle of each type), and generated data produced by Foundry to provide realistic volume.
+
+### API authentication (JWT)
+
+The API authenticates its users with a JWT token. The token is signed with a private key and checked with a public key. These keys are never versioned: each developer generates their own after cloning.
+
+First define a passphrase in `.env.local` (never in `.env`, which is versioned). The value below works as is; you may replace `request_dev_passphrase` with your own.
+
+Linux, macOS, Git Bash:
+
+```bash
+echo "JWT_PASSPHRASE=request_dev_passphrase" >> .env.local
+```
+
+Windows PowerShell:
+
+```powershell
+Add-Content -Path .env.local -Value "JWT_PASSPHRASE=request_dev_passphrase"
+```
+
+Then generate the key pair, which uses this passphrase:
+
+```bash
+php bin/console lexik:jwt:generate-keypair
+```
+
+The keys are created in `config/jwt/` and ignored by Git. If you change the passphrase later, regenerate the keys:
+
+```bash
+php bin/console lexik:jwt:generate-keypair --overwrite
+```
+
+To check that authentication works, request a token with a test account (the server must be running).
+
+Linux, macOS, Git Bash:
+
+```bash
+curl -k -X POST https://127.0.0.1:8000/api/login -H "Content-Type: application/json" -d '{"email":"contributor@example.test","password":"Player2026!"}'
+```
+
+Windows PowerShell:
+
+```powershell
+curl.exe -k -X POST https://127.0.0.1:8000/api/login -H "Content-Type: application/json" -d '{\"email\":\"contributor@example.test\",\"password\":\"Player2026!\"}'
+```
+
+The response contains a `token`. Send it in the `Authorization: Bearer <token>` header to call the protected routes (current participation, riddle, answers, profile).
 
 ### Running
 
