@@ -14,13 +14,13 @@ class DashboardController extends AbstractDashboardController
     public function index(): Response
     {
         // c'est la route vers lequel est redirigé l'administrateur en premier
-        return $this->redirectToRoute('admin_user_index');
+        return $this->render('admin/dashboard.html.twig');
     }
 
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('Sae5 01 Back');
+            ->setTitle("Re'Quest");
     }
 
     public function configureMenuItems(): iterable
