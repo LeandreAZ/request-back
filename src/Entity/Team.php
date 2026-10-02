@@ -96,6 +96,19 @@ class Team
     }
 
     /**
+     * renvoie les membres de l'équipe.
+     *
+     * @return list<User>
+     */
+    public function getMembers(): array
+    {
+        return $this->belongs
+            ->map(fn (Belong $belong) => $belong->getParticipant())
+            ->filter(fn (?User $user) => null !== $user)
+            ->getValues();
+    }
+
+    /**
      * @return Collection<int, Belong>
      */
     public function getBelongs(): Collection
