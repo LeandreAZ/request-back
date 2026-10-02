@@ -1,0 +1,15 @@
+riddle_type:
+    text: Texte
+    multiple_choice: QCM
+    qr_code: QR code
+    gps: GPS
+
+riddle_difficulty:
+    easy: Facile
+    intermediate: Moyenne
+    hard: Difficile
+
+hunt_difficulty:
+    easy: Facile
+    medium: Moyenne
+    hard: Difficile

@@ -305,4 +305,9 @@ class Riddle
 
         return $this;
     }
+
+    public function __toString(): string
+    {
+        return \sprintf('%s n°%d : %s', $this->hunt?->getLabel(), $this->riddleOrder, $this->title);
+    }
 }
