@@ -79,6 +79,13 @@
                     <div class="request-error">{{ form_errors(form.image) }}</div>
                 </div>
 
+                {# Équipe #}
+                <div class="request-field">
+                    {{ form_label(form.team, null, {label_attr: {class: 'request-label is-required'}}) }}
+                    {{ form_widget(form.team, {attr: {class: 'request-select'}}) }}
+                    <div class="request-error">{{ form_errors(form.team) }}</div>
+                </div>
+
                 <button type="submit" class="request-submit">
                     {{ button_label|default('Créer la chasse') }}
                 </button>

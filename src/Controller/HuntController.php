@@ -57,7 +57,7 @@ final class HuntController extends AbstractController
             return $this->redirectToRoute('app_hunt');
         }
 
-        return $this->render('hunt/form.html.twig', [
+        return $this->render('hunt/new.html.twig', [
             'form' => $form,
         ]);
     }
