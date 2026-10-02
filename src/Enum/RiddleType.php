@@ -2,9 +2,10 @@
 
 namespace App\Enum;
 
+use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-enum RiddleType: string
+enum RiddleType: string implements TranslatableInterface
 {
     case TEXT = 'text';
     case MULTIPLE_CHOICE = 'multiple_choice';

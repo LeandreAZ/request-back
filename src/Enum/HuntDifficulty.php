@@ -2,9 +2,10 @@
 
 namespace App\Enum;
 
+use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-enum HuntDifficulty: string
+enum HuntDifficulty: string implements TranslatableInterface
 {
     case EASY = 'easy';
     case MEDIUM = 'medium';
