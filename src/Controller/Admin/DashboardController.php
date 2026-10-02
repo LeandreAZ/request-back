@@ -29,6 +29,8 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::section('Administration');
         yield MenuItem::linkTo(UserCrudController::class, 'Utilisateurs', 'fa fa-users');
         yield MenuItem::linkTo(TeamCrudController::class, 'Équipes', 'fa fa-people-group');
+        // yield MenuItem::linkTo(SomeCrudController::class, 'The Label', 'fas fa-list');
+        yield MenuItem::linkTo(RiddleCrudController::class, 'Énigmes', 'fa fa-puzzle-piece');
         yield MenuItem::linkTo(ChoiceCrudController::class, 'Choix', 'fa fa-list');
     }
 }
