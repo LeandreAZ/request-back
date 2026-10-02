@@ -53,8 +53,7 @@
                             </h2>
 
                             <p class="form-team">
-                                Ce texte présentera les informations nécessaires
-                                pour créer un compte.
+                                Veuillez renseigner les informations nécessaires ci-dessous.
                             </p>
 
                             {{ form_errors(registrationForm) }}
@@ -194,7 +193,7 @@
                                             {
                                                 attr: {
                                                 class: 'request-input',
-                                                placeholder: '8 caractères minimum',
+                                                placeholder: '12 caractères minimum',
                                                 autocomplete: 'new-password',
                                             },
                                             },
@@ -254,6 +253,8 @@
                                     <button
                                         type="submit"
                                         class="request-submit"
+                                        id="register-submit"
+                                        disabled
                                     >
                                         Créer mon compte
                                     </button>
@@ -290,5 +291,24 @@
         </div>
 
     </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const checkbox = document.getElementById('{{ registrationForm.agreeTerms.vars.id }}');
+            const submitButton = document.getElementById('register-submit');
+
+            if (!checkbox || !submitButton) {
+                return;
+            }
+
+            function updateButton() {
+                submitButton.disabled = !checkbox.checked;
+            }
+
+            updateButton();
+
+            checkbox.addEventListener('change', updateButton);
+        });
+    </script>
 
 {% endblock %}
