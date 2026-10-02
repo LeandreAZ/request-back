@@ -32,7 +32,6 @@ security:
             provider: app_user_provider
         main:
             lazy: true
-            logout: true
             provider: app_user_provider
             custom_authenticator: App\Security\AppAuthenticator
             logout:
