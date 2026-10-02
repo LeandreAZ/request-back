@@ -1,3 +1,44 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
-{% block content_title %}Bienvenue sur le panel Administrateur de Re'Quest !{% endblock %}
+{% block page_title 'Accueil' %}
+
+{% block content_title %}Bienvenue{{ app.user ? ' ' ~ app.user.firstName : '' }} !{% endblock %}
+
+{% block main %}
+    <p class="lead">
+        Vous êtes dans l'espace d'administration de Re'Quest. D'ici, vous gérez l'ensemble de l'application.
+    </p>
+
+    <div class="row g-3 my-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title"><i class="fa fa-users me-2"></i>Utilisateurs</h2>
+                    <p class="card-text text-muted">
+                        Rechercher un compte, changer ses rôles (Joueur, Designer, Administrateur)
+                        ou lui définir un nouveau mot de passe.
+                    </p>
+                    <a href="{{ path('admin_user_index') }}" class="btn btn-primary">Gérer les utilisateurs</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title"><i class="fa fa-people-group me-2"></i>Équipes</h2>
+                    <p class="card-text text-muted">
+                        Créer une équipe et y ajouter ou retirer des designers.
+                        Un designer sans équipe ne peut pas créer de chasse.
+                    </p>
+                    <a href="{{ path('admin_team_index') }}" class="btn btn-primary">Gérer les équipes</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info">
+        <i class="fa fa-circle-info me-2"></i>
+        Pour qu'un utilisateur puisse créer des chasses, il lui faut le rôle <strong>Designer</strong>
+        <em>et</em> faire partie d'une équipe.
+    </div>
+{% endblock %}
