@@ -3,7 +3,6 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Hunt;
-use App\Enum\HuntDifficulty;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
@@ -23,12 +22,6 @@ use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
  */
 class HuntCrudController extends AbstractCrudController
 {
-    private const array DIFFICULTIES = [
-        'Facile' => HuntDifficulty::EASY,
-        'Moyenne' => HuntDifficulty::MEDIUM,
-        'Difficile' => HuntDifficulty::HARD,
-    ];
-
     public function __construct(
         private readonly AdminUrlGenerator $adminUrlGenerator,
     ) {
@@ -76,9 +69,7 @@ class HuntCrudController extends AbstractCrudController
     {
         yield TextField::new('label', 'Nom');
         yield AssociationField::new('team', 'Équipe')->setRequired(true);
-        yield ChoiceField::new('difficulty', 'Difficulté')
-            ->setChoices(self::DIFFICULTIES)
-            ->formatValue(fn (?HuntDifficulty $difficulty): string => (string) array_search($difficulty, self::DIFFICULTIES, true));
+        yield ChoiceField::new('difficulty', 'Difficulté');
         yield DateTimeField::new('dateStart', 'Début');
         yield DateTimeField::new('dateEnd', 'Fin');
         yield BooleanField::new('available', 'Disponible');

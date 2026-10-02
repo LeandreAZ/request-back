@@ -3,7 +3,6 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Riddle;
-use App\Enum\RiddleDifficulty;
 use App\Enum\RiddleType;
 use App\Repository\RiddleRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
@@ -29,19 +28,6 @@ use Symfony\Component\Form\FormEvents;
  */
 class RiddleCrudController extends AbstractCrudController
 {
-    private const array TYPES = [
-        'Texte' => RiddleType::TEXT,
-        'QCM' => RiddleType::MULTIPLE_CHOICE,
-        'QR code' => RiddleType::QR_CODE,
-        'GPS' => RiddleType::GPS,
-    ];
-
-    private const array DIFFICULTIES = [
-        'Facile' => RiddleDifficulty::EASY,
-        'Moyenne' => RiddleDifficulty::intermediate,
-        'Difficile' => RiddleDifficulty::HARD,
-    ];
-
     public function __construct(
         private readonly RiddleRepository $riddleRepository,
         private readonly AdminUrlGenerator $adminUrlGenerator,
@@ -105,14 +91,8 @@ class RiddleCrudController extends AbstractCrudController
             ->setFormTypeOption('disabled', Crud::PAGE_EDIT === $pageName);
         yield IntegerField::new('riddleOrder', 'Ordre')->hideOnForm();
         yield TextField::new('title', 'Titre');
-        yield ChoiceField::new('type')
-            ->setChoices(self::TYPES)
-            ->renderAsBadges()
-            ->formatValue(fn (?RiddleType $type): string => (string) array_search($type, self::TYPES, true));
-        yield ChoiceField::new('difficulty', 'Difficulté')
-            ->setChoices(self::DIFFICULTIES)
-            ->formatValue(fn (?RiddleDifficulty $difficulty): string => (string) array_search($difficulty, self::DIFFICULTIES, true))
-            ->hideOnIndex();
+        yield ChoiceField::new('type')->renderAsBadges();
+        yield ChoiceField::new('difficulty', 'Difficulté')->hideOnIndex();
         yield IntegerField::new('malus', 'Malus (s)');
         yield TextField::new('solution')->hideOnIndex();
         yield TextField::new('locationText', 'Indice de lieu')->hideOnIndex();
