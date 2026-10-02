@@ -3,7 +3,9 @@
 namespace App\Form;
 
 use App\Entity\Hunt;
+use App\Entity\Team;
 use App\Enum\HuntDifficulty;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
@@ -14,6 +16,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Image;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class CreateHuntType extends AbstractType
 {
@@ -51,6 +54,15 @@ class CreateHuntType extends AbstractType
                         mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
                         mimeTypesMessage: 'Merci de choisir une image JPG, PNG ou WebP.',
                     ),
+                ],
+            ])
+            ->add('team', EntityType::class, [
+                'class' => Team::class,
+                'choice_label' => 'label',
+                'label' => 'Équipe organisatrice',
+                'placeholder' => 'Choisis ton équipe',
+                'constraints' => [
+                    new NotBlank(message: 'Merci de choisir une équipe.'),
                 ],
             ])
         ;
