@@ -1,0 +1,102 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ hunt.label }} - Re'Quest{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+
+        <!-- Fil d'ariane -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}" class="request-link-arrow">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('all_hunts') }}" class="request-link-arrow">Les chasses</a></li>
+                <li class="breadcrumb-item active text-white fw-semibold" aria-current="page">{{ hunt.label }}</li>
+            </ol>
+        </nav>
+
+        <!-- En-tête de la chasse -->
+        <header class="mb-5">
+            <span class="text-uppercase small fw-bold d-block mb-2 hunt-meta">
+                {{ hunt.team ? hunt.team.label : 'Équipe indépendante' }}
+            </span>
+
+            <div class="mb-3">
+                <span class="badge badge-difficulty text-uppercase rounded-1">
+                    {{ hunt.difficulty.value|upper }}
+                </span>
+            </div>
+
+            <h1 class="page-title fw-bold mb-3">{{ hunt.label }}</h1>
+
+            <p class="lead hunt-meta mb-4">
+                {{ hunt.description|default('Aucune description pour cette chasse.') }}
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 hunt-meta">
+                {% if hunt.duration %}
+                    <span>⏱ {{ hunt.duration }} minutes</span>
+                {% endif %}
+                <span>✦ {{ hunt.riddles|length }} {{ hunt.riddles|length > 1 ? 'énigmes' : 'énigme' }}</span>
+            </div>
+        </header>
+
+        <!-- Liste des énigmes -->
+        <section>
+            <h2 class="hunt-card-title fw-bold mb-4">Les énigmes du parcours</h2>
+
+            <div class="d-flex flex-column gap-4">
+                {% for riddle in hunt.riddles %}
+                    <article class="hunt-card rounded-3 p-4">
+                        <div class="d-flex gap-4 align-items-start">
+
+                            <!-- Numéro de l'étape -->
+                            <div class="stat-number flex-shrink-0">{{ riddle.riddleOrder }}</div>
+
+                            <div class="flex-grow-1">
+                                <!-- Étape + difficulté -->
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                    <span class="step-label">ÉTAPE {{ riddle.riddleOrder }}</span>
+                                    <span class="badge badge-difficulty text-uppercase rounded-1">
+                                        {{ riddle.difficulty.value|upper }}
+                                    </span>
+                                </div>
+
+                                <!-- Titre -->
+                                <h3 class="hunt-card-title fw-bold mb-3">{{ riddle.title }}</h3>
+
+                                <!-- Image du lieu -->
+                                <div class="mb-3">
+                                    {% if riddle.locationImage %}
+                                        <img src="{{ asset('uploads/riddles/' ~ riddle.locationImage) }}"
+                                             alt="Lieu de l'énigme {{ riddle.title }}"
+                                             class="step-location-img">
+                                    {% else %}
+                                        <div class="step-location-placeholder">📍 Aucune image du lieu</div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Indice de localisation -->
+                                <p class="hunt-meta mb-3">
+                                    {{ riddle.locationText|default('Indice de localisation non renseigné.') }}
+                                </p>
+
+                                <!-- Type et pénalité -->
+                                <div class="d-flex flex-wrap gap-3 step-meta">
+                                    <span>TYPE : {{ riddle.type.value|upper }}</span>
+                                    {% if riddle.malus > 0 %}
+                                        <span>PENALITÉ : +{{ riddle.malus }}s</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                {% else %}
+                    <div class="hunt-card rounded-3 p-5 text-center">
+                        <p class="hunt-meta mb-0">Aucune énigme n'a encore été ajoutée à cette chasse.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+    </div>
+{% endblock %}
