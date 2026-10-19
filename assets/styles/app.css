@@ -584,6 +584,27 @@ body {
 
 }
 
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper .request-input {
+    padding-right: 5.5rem;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    color: #ffffff;
+}
+
 /* Footer */
 
 .request-footer {
