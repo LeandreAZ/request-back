@@ -127,6 +127,16 @@ The keys are created in `config/jwt/` and ignored by Git. If you change the pass
 php bin/console lexik:jwt:generate-keypair --overwrite
 ```
 
+If the command fails on Windows with `error:80000003:system library::No such process`, PHP cannot find its OpenSSL configuration. Generate the keys with the `openssl` tool shipped with Git Bash instead, using the same passphrase as in `.env.local`:
+
+```bash
+mkdir -p config/jwt
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -aes256 -pass pass:request_dev_passphrase -out config/jwt/private.pem
+openssl pkey -in config/jwt/private.pem -passin pass:request_dev_passphrase -pubout -out config/jwt/public.pem
+```
+
+Without these keys, every login answers `500 Internal Server Error` ("An error occurred while trying to encode the JWT token"), even with valid credentials.
+
 To check that authentication works, request a token with a test account (the server must be running).
 
 Linux, macOS, Git Bash:
