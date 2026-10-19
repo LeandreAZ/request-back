@@ -29,8 +29,8 @@ class ParticipateRepository extends ServiceEntityRepository
             ->andWhere('p.participationStatus = :finished')
             ->setParameter('hunt', $huntId)
             ->setParameter('finished', ParticipationStatus::FINISHED)
-            ->orderBy('p.score', 'DESC')
-            ->addOrderBy('p.currentTime', 'ASC')
+            ->orderBy('p.score', 'ASC')
+            ->addOrderBy('p.currentMalus', 'ASC')
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
