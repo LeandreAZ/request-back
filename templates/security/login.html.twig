@@ -1,0 +1,247 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Se connecter — Re'Quest{% endblock %}
+
+{% block body %}
+
+    <header class="page-header">
+        <div class="container">
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb-request">
+
+                    <li>
+                        <a href="{{ path('app_home') }}">
+                            Accueil
+                        </a>
+                    </li>
+
+                    <li aria-current="page">
+                        Se connecter
+                    </li>
+
+                </ol>
+            </nav>
+
+            <p class="page-eyebrow">
+                COMPTE
+            </p>
+
+            <h1 class="page-title">
+                Bon retour sur Re'Quest
+            </h1>
+
+            <p class="hero-description mb-0">
+                Connectez-vous pour retrouver vos chasses et vos activités.
+            </p>
+
+        </div>
+    </header>
+
+    <main class="form-section">
+
+        <div class="container">
+
+            <div class="row justify-content-center">
+
+                <div class="col-12 col-md-8 col-lg-6">
+
+                    <div class="card request-form-card register-card">
+
+                        <div class="card-body">
+
+                            <h2>
+                                Se connecter
+                            </h2>
+
+                            <p class="form-team">
+                                Entrez vos identifiants pour accéder à votre compte.
+                            </p>
+
+                            {% if error %}
+
+                                <div class="request-error">
+
+                                    {{ error.messageKey|trans(error.messageData, 'security') }}
+
+                                </div>
+
+                            {% endif %}
+
+                            {% if app.user %}
+
+                                <div class="request-error">
+                                    Vous êtes déjà connecté en tant que
+                                    {{ app.user.userIdentifier }}.
+                                    <br />
+                                    <a href="{{ logout_path() }}">
+                                        Se déconnecter
+                                    </a>
+                                </div>
+
+                                <br />
+
+                            {% endif %}
+
+                            <form method="post">
+
+                                <div class="row g-3">
+
+                                    <div class="col-12">
+
+                                        <div class="request-field">
+
+                                            <label
+                                                for="inputEmail"
+                                                class="request-label is-required"
+                                            >
+                                                Adresse e-mail
+                                            </label>
+
+                                            <input
+                                                type="email"
+                                                value="{{ last_username }}"
+                                                name="email"
+                                                id="inputEmail"
+                                                class="request-input"
+                                                placeholder="nom@exemple.com"
+                                                autocomplete="email"
+                                                required
+                                                autofocus
+                                            >
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-12">
+
+                                        <div class="request-field">
+
+                                            <label
+                                                for="inputPassword"
+                                                class="request-label is-required"
+                                            >
+                                                Mot de passe
+                                            </label>
+
+                                            <div class="password-wrapper">
+                                                <input
+                                                    type="password"
+                                                    name="password"
+                                                    id="inputPassword"
+                                                    class="request-input"
+                                                    placeholder="Votre mot de passe"
+                                                    autocomplete="current-password"
+                                                    required
+                                                >
+
+                                                <button
+                                                    type="button"
+                                                    class="password-toggle"
+                                                    id="toggle-password"
+                                                    aria-label="Afficher le mot de passe"
+                                                    aria-pressed="false"
+                                                >
+                                                    Afficher
+                                                </button>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-12">
+
+                                        <div class="request-check">
+
+                                            <input
+                                                type="checkbox"
+                                                name="_remember_me"
+                                                id="rememberMe"
+                                                class="form-check-input"
+                                            >
+
+                                            <label
+                                                for="rememberMe"
+                                                class="form-check-label"
+                                            >
+                                                Se souvenir de moi
+                                            </label>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-12">
+
+                                        <input
+                                            type="hidden"
+                                            name="_csrf_token"
+                                            value="{{ csrf_token('authenticate') }}"
+                                        >
+
+                                        <button
+                                            class="request-submit"
+                                            type="submit"
+                                        >
+                                            Se connecter
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </form>
+
+                            <div class="text-center mt-4">
+
+                                <span class="hunt-meta">
+                                    Pas encore de compte ?
+                                </span>
+
+                                <a
+                                    href="{{ path('app_register') }}"
+                                    class="request-link-arrow ms-1"
+                                >
+                                    S'inscrire
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const passwordInput = document.getElementById('inputPassword');
+            const toggleButton = document.getElementById('toggle-password');
+
+            if (!passwordInput || !toggleButton) {
+                return;
+            }
+
+            toggleButton.addEventListener('click', function () {
+                const isHidden = passwordInput.type === 'password';
+
+                passwordInput.type = isHidden ? 'text' : 'password';
+                toggleButton.textContent = isHidden ? 'Masquer' : 'Afficher';
+                toggleButton.setAttribute('aria-pressed', String(isHidden));
+                toggleButton.setAttribute(
+                    'aria-label',
+                    isHidden ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+                );
+            });
+        });
+    </script>
+
+{% endblock %}
