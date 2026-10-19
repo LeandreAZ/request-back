@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'énigme - {{ riddle.title }}{% endblock %}
+
+{% block body %}
+    <header class="page-header">
+        <div class="container">
+            <ul class="breadcrumb-request">
+                <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li><a href="{{ path('all_hunts') }}">Les chasses</a></li>
+                <li><a href="{{ path('app_hunt_show', {id: hunt.id}) }}">{{ hunt.label }}</a></li>
+                <li>Modifier l'énigme</li>
+            </ul>
+
+            <p class="page-eyebrow">Étape {{ riddle.riddleOrder }}</p>
+            <h1 class="page-title">Modifier l'énigme</h1>
+        </div>
+    </header>
+
+    <section class="form-section">
+        <div class="container">
+            <div class="request-form-card">
+                <h2>Configuration de l'énigme</h2>
+                <p class="form-team">
+                    Chasse associée : <strong>{{ hunt.label }}</strong>
+                </p>
+
+                {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+
+                <div class="request-field">
+                    {{ form_label(form.title, null, {label_attr: {class: 'request-label is-required'}}) }}
+                    {{ form_widget(form.title) }}
+                    <div class="request-error">{{ form_errors(form.title) }}</div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="request-field">
+                        {{ form_label(form.type, null, {label_attr: {class: 'request-label is-required'}}) }}
+                        {{ form_widget(form.type) }}
+                        <div class="request-error">{{ form_errors(form.type) }}</div>
+                    </div>
+
+                    <div class="request-field">
+                        {{ form_label(form.difficulty, null, {label_attr: {class: 'request-label is-required'}}) }}
+                        {{ form_widget(form.difficulty) }}
+                        <div class="request-error">{{ form_errors(form.difficulty) }}</div>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="request-field">
+                        {{ form_label(form.malus, null, {label_attr: {class: 'request-label is-required'}}) }}
+                        {{ form_widget(form.malus) }}
+                        <div class="request-error">{{ form_errors(form.malus) }}</div>
+                    </div>
+
+                    <div class="request-field">
+                        {{ form_label(form.solution, null, {label_attr: {class: 'request-label'}}) }}
+                        {{ form_widget(form.solution) }}
+                        <div class="request-error">{{ form_errors(form.solution) }}</div>
+                    </div>
+                </div>
+
+                <div class="request-field">
+                    {{ form_label(form.locationText, null, {label_attr: {class: 'request-label'}}) }}
+                    {{ form_widget(form.locationText) }}
+                    <div class="request-error">{{ form_errors(form.locationText) }}</div>
+                </div>
+
+                <div class="request-field">
+                    {{ form_label(form.locationImage, null, {label_attr: {class: 'request-label d-inline-block'}}) }}
+                    <span class="request-optional">facultatif</span>
+                    {{ form_widget(form.locationImage) }}
+                    <div class="request-error">{{ form_errors(form.locationImage) }}</div>
+
+                    {% if riddle.locationImage %}
+                        <div class="mt-2 small text-muted">
+                            Fichier actuel : <code>{{ riddle.locationImage }}</code>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-row-2">
+                    <div class="request-field">
+                        {{ form_label(form.latitude, null, {label_attr: {class: 'request-label'}}) }}
+                        {{ form_widget(form.latitude) }}
+                        <div class="request-error">{{ form_errors(form.latitude) }}</div>
+                    </div>
+
+                    <div class="request-field">
+                        {{ form_label(form.longitude, null, {label_attr: {class: 'request-label'}}) }}
+                        {{ form_widget(form.longitude) }}
+                        <div class="request-error">{{ form_errors(form.longitude) }}</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="request-submit mt-3">
+                    Mettre à jour l'énigme
+                </button>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </section>
+{% endblock %}
