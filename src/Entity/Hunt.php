@@ -49,7 +49,9 @@ class Hunt
 
     #[ORM\Column(nullable: false)]
     #[Groups(['hunt:read'])]
-    private int $duration = 0;
+    #[Assert\NotNull(message: 'La durée de la chasse est obligatoire.')]
+    #[Assert\Positive(message: 'La durée doit être supérieure à 0.')]
+    private ?int $duration = null;
 
     #[ORM\Column]
     #[Groups(['hunt:read'])]
