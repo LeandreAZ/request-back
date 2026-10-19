@@ -96,7 +96,20 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="d-flex justify-content-end align-items-center gap-2 mt-3 pt-3 border-top border-secondary border-opacity-25">
+                            <a href="{{ path('app_riddle_edit', {id: riddle.id}) }}" class="btn-request-action secondary text-decoration-none py-1 px-3" style="font-size: 13px;">
+                                Modifier
+                            </a>
+
+                            <form method="post" action="{{ path('app_riddle_delete', {id: riddle.id}) }}" onsubmit="return confirm('Supprimer définitivement cette énigme ?');" class="m-0">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete_riddle_' ~ riddle.id) }}">
+                                <button type="submit" class="btn btn-outline-danger py-1 px-3 rounded-1" style="font-size: 13px;">
+                                    Supprimer
+                                </button>
+                            </form>
+                        </div>
                     </article>
+
                 {% else %}
                     <div class="hunt-card rounded-3 p-5 text-center">
                         <p class="hunt-meta mb-0">Aucune énigme n'a encore été ajoutée à cette chasse.</p>
