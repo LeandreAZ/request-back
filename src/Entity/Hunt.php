@@ -47,9 +47,9 @@ class Hunt
     #[Groups(['hunt:read'])]
     private HuntDifficulty $difficulty;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(nullable: false)]
     #[Groups(['hunt:read'])]
-    private ?int $duration = null;
+    private int $duration = 0;
 
     #[ORM\Column]
     #[Groups(['hunt:read'])]
