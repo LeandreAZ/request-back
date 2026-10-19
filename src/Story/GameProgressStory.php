@@ -42,7 +42,7 @@ final class GameProgressStory extends Story
         $this->participate($lucas, $huntM, $riddlesM, ParticipationStatus::IN_PROGRESS, [
             [1, 95],
             [2, 140],
-        ]);
+        ], new \DateTimeImmutable());
         $this->participate($emma, $huntM, $riddlesM, ParticipationStatus::FINISHED, [
             [1, 80],
             [1, 60],
@@ -107,23 +107,26 @@ final class GameProgressStory extends Story
     /**
      * crée une participation et les lignes PLAY associées.
      *
-     * @param list<Riddle>                $riddles énigmes de la chasse, dans l'ordre du parcours
-     * @param list<array{0: int, 1: int}> $plays   [attempts, riddleTime en secondes] par énigme validée
+     * @param list<Riddle>                $riddles            énigmes de la chasse, dans l'ordre du parcours
+     * @param list<array{0: int, 1: int}> $plays              [attempts, riddleTime en secondes] par énigme validée
+     * @param ?\DateTimeImmutable         $lastTimeCheckpoint début du segment de temps en cours
      */
-    private function participate(User $user, Hunt $hunt, array $riddles, ParticipationStatus $status, array $plays): void
+    private function participate(User $user, Hunt $hunt, array $riddles, ParticipationStatus $status, array $plays, ?\DateTimeImmutable $lastTimeCheckpoint = null): void
     {
         $time = 0;
         $malus = 0;
         foreach ($plays as $i => [$attempts, $riddleTime]) {
             $riddle = $riddles[$i];
+            $riddleMalus = ($attempts - 1) * $riddle->getMalus();
             PlayFactory::createOne([
                 'participant' => $user,
                 'riddle' => $riddle,
                 'attempts' => $attempts,
                 'riddleTime' => $riddleTime,
+                'riddleMalus' => $riddleMalus,
             ]);
             $time += $riddleTime;
-            $malus += ($attempts - 1) * $riddle->getMalus();
+            $malus += $riddleMalus;
         }
 
         ParticipateFactory::createOne([
@@ -134,6 +137,7 @@ final class GameProgressStory extends Story
             'currentTime' => $time,
             'currentMalus' => $malus,
             'score' => $time + $malus,
+            'lastTimeCheckpoint' => $lastTimeCheckpoint,
         ]);
     }
 }
