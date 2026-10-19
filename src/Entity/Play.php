@@ -25,6 +25,9 @@ class Play
     #[ORM\Column]
     private ?int $riddleTime = null;
 
+    #[ORM\Column(options: ['default' => 0])]
+    private ?int $riddleMalus = 0;
+
     public function getParticipant(): ?User
     {
         return $this->participant;
@@ -76,6 +79,18 @@ class Play
     public function addRiddleTime(int $seconds): static
     {
         $this->riddleTime = ($this->riddleTime ?? 0) + $seconds;
+
+        return $this;
+    }
+
+    public function getRiddleMalus(): int
+    {
+        return $this->riddleMalus;
+    }
+
+    public function setRiddleMalus(int $riddleMalus): static
+    {
+        $this->riddleMalus = $riddleMalus;
 
         return $this;
     }

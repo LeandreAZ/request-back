@@ -70,7 +70,7 @@ final class AnswerProcessor implements ProcessorInterface
                 $this->createPlay($participation, $next);
             } else {
                 $participation->setParticipationStatus(ParticipationStatus::FINISHED);
-                $participation->setResumedAt(null);
+                $participation->setLastTimeCheckpoint(null);
             }
         }
 

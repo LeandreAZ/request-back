@@ -115,7 +115,7 @@ class Participate
     private ?int $currentMalus = null;
 
     #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $resumedAt = null;
+    private ?\DateTimeImmutable $lastTimeCheckpoint = null;
 
     public function getParticipant(): ?User
     {
@@ -201,27 +201,27 @@ class Participate
         return $this;
     }
 
-    public function getResumedAt(): ?\DateTimeImmutable
+    public function getLastTimeCheckpoint(): ?\DateTimeImmutable
     {
-        return $this->resumedAt;
+        return $this->lastTimeCheckpoint;
     }
 
-    public function setResumedAt(?\DateTimeImmutable $resumedAt): static
+    public function setLastTimeCheckpoint(?\DateTimeImmutable $lastTimeCheckpoint): static
     {
-        $this->resumedAt = $resumedAt;
+        $this->lastTimeCheckpoint = $lastTimeCheckpoint;
 
         return $this;
     }
 
     public function addElapsedTime(\DateTimeImmutable $now): int
     {
-        if (null === $this->resumedAt) {
+        if (null === $this->lastTimeCheckpoint) {
             return 0;
         }
 
-        $elapsed = max(0, $now->getTimestamp() - $this->resumedAt->getTimestamp());
+        $elapsed = max(0, $now->getTimestamp() - $this->lastTimeCheckpoint->getTimestamp());
         $this->currentTime = ($this->currentTime ?? 0) + $elapsed;
-        $this->resumedAt = $now;
+        $this->lastTimeCheckpoint = $now;
 
         return $elapsed;
     }
