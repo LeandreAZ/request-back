@@ -37,9 +37,9 @@ final class PauseResumeProcessor implements ProcessorInterface
         if (ParticipationStatus::IN_PROGRESS === $from && ParticipationStatus::PAUSED === $to) {
             $elapsed = $data->addElapsedTime($now);
             $this->playRepository->findCurrentPlay($data)?->addRiddleTime($elapsed);
-            $data->setResumedAt(null);
+            $data->setLastTimeCheckpoint(null);
         } elseif (ParticipationStatus::PAUSED === $from && ParticipationStatus::IN_PROGRESS === $to) {
-            $data->setResumedAt($now);
+            $data->setLastTimeCheckpoint($now);
         } else {
             throw new UnprocessableEntityHttpException('Only pause and resume are allowed.');
         }

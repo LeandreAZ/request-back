@@ -66,7 +66,7 @@ final class JoinHuntProcessor implements ProcessorInterface
             ->setCurrentRiddle($firstRiddle->getRiddleOrder())
             ->setCurrentTime(0)
             ->setCurrentMalus(0)
-            ->setResumedAt($now);
+            ->setLastTimeCheckpoint($now);
 
         $play = new Play()
             ->setParticipant($player)
