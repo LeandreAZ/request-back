@@ -20,9 +20,6 @@ use function Zenstruck\Foundry\faker;
  */
 final class GameProgressStory extends Story
 {
-    /** score provisoire : base_score - temps - malus à aligner par la suite quand on aura attrapé la vraie formule... */
-    private const BASE_SCORE = 1000;
-
     private const NAMED_USERS = ['claire', 'hugo', 'nadia', 'lucas', 'emma', 'thomas'];
 
     public function build(): void
@@ -136,7 +133,7 @@ final class GameProgressStory extends Story
             'currentRiddle' => ParticipationStatus::FINISHED === $status ? \count($riddles) : \count($plays) + 1,
             'currentTime' => $time,
             'currentMalus' => $malus,
-            'score' => [] === $plays ? 0 : max(0, self::BASE_SCORE - $time - $malus),
+            'score' => $time + $malus,
         ]);
     }
 }

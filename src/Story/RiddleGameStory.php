@@ -2,13 +2,10 @@
 
 namespace App\Story;
 
-use App\Enum\HuntDifficulty;
 use App\Enum\RiddleDifficulty;
 use App\Enum\RiddleType;
 use App\Factory\ChoiceFactory;
-use App\Factory\HuntFactory;
 use App\Factory\RiddleFactory;
-use App\Factory\TeamFactory;
 use Zenstruck\Foundry\Story;
 
 use function Zenstruck\Foundry\faker;
@@ -23,53 +20,11 @@ final class RiddleGameStory extends Story
 
     private function buildNonFakeData(): void
     {
-        $team1 = TeamFactory::new()->create([
-            'label' => 'les aigles',
-        ]);
-
-        $team2 = TeamFactory::new()->create([
-            'label' => 'les renards',
-        ]);
-
-        // création des chasses
-        $hunt1 = HuntFactory::new()->create([
-            'label' => 'Chasse du bâtiment M',
-            'description' => 'Parcours en quatre étapes dans le bâtiment M',
-            'difficulty' => HuntDifficulty::MEDIUM,
-            'duration' => 45,
-            'dateStart' => new \DateTimeImmutable('2026-09-15 08:00:00'),
-            'dateEnd' => new \DateTimeImmutable('2026-12-19 18:00:00'),
-            'available' => 1,
-            'image' => '/images/hunts/1.jpg',
-            'team' => $team1,
-        ]);
-
-        $hunt2 = HuntFactory::new()->create([
-            'label' => 'Parcours Croix-Rouge',
-            'description' => 'Découverte du campus Croix-Rouge',
-            'difficulty' => HuntDifficulty::EASY,
-            'duration' => 20,
-            'dateStart' => new \DateTimeImmutable('2026-09-10 08:00:00'),
-            'dateEnd' => new \DateTimeImmutable('2026-10-31 18:00:00'),
-            'available' => 1,
-            'image' => '/images/hunts/2.jpg',
-            'team' => $team2,
-        ]);
-
-        $hunt3 = HuntFactory::new()->create([
-            'label' => 'chasse de Noël',
-            'description' => 'Parcours festif en cours de conception',
-            'difficulty' => HuntDifficulty::HARD,
-            'duration' => 60,
-            'dateStart' => new \DateTimeImmutable('2026-12-01 08:00:00'),
-            'dateEnd' => new \DateTimeImmutable('2026-12-20 18:00:00'),
-            'available' => 0,
-            'image' => null,
-            'team' => $team1,
-        ]);
+        $huntM = UserTeamHuntStory::get('huntM');
+        $huntCroixRouge = UserTeamHuntStory::get('huntCroixRouge');
 
         RiddleFactory::new()->create([
-            'hunt' => $hunt1,
+            'hunt' => $huntM,
             'title' => 'Le repas de midi',
             'type' => RiddleType::TEXT,
             'riddleorder' => 1,
@@ -83,7 +38,7 @@ final class RiddleGameStory extends Story
         ]);
 
         $riddle2 = RiddleFactory::new()->create([
-            'hunt' => $hunt1,
+            'hunt' => $huntM,
             'title' => 'La bonne porte',
             'type' => RiddleType::MULTIPLE_CHOICE,
             'riddleorder' => 2,
@@ -97,7 +52,7 @@ final class RiddleGameStory extends Story
         ]);
 
         RiddleFactory::new()->create([
-            'hunt' => $hunt1,
+            'hunt' => $huntM,
             'title' => 'Le code caché',
             'type' => RiddleType::QR_CODE,
             'riddleorder' => 3,
@@ -111,7 +66,7 @@ final class RiddleGameStory extends Story
         ]);
 
         RiddleFactory::new()->create([
-            'hunt' => $hunt1,
+            'hunt' => $huntM,
             'title' => 'Le point de rendez-vous',
             'type' => RiddleType::GPS,
             'riddleorder' => 4,
@@ -125,7 +80,7 @@ final class RiddleGameStory extends Story
         ]);
 
         RiddleFactory::new()->create([
-            'hunt' => $hunt2,
+            'hunt' => $huntCroixRouge,
             'title' => 'La bibliothèque',
             'type' => RiddleType::TEXT,
             'riddleorder' => 1,
@@ -139,7 +94,7 @@ final class RiddleGameStory extends Story
         ]);
 
         RiddleFactory::new()->create([
-            'hunt' => $hunt2,
+            'hunt' => $huntCroixRouge,
             'title' => 'Le lieu de départ',
             'type' => RiddleType::GPS,
             'riddleorder' => 2,
