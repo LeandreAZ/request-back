@@ -1,0 +1,41 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Participations{% endblock %}
+
+{% block main %}
+    {% set labels = {in_progress: 'En cours', paused: 'En pause', finished: 'Terminée'} %}
+    {% set colors = {in_progress: 'primary', paused: 'warning', finished: 'success'} %}
+
+    <table class="table datagrid">
+        <thead>
+        <tr>
+            <th>Joueur</th>
+            <th>Chasse</th>
+            <th>Statut</th>
+            <th>Énigme en cours</th>
+            <th>Temps (s)</th>
+            <th>Malus (s)</th>
+            <th>Score</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for p in participations %}
+            {% set status = p.participationStatus.value %}
+            <tr>
+                <td>
+                    {{ p.participant.firstName }} {{ p.participant.lastName }}<br>
+                    <small class="text-muted">{{ p.participant.email }}</small>
+                </td>
+                <td>{{ p.hunt.label }}</td>
+                <td><span class="badge badge-{{ colors[status] }}">{{ labels[status] }}</span></td>
+                <td>{{ p.currentRiddle }}</td>
+                <td>{{ p.currentTime }}</td>
+                <td>{{ p.currentMalus }}</td>
+                <td>{{ p.score }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7">Aucune participation.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
