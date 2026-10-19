@@ -14,10 +14,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/hunt/{huntId}/riddle', requirements: ['huntId' => '\d+'])]
 class RiddleController extends AbstractController
 {
-    #[Route('/new', name: 'app_riddle_new', methods: ['GET', 'POST'])]
+    #[Route('/hunt/{huntId}/riddle/new', name: 'app_riddle_new', requirements: ['huntId' => '\d+'], methods: ['GET', 'POST'])]
     public function new(
         #[MapEntity(id: 'huntId')] Hunt $hunt,
         Request $request,
@@ -63,7 +62,7 @@ class RiddleController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_riddle_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    #[Route('/riddle/{id}/edit', name: 'app_riddle_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function edit(
         Riddle $riddle,
         Request $request,
@@ -111,7 +110,7 @@ class RiddleController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/delete', name: 'app_riddle_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[Route('riddle/{id}/delete', name: 'app_riddle_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(
         Riddle $riddle,
         Request $request,
