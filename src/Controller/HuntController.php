@@ -62,7 +62,9 @@ final class HuntController extends AbstractController
             $entityManager->persist($hunt);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_hunt');
+            return $this->redirectToRoute('app_hunt_show', [
+                'id' => $hunt->getId(),
+            ]);
         }
 
         return $this->render('hunt/new.html.twig', [
