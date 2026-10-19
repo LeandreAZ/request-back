@@ -15,6 +15,7 @@ use App\Repository\ParticipateRepository;
 use App\Repository\RiddleRepository;
 use App\Service\CurrentPlayer;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -23,15 +24,16 @@ use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 /**
  * @implements ProcessorInterface<null, Participate>
  */
-final class JoinHuntProcessor implements ProcessorInterface
+final readonly class JoinHuntProcessor implements ProcessorInterface
 {
     public function __construct(
-        private readonly EntityManagerInterface $entityManager,
-        private readonly CurrentPlayer $currentPlayer,
-        private readonly HuntRepository $huntRepository,
-        private readonly ParticipateRepository $participateRepository,
-        private readonly RiddleRepository $riddleRepository,
-        private readonly BelongRepository $belongRepository,
+        private EntityManagerInterface $entityManager,
+        private CurrentPlayer $currentPlayer,
+        private HuntRepository $huntRepository,
+        private ParticipateRepository $participateRepository,
+        private RiddleRepository $riddleRepository,
+        private BelongRepository $belongRepository,
+        private ClockInterface $clock,
     ) {
     }
 
@@ -41,9 +43,13 @@ final class JoinHuntProcessor implements ProcessorInterface
         $hunt = $this->huntRepository->find($uriVariables['huntId'])
             ?? throw new NotFoundHttpException('Hunt not found.');
 
-        $now = new \DateTimeImmutable();
+        $now = $this->clock->now();
         if (!$hunt->isAvailable() || $now < $hunt->getDateStart() || $now > $hunt->getDateEnd()) {
             throw new UnprocessableEntityHttpException('This hunt is not open.');
+        }
+
+        if ($now->modify(\sprintf('+%d minutes', $hunt->getDuration())) > $hunt->getDateEnd()) {
+            throw new UnprocessableEntityHttpException('This hunt ends too soon; you wouldn\'t have enough time to finish it.');
         }
 
         if (null !== $this->participateRepository->findOneBy(['participant' => $player, 'hunt' => $hunt])) {
