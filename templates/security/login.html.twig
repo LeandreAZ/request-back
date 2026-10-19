@@ -125,15 +125,27 @@
                                                 Mot de passe
                                             </label>
 
-                                            <input
-                                                type="password"
-                                                name="password"
-                                                id="inputPassword"
-                                                class="request-input"
-                                                placeholder="Votre mot de passe"
-                                                autocomplete="current-password"
-                                                required
-                                            >
+                                            <div class="password-wrapper">
+                                                <input
+                                                    type="password"
+                                                    name="password"
+                                                    id="inputPassword"
+                                                    class="request-input"
+                                                    placeholder="Votre mot de passe"
+                                                    autocomplete="current-password"
+                                                    required
+                                                >
+
+                                                <button
+                                                    type="button"
+                                                    class="password-toggle"
+                                                    id="toggle-password"
+                                                    aria-label="Afficher le mot de passe"
+                                                    aria-pressed="false"
+                                                >
+                                                    Afficher
+                                                </button>
+                                            </div>
 
                                         </div>
 
@@ -208,5 +220,28 @@
         </div>
 
     </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const passwordInput = document.getElementById('inputPassword');
+            const toggleButton = document.getElementById('toggle-password');
+
+            if (!passwordInput || !toggleButton) {
+                return;
+            }
+
+            toggleButton.addEventListener('click', function () {
+                const isHidden = passwordInput.type === 'password';
+
+                passwordInput.type = isHidden ? 'text' : 'password';
+                toggleButton.textContent = isHidden ? 'Masquer' : 'Afficher';
+                toggleButton.setAttribute('aria-pressed', String(isHidden));
+                toggleButton.setAttribute(
+                    'aria-label',
+                    isHidden ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+                );
+            });
+        });
+    </script>
 
 {% endblock %}

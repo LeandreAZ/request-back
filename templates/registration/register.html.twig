@@ -176,18 +176,7 @@
 
                                 <div class="col-12">
 
-                                    <div class="request-field">
-
-                                        {{ form_label(
-                                            registrationForm.plainPassword,
-                                            'Mot de passe',
-                                            {
-                                                label_attr: {
-                                                class: 'request-label is-required',
-                                            },
-                                            },
-                                        ) }}
-
+                                    <div class="password-wrapper">
                                         {{ form_widget(
                                             registrationForm.plainPassword,
                                             {
@@ -199,15 +188,15 @@
                                             },
                                         ) }}
 
-                                        {{ form_errors(
-                                            registrationForm.plainPassword,
-                                            {
-                                                attr: {
-                                                class: 'request-error',
-                                            },
-                                            },
-                                        ) }}
-
+                                        <button
+                                            type="button"
+                                            class="password-toggle"
+                                            id="toggle-password"
+                                            aria-label="Afficher le mot de passe"
+                                            aria-pressed="false"
+                                        >
+                                            Afficher
+                                        </button>
                                     </div>
 
                                 </div>
@@ -294,20 +283,35 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            // Case à cocher : active/désactive le bouton "Créer mon compte"
             const checkbox = document.getElementById('{{ registrationForm.agreeTerms.vars.id }}');
             const submitButton = document.getElementById('register-submit');
 
-            if (!checkbox || !submitButton) {
-                return;
+            if (checkbox && submitButton) {
+                const updateButton = () => {
+                    submitButton.disabled = !checkbox.checked;
+                };
+                updateButton();
+                checkbox.addEventListener('change', updateButton);
             }
 
-            function updateButton() {
-                submitButton.disabled = !checkbox.checked;
+            // Afficher / masquer le mot de passe
+            const passwordInput = document.getElementById('{{ registrationForm.plainPassword.vars.id }}');
+            const toggleButton = document.getElementById('toggle-password');
+
+            if (passwordInput && toggleButton) {
+                toggleButton.addEventListener('click', function () {
+                    const isHidden = passwordInput.type === 'password';
+
+                    passwordInput.type = isHidden ? 'text' : 'password';
+                    toggleButton.textContent = isHidden ? 'Masquer' : 'Afficher';
+                    toggleButton.setAttribute('aria-pressed', String(isHidden));
+                    toggleButton.setAttribute(
+                        'aria-label',
+                        isHidden ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+                    );
+                });
             }
-
-            updateButton();
-
-            checkbox.addEventListener('change', updateButton);
         });
     </script>
 
