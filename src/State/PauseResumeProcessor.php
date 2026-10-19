@@ -6,18 +6,17 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use App\Entity\Participate;
 use App\Enum\ParticipationStatus;
-use App\Repository\PlayRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
 /**
  * @implements ProcessorInterface<Participate, Participate>
  */
-final class PauseResumeProcessor implements ProcessorInterface
+final readonly class PauseResumeProcessor implements ProcessorInterface
 {
     public function __construct(
-        private readonly EntityManagerInterface $entityManager,
-        private readonly PlayRepository $playRepository,
+        private EntityManagerInterface $entityManager,
     ) {
     }
 
@@ -28,20 +27,20 @@ final class PauseResumeProcessor implements ProcessorInterface
 
         $from = $previous->getParticipationStatus();
         $to = $data->getParticipationStatus();
-        $now = new \DateTimeImmutable();
 
         if ($from === $to) {
             return $data;
         }
 
-        if (ParticipationStatus::IN_PROGRESS === $from && ParticipationStatus::PAUSED === $to) {
-            $elapsed = $data->addElapsedTime($now);
-            $this->playRepository->findCurrentPlay($data)?->addRiddleTime($elapsed);
-            $data->setLastTimeCheckpoint(null);
-        } elseif (ParticipationStatus::PAUSED === $from && ParticipationStatus::IN_PROGRESS === $to) {
-            $data->setLastTimeCheckpoint($now);
-        } else {
+        $isPause = ParticipationStatus::IN_PROGRESS === $from && ParticipationStatus::PAUSED === $to;
+        $isResume = ParticipationStatus::PAUSED === $from && ParticipationStatus::IN_PROGRESS === $to;
+
+        if (!$isPause && !$isResume) {
             throw new UnprocessableEntityHttpException('Only pause and resume are allowed.');
+        }
+
+        if ($isPause && $data->isRiddleRunning()) {
+            throw new ConflictHttpException('Pause is only allowed between two riddles.');
         }
 
         $this->entityManager->flush();

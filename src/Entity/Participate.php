@@ -18,6 +18,7 @@ use App\State\JoinHuntProcessor;
 use App\State\LeaderboardProvider;
 use App\State\MyParticipationProvider;
 use App\State\MyParticipationsProvider;
+use App\State\NextRiddleProcessor;
 use App\State\PauseResumeProcessor;
 use App\Validator\NotOwnTeamHunt;
 use Doctrine\ORM\Mapping as ORM;
@@ -48,6 +49,15 @@ use Symfony\Component\Serializer\Attribute\Groups;
             security: "is_granted('ROLE_USER')",
             provider: MyParticipationProvider::class,
             processor: PauseResumeProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/hunts/{huntId}/next-riddle',
+            uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
+            status: 200,
+            security: "is_granted('ROLE_USER')",
+            input: false,
+            read: false,
+            processor: NextRiddleProcessor::class,
         ),
         new GetCollection(
             uriTemplate: '/me/participations',
@@ -209,6 +219,18 @@ class Participate
     public function setLastTimeCheckpoint(?\DateTimeImmutable $lastTimeCheckpoint): static
     {
         $this->lastTimeCheckpoint = $lastTimeCheckpoint;
+
+        return $this;
+    }
+
+    public function isRiddleRunning(): bool
+    {
+        return null !== $this->lastTimeCheckpoint;
+    }
+
+    public function refreshScore(): static
+    {
+        $this->score = ($this->currentTime ?? 0) + ($this->currentMalus ?? 0);
 
         return $this;
     }
