@@ -1,0 +1,107 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la chasse - {{ hunt.label }}{% endblock %}
+
+{% block body %}
+    <header class="page-header">
+        <div class="container">
+            <ul class="breadcrumb-request">
+                <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li><a href="{{ path('all_hunts') }}">Les chasses</a></li>
+                <li><a href="{{ path('app_hunt_show', {id: hunt.id}) }}">{{ hunt.label }}</a></li>
+                <li>Modifier la chasse</li>
+            </ul>
+
+            <p class="page-eyebrow">Espace concepteur</p>
+            <h1 class="page-title">Modifier la chasse</h1>
+        </div>
+    </header>
+
+    <section class="form-section">
+        <div class="container">
+            <div class="request-form-card">
+                <h2>Informations de la chasse</h2>
+
+                {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+
+                {# Titre de la chasse #}
+                <div class="request-field">
+                    {{ form_label(form.label, null, {label_attr: {class: 'request-label is-required'}}) }}
+                    {{ form_widget(form.label, {attr: {class: 'request-input'}}) }}
+                    <div class="request-error">{{ form_errors(form.label) }}</div>
+                </div>
+
+                {# Description #}
+                <div class="request-field">
+                    {{ form_label(form.description, null, {label_attr: {class: 'request-label'}}) }}
+                    {{ form_widget(form.description, {attr: {class: 'request-textarea', rows: 3}}) }}
+                    <div class="request-error">{{ form_errors(form.description) }}</div>
+                </div>
+
+                {# Difficulté & Durée #}
+                <div class="form-row-2">
+                    <div class="request-field">
+                        {{ form_label(form.difficulty, null, {label_attr: {class: 'request-label is-required'}}) }}
+                        {{ form_widget(form.difficulty, {attr: {class: 'request-select'}}) }}
+                        <div class="request-error">{{ form_errors(form.difficulty) }}</div>
+                    </div>
+
+                    <div class="request-field">
+                        {{ form_label(form.duration, null, {label_attr: {class: 'request-label is-required'}}) }}
+                        {{ form_widget(form.duration, {attr: {class: 'request-input', min: 1}}) }}
+                        <div class="request-error">{{ form_errors(form.duration) }}</div>
+                    </div>
+                </div>
+
+                {# Dates #}
+                <div class="form-row-2">
+                    <div class="request-field">
+                        {{ form_label(form.dateStart, null, {label_attr: {class: 'request-label is-required'}}) }}
+                        {{ form_widget(form.dateStart, {attr: {class: 'request-input'}}) }}
+                        <div class="request-error">{{ form_errors(form.dateStart) }}</div>
+                    </div>
+
+                    <div class="request-field">
+                        {{ form_label(form.dateEnd, null, {label_attr: {class: 'request-label is-required'}}) }}
+                        {{ form_widget(form.dateEnd, {attr: {class: 'request-input'}}) }}
+                        <div class="request-error">{{ form_errors(form.dateEnd) }}</div>
+                    </div>
+                </div>
+
+                {# Équipe organisatrice (Désormais gérée via le formulaire EntityType) #}
+                <div class="request-field">
+                    {{ form_label(form.team, null, {label_attr: {class: 'request-label is-required'}}) }}
+                    {{ form_widget(form.team, {attr: {class: 'request-select'}}) }}
+                    <div class="request-error">{{ form_errors(form.team) }}</div>
+                </div>
+
+                {# Image de couverture #}
+                <div class="request-field">
+                    {{ form_label(form.image, null, {label_attr: {class: 'request-label d-inline-block'}}) }}
+                    <span class="request-optional">facultatif (remplace l'actuelle)</span>
+                    {{ form_widget(form.image, {attr: {class: 'request-input request-file', accept: 'image/jpeg,image/png,image/webp'}}) }}
+                    <div class="request-error">{{ form_errors(form.image) }}</div>
+
+                    {% if hunt.image %}
+                        <div class="mt-2 d-flex align-items-center gap-2">
+                            <span class="small text-muted">Couverture actuelle :</span>
+                            <span class="badge bg-secondary">{{ hunt.image }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                {# Boutons d'action #}
+                <div class="d-flex gap-3 mt-4">
+                    <a href="{{ path('app_hunt_show', {id: hunt.id}) }}" class="btn-request-action secondary text-decoration-none text-center" style="min-width: 120px; line-height: 2.8;">
+                        Annuler
+                    </a>
+                    <button type="submit" class="request-submit m-0 flex-grow-1">
+                        Mettre à jour la chasse
+                    </button>
+                </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </section>
+{% endblock %}
