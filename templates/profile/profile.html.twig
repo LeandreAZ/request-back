@@ -1,0 +1,167 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil — Re'Quest{% endblock %}
+
+{% block body %}
+
+    {% set user = app.user %}
+    {% set initials = (user.firstName|first ~ user.lastName|first)|upper %}
+
+    {% set role_labels = {
+        ROLE_ADMIN: 'Administrateur',
+        ROLE_DESIGNER: 'Designer',
+        ROLE_USER: 'Participant',
+    } %}
+    {% set role_label = null %}
+    {% for role, label in role_labels %}
+        {% if role_label is null and role in user.roles %}
+            {% set role_label = label %}
+        {% endif %}
+    {% endfor %}
+
+    {% set months = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] %}
+
+    <header class="page-header">
+        <div class="container">
+            <ol class="breadcrumb-request">
+                <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li aria-current="page">Mon profil</li>
+            </ol>
+            <p class="page-eyebrow">Compte</p>
+            <h1 class="page-title">Mon profil</h1>
+        </div>
+    </header>
+
+    <section class="profile-section">
+        <div class="container">
+
+            <!-- Carte d'identité -->
+            <div class="profile-card profile-identity mb-4">
+                {% if user.image %}
+                    <img src="{{ asset('uploads/users/' ~ user.image) }}"
+                         alt="Photo de {{ user.firstName }} {{ user.lastName }}"
+                         class="profile-avatar">
+                {% else %}
+                    <div class="profile-avatar" aria-hidden="true">{{ initials }}</div>
+                {% endif %}
+
+                <div>
+                    <h2 class="profile-name">{{ user.firstName }} {{ user.lastName }}</h2>
+                    <p class="profile-email">{{ user.email }}</p>
+                    <p class="profile-since">
+                        Membre depuis {{ months[user.createdAt|date('n') - 1] }} {{ user.createdAt|date('Y') }}
+                    </p>
+                    <span class="profile-role">{{ role_label }}</span>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="profile-card h-100">
+                        <h2 class="profile-card-title">Informations du compte</h2>
+
+                        {% for message in app.flashes('profile_success') %}
+                            <div class="profile-flash is-success mb-3">{{ message }}</div>
+                        {% endfor %}
+                        {% for message in app.flashes('profile_error') %}
+                            <div class="profile-flash is-error mb-3">{{ message }}</div>
+                        {% endfor %}
+
+                        <form method="post" action="{{ path('app_profile_update') }}" id="profile-form">
+                            <input type="hidden" name="_token" value="{{ csrf_token('profile_update') }}">
+
+                            <div class="form-row-2">
+                                <div class="request-field">
+                                    <label for="profile-firstname" class="request-label">Prénom</label>
+                                    <input type="text" id="profile-firstname" name="firstName" class="request-input"
+                                           value="{{ user.firstName }}" maxlength="255" required>
+                                </div>
+                                <div class="request-field">
+                                    <label for="profile-lastname" class="request-label">Nom</label>
+                                    <input type="text" id="profile-lastname" name="lastName" class="request-input"
+                                           value="{{ user.lastName }}" maxlength="50" required>
+                                </div>
+                            </div>
+
+                            <div class="request-field">
+                                <label for="profile-email" class="request-label">Adresse e-mail</label>
+                                <input type="email" id="profile-email" name="email" class="request-input"
+                                       value="{{ user.email }}" maxlength="180" required>
+                            </div>
+
+                            <div class="request-field">
+                                <label for="profile-password" class="request-label">Nouveau mot de passe</label>
+                                <input type="password" id="profile-password" name="plainPassword" class="request-input"
+                                       placeholder="Laisser vide pour ne pas changer" autocomplete="new-password">
+                            </div>
+
+                            <button type="submit" class="request-submit mt-2" id="profile-submit" disabled>
+                                Enregistrer les modifications
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Mes chasses -->
+                <div class="col-lg-6">
+                    <div class="profile-card h-100">
+                        <h2 class="profile-card-title">Mes chasses</h2>
+
+                        <ul class="profile-hunts">
+                            {% for participation in user.participations %}
+                                {% set hunt = participation.hunt %}
+                                {% set status = participation.participationStatus.value %}
+                                {% set total = hunt.riddles|length %}
+
+                                <li class="profile-hunt">
+                                    <div>
+                                        <a href="{{ path('app_hunt_show', {id: hunt.id}) }}" class="profile-hunt-title">
+                                            {{ hunt.label }}
+                                        </a>
+
+                                        {% if status == 'finished' %}
+                                            <span class="hunt-status is-finished">Terminée</span>
+                                        {% elseif status == 'in_progress' %}
+                                            <span class="hunt-status is-progress">En cours, énigme {{ participation.currentRiddle }}/{{ total }}</span>
+                                        {% else %}
+                                            <span class="hunt-status is-paused">En pause, énigme {{ participation.currentRiddle }}/{{ total }}</span>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="profile-hunt-stats">
+                                        {% if status == 'finished' %}
+                                            {% set t = participation.currentTime %}
+                                            <span>
+                                                {% if t >= 3600 %}{{ (t // 3600) }}:{% endif %}{{ '%02d'|format((t % 3600) // 60) }}:{{ '%02d'|format(t % 60) }}
+                                            </span>
+                                            <span>{{ participation.score }} pts</span>
+                                        {% else %}
+                                            <span>–</span>
+                                            <span>–</span>
+                                        {% endif %}
+                                    </div>
+                                </li>
+                            {% else %}
+                                <li class="profile-hunt-empty">
+                                    Vous ne participez encore à aucune chasse.
+                                    <a href="{{ path('all_hunts') }}" class="request-link-arrow">Découvrir les chasses <span>→</span></a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (() => {
+            const form = document.getElementById('profile-form');
+            const submit = document.getElementById('profile-submit');
+            if (!form || !submit) return;
+            form.addEventListener('input', () => { submit.disabled = false; });
+        })();
+    </script>
+
+{% endblock %}
