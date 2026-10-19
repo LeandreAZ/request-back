@@ -16,25 +16,23 @@ use App\Repository\RiddleRepository;
 use App\Service\AnswerChecker;
 use App\Service\CurrentPlayer;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * @implements ProcessorInterface<AnswerInput, AnswerResult>
  */
-final class AnswerProcessor implements ProcessorInterface
+final readonly class AnswerProcessor implements ProcessorInterface
 {
-    private const int MAX_POINTS_PER_RIDDLE = 1000;
-
-    private const int MAX_POINTS_IN_MINIMUM_TIME = 60;
-
     public function __construct(
-        private readonly EntityManagerInterface $entityManager,
-        private readonly CurrentPlayer $currentPlayer,
-        private readonly ParticipateRepository $participateRepository,
-        private readonly RiddleRepository $riddleRepository,
-        private readonly PlayRepository $playRepository,
-        private readonly AnswerChecker $answerChecker,
+        private EntityManagerInterface $entityManager,
+        private CurrentPlayer $currentPlayer,
+        private ParticipateRepository $participateRepository,
+        private RiddleRepository $riddleRepository,
+        private PlayRepository $playRepository,
+        private AnswerChecker $answerChecker,
+        private ClockInterface $clock,
     ) {
     }
 
@@ -49,20 +47,25 @@ final class AnswerProcessor implements ProcessorInterface
             throw new ConflictHttpException('The hunt is not in progress.');
         }
 
+        if (!$participation->isRiddleRunning()) {
+            throw new ConflictHttpException('Start the riddle first.');
+        }
+
         $riddle = $this->findRiddle($participation, $participation->getCurrentRiddle() ?? 0)
             ?? throw new NotFoundHttpException('Riddle not found.');
 
         $correct = $this->answerChecker->isCorrect($riddle, $data);
 
-        $elapsed = $participation->addElapsedTime(new \DateTimeImmutable());
+        $elapsed = $participation->addElapsedTime($this->clock->now());
         $play = $this->playRepository->findCurrentPlay($participation) ?? $this->createPlay($participation, $riddle);
         $play->addRiddleTime($elapsed)->setAttempts(($play->getAttempts() ?? 0) + 1);
 
         if (!$correct) {
-            $participation->setCurrentMalus(($participation->getCurrentMalus() ?? 0) + ($riddle->getMalus() ?? 0));
+            $malus = $riddle->getMalus() ?? 0;
+            $play->setRiddleMalus($play->getRiddleMalus() + $malus);
+            $participation->setCurrentMalus(($participation->getCurrentMalus() ?? 0) + $malus);
         } else {
-            $participation->setScore(($participation->getScore() ?? 0) + $this->riddlePoints($play, $riddle));
-
+            $participation->setLastTimeCheckpoint(null);
             $next = $this->findRiddle($participation, ($riddle->getRiddleOrder() ?? 0) + 1);
 
             if (null !== $next) {
@@ -70,21 +73,14 @@ final class AnswerProcessor implements ProcessorInterface
                 $this->createPlay($participation, $next);
             } else {
                 $participation->setParticipationStatus(ParticipationStatus::FINISHED);
-                $participation->setLastTimeCheckpoint(null);
             }
         }
+
+        $participation->refreshScore();
 
         $this->entityManager->flush();
 
         return $this->result($correct, $participation);
-    }
-
-    private function riddlePoints(Play $play, Riddle $riddle): int
-    {
-        $penalty = (($play->getAttempts() ?? 1) - 1) * ($riddle->getMalus() ?? 0);
-        $countedSeconds = max(self::MAX_POINTS_IN_MINIMUM_TIME, ($play->getRiddleTime() ?? 0) + $penalty);
-
-        return intdiv(self::MAX_POINTS_PER_RIDDLE * self::MAX_POINTS_IN_MINIMUM_TIME, $countedSeconds);
     }
 
     private function findRiddle(Participate $participation, int $order): ?Riddle

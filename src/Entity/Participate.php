@@ -213,6 +213,18 @@ class Participate
         return $this;
     }
 
+    public function isRiddleRunning(): bool
+    {
+        return null !== $this->lastTimeCheckpoint;
+    }
+
+    public function refreshScore(): static
+    {
+        $this->score = ($this->currentTime ?? 0) + ($this->currentMalus ?? 0);
+
+        return $this;
+    }
+
     public function addElapsedTime(\DateTimeImmutable $now): int
     {
         if (null === $this->lastTimeCheckpoint) {
