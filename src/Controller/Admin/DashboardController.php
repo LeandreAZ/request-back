@@ -32,6 +32,6 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(HuntCrudController::class, 'Chasses', 'fa fa-map');
         yield MenuItem::linkTo(RiddleCrudController::class, 'Énigmes', 'fa fa-puzzle-piece');
         yield MenuItem::linkTo(ChoiceCrudController::class, 'Choix', 'fa fa-list');
-        yield MenuItem::linkTo(ParticipationController::class, 'Participations', 'fa fa-flag-checkered')->setAction('index');
+        yield MenuItem::linkToRoute('Participations', 'fa fa-flag-checkered', 'admin_participations');
     }
 }
