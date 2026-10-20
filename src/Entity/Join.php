@@ -10,22 +10,14 @@ use Doctrine\ORM\Mapping as ORM;
 class Join
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
-    private ?int $id = null;
-
     #[ORM\ManyToOne(inversedBy: 'joins')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Crew $crew = null;
 
+    #[ORM\Id]
     #[ORM\ManyToOne(inversedBy: 'joins')]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $participant = null;
-
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
 
     public function getCrew(): ?Crew
     {
