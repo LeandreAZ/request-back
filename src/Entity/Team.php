@@ -42,6 +42,13 @@ class Team
     #[ORM\OneToMany(targetEntity: Belong::class, mappedBy: 'team', orphanRemoval: true)]
     private Collection $belongs;
 
+    #[ORM\ManyToOne(inversedBy: 'foundedTeams')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $founder = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $password = null;
+
     public function __construct()
     {
         $this->hunts = new ArrayCollection();
@@ -141,5 +148,29 @@ class Team
     public function __toString(): string
     {
         return (string) $this->label;
+    }
+
+    public function getFounder(): ?User
+    {
+        return $this->founder;
+    }
+
+    public function setFounder(?User $founder): static
+    {
+        $this->founder = $founder;
+
+        return $this;
+    }
+
+    public function getPassword(): ?string
+    {
+        return $this->password;
+    }
+
+    public function setPassword(string $password): static
+    {
+        $this->password = $password;
+
+        return $this;
     }
 }
