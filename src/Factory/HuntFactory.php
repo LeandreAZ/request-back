@@ -11,10 +11,11 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
  */
 final class HuntFactory extends PersistentObjectFactory
 {
+    // déjà précédés de « de » pour se lire dans « Chasse du bâtiment M » ou « autour de la cafétéria »
     private const PLACES = [
-        'bâtiment M', 'bâtiment Z', 'bâtiment 13', 'la bibliothèque', 'la cafétéria',
-        'l\'amphi Recherche', 'campus Moulin de la Housse', 'campus Croix-Rouge',
-        'parc de Champagne', 'centre-ville de Reims',
+        'du bâtiment M', 'du bâtiment Z', 'du bâtiment 13', 'de la bibliothèque', 'de la cafétéria',
+        'de l\'amphi Recherche', 'du campus Moulin de la Housse', 'du campus Croix-Rouge',
+        'du parc de Champagne', 'du centre-ville de Reims',
     ];
 
     public function __construct()
@@ -43,7 +44,12 @@ final class HuntFactory extends PersistentObjectFactory
         return [
             // huntLabel : UNIQUE, 50 caractères max
             'label' => mb_substr(sprintf('Chasse %s n°%d', $place, self::faker()->unique()->numberBetween(1, 999)), 0, 50),
-            'description' => sprintf('Parcours de %d étapes autour de %s.', self::faker()->numberBetween(3, 8), $place),
+            // pas de nombre d'étapes ici : il dépend des énigmes créées ensuite
+            'description' => sprintf(self::faker()->randomElement([
+                'Jeu de piste autour %s',
+                'Parcours d\'énigmes à faire en équipe autour %s',
+                'Découverte %s en résolvant des énigmes',
+            ]).'.', $place),
             'difficulty' => self::faker()->randomElement(HuntDifficulty::cases()),
             // huntDuration : > 0, en minutes
             'duration' => self::faker()->numberBetween(2, 12) * 5,

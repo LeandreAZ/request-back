@@ -136,6 +136,8 @@ final class RiddleGameStory extends Story
     {
         foreach (UserTeamHuntStory::getPool('fakeHunts') as $hunt) {
             $count = faker()->numberBetween(3, 5);
+            // nouvelle chasse : toutes les énigmes du catalogue redeviennent disponibles
+            RiddleFactory::resetCatalogDraw();
 
             for ($order = 1; $order <= $count; ++$order) {
                 $riddle = RiddleFactory::createOne([
@@ -144,10 +146,16 @@ final class RiddleGameStory extends Story
                 ]);
 
                 if (RiddleType::MULTIPLE_CHOICE === $riddle->getType()) {
-                    ChoiceFactory::createOne(['riddleId' => $riddle, 'isCorrect' => true]);
-                    ChoiceFactory::createMany(3, ['riddleId' => $riddle, 'isCorrect' => false]);
+                    [$correct, $wrongs] = RiddleFactory::choicesOf($riddle->getTitle());
+                    ChoiceFactory::createOne(['riddleId' => $riddle, 'label' => $correct, 'isCorrect' => true]);
+                    foreach ($wrongs as $wrong) {
+                        ChoiceFactory::createOne(['riddleId' => $riddle, 'label' => $wrong, 'isCorrect' => false]);
+                    }
                 }
             }
+
+            // la description annonce le vrai nombre d'étapes, connu seulement ici
+            $hunt->setDescription(sprintf('%s, en %d étapes.', rtrim($hunt->getDescription() ?? '', '.'), $count));
         }
     }
 }

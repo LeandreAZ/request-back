@@ -34,8 +34,9 @@ final class ChoiceFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'isCorrect' => self::faker()->boolean(),
-            'label' => self::faker()->text(50),
+            // faux par défaut : c'est le scénario qui désigne l'unique bonne réponse d'un QCM
+            'isCorrect' => false,
+            'label' => self::faker()->randomElement(['Vrai', 'Faux', 'Au premier étage', 'Au rez-de-chaussée', 'À la bibliothèque', 'À la cafétéria']),
             'riddleId' => RiddleFactory::new(),
         ];
     }
