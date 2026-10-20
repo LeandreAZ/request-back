@@ -9,25 +9,17 @@ use Doctrine\ORM\Mapping as ORM;
 class Compete
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
-    private ?int $id = null;
-
     #[ORM\ManyToOne(inversedBy: 'competes')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Crew $crew = null;
 
+    #[ORM\Id]
     #[ORM\ManyToOne(inversedBy: 'competes')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Hunt $hunt = null;
 
-    #[ORM\Column]
-    private ?int $crewScore = null;
-
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
+    #[ORM\Column(options: ['default' => 0])]
+    private ?int $crewScore = 0;
 
     public function getCrew(): ?Crew
     {
