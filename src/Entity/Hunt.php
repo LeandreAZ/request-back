@@ -89,10 +89,26 @@ class Hunt
     #[ORM\OneToMany(targetEntity: Participate::class, mappedBy: 'hunt', orphanRemoval: true)]
     private Collection $participations;
 
+    #[ORM\Column]
+    private ?bool $isIndividual = null;
+
+    #[ORM\Column]
+    private ?int $nbMaxParticipants = null;
+
+    #[ORM\Column]
+    private ?bool $isPrivate = null;
+
+    /**
+     * @var Collection<int, Compete>
+     */
+    #[ORM\OneToMany(targetEntity: Compete::class, mappedBy: 'hunt', orphanRemoval: true)]
+    private Collection $competes;
+
     public function __construct()
     {
         $this->riddles = new ArrayCollection();
         $this->participations = new ArrayCollection();
+        $this->competes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -271,5 +287,71 @@ class Hunt
     public function __toString(): string
     {
         return (string) $this->label;
+    }
+
+    public function isIndividual(): ?bool
+    {
+        return $this->isIndividual;
+    }
+
+    public function setIsIndividual(bool $isIndividual): static
+    {
+        $this->isIndividual = $isIndividual;
+
+        return $this;
+    }
+
+    public function getNbMaxParticipants(): ?int
+    {
+        return $this->nbMaxParticipants;
+    }
+
+    public function setNbMaxParticipants(int $nbMaxParticipants): static
+    {
+        $this->nbMaxParticipants = $nbMaxParticipants;
+
+        return $this;
+    }
+
+    public function isPrivate(): ?bool
+    {
+        return $this->isPrivate;
+    }
+
+    public function setIsPrivate(bool $isPrivate): static
+    {
+        $this->isPrivate = $isPrivate;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Compete>
+     */
+    public function getCompetes(): Collection
+    {
+        return $this->competes;
+    }
+
+    public function addCompete(Compete $compete): static
+    {
+        if (!$this->competes->contains($compete)) {
+            $this->competes->add($compete);
+            $compete->setHunt($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCompete(Compete $compete): static
+    {
+        if ($this->competes->removeElement($compete)) {
+            // set the owning side to null (unless already changed)
+            if ($compete->getHunt() === $this) {
+                $compete->setHunt(null);
+            }
+        }
+
+        return $this;
     }
 }
