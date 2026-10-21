@@ -118,12 +118,33 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Belong::class, mappedBy: 'participant', orphanRemoval: true)]
     private Collection $belongs;
 
+    /**
+     * @var Collection<int, Team>
+     */
+    #[ORM\OneToMany(targetEntity: Team::class, mappedBy: 'founder')]
+    private Collection $foundedTeams;
+
+    /**
+     * @var Collection<int, Crew>
+     */
+    #[ORM\OneToMany(targetEntity: Crew::class, mappedBy: 'founder')]
+    private Collection $foundedCrews;
+
+    /**
+     * @var Collection<int, Join>
+     */
+    #[ORM\OneToMany(targetEntity: Join::class, mappedBy: 'participant', orphanRemoval: true)]
+    private Collection $joins;
+
     public function __construct()
     {
         $this->participations = new ArrayCollection();
         $this->plays = new ArrayCollection();
         $this->belongs = new ArrayCollection();
         $this->createdAt = new \DateTimeImmutable();
+        $this->foundedTeams = new ArrayCollection();
+        $this->foundedCrews = new ArrayCollection();
+        $this->joins = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -351,6 +372,96 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($belong->getParticipant() === $this) {
                 $belong->setParticipant(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Team>
+     */
+    public function getFoundedTeams(): Collection
+    {
+        return $this->foundedTeams;
+    }
+
+    public function addFoundedTeam(Team $foundedTeam): static
+    {
+        if (!$this->foundedTeams->contains($foundedTeam)) {
+            $this->foundedTeams->add($foundedTeam);
+            $foundedTeam->setFounder($this);
+        }
+
+        return $this;
+    }
+
+    public function removeFoundedTeam(Team $foundedTeam): static
+    {
+        if ($this->foundedTeams->removeElement($foundedTeam)) {
+            // set the owning side to null (unless already changed)
+            if ($foundedTeam->getFounder() === $this) {
+                $foundedTeam->setFounder(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Crew>
+     */
+    public function getFoundedCrews(): Collection
+    {
+        return $this->foundedCrews;
+    }
+
+    public function addFoundedCrew(Crew $foundedCrew): static
+    {
+        if (!$this->foundedCrews->contains($foundedCrew)) {
+            $this->foundedCrews->add($foundedCrew);
+            $foundedCrew->setFounder($this);
+        }
+
+        return $this;
+    }
+
+    public function removeFoundedCrew(Crew $foundedCrew): static
+    {
+        if ($this->foundedCrews->removeElement($foundedCrew)) {
+            // set the owning side to null (unless already changed)
+            if ($foundedCrew->getFounder() === $this) {
+                $foundedCrew->setFounder(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Join>
+     */
+    public function getJoins(): Collection
+    {
+        return $this->joins;
+    }
+
+    public function addJoin(Join $join): static
+    {
+        if (!$this->joins->contains($join)) {
+            $this->joins->add($join);
+            $join->setParticipant($this);
+        }
+
+        return $this;
+    }
+
+    public function removeJoin(Join $join): static
+    {
+        if ($this->joins->removeElement($join)) {
+            // set the owning side to null (unless already changed)
+            if ($join->getParticipant() === $this) {
+                $join->setParticipant(null);
             }
         }
 
