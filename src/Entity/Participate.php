@@ -10,6 +10,7 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Dto\AnswerInput;
 use App\Dto\AnswerResult;
+use App\Dto\JoinHuntInput;
 use App\Dto\LeaderboardEntry;
 use App\Enum\ParticipationStatus;
 use App\Repository\ParticipateRepository;
@@ -32,7 +33,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
             uriTemplate: '/hunts/{huntId}/participation',
             uriVariables: ['huntId' => new Link(toProperty: 'hunt', fromClass: Hunt::class)],
             security: "is_granted('ROLE_USER')",
-            input: false,
+            input: JoinHuntInput::class,
             read: false,
             processor: JoinHuntProcessor::class,
         ),

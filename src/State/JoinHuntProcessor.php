@@ -6,6 +6,7 @@ namespace App\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
+use App\Dto\JoinHuntInput;
 use App\Entity\Participate;
 use App\Entity\Play;
 use App\Enum\ParticipationStatus;
@@ -20,9 +21,10 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 /**
- * @implements ProcessorInterface<null, Participate>
+ * @implements ProcessorInterface<JoinHuntInput, Participate>
  */
 final readonly class JoinHuntProcessor implements ProcessorInterface
 {
@@ -34,6 +36,7 @@ final readonly class JoinHuntProcessor implements ProcessorInterface
         private RiddleRepository $riddleRepository,
         private BelongRepository $belongRepository,
         private ClockInterface $clock,
+        private UserPasswordHasherInterface $passwordHasher,
     ) {
     }
 
@@ -50,6 +53,10 @@ final readonly class JoinHuntProcessor implements ProcessorInterface
 
         if ($now->modify(\sprintf('+%d minutes', $hunt->getDuration())) > $hunt->getDateEnd()) {
             throw new UnprocessableEntityHttpException('Cette chasse se termine trop tôt : vous n\'auriez pas le temps de la finir.');
+        }
+
+        if ($hunt->isPrivate() && !$this->passwordHasher->isPasswordValid($hunt, $data->password ?? '')) {
+            throw new AccessDeniedHttpException('Code d\'accès incorrect.');
         }
 
         if (null !== $this->participateRepository->findOneBy(['participant' => $player, 'hunt' => $hunt])) {
