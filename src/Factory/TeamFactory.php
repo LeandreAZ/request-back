@@ -3,6 +3,7 @@
 namespace App\Factory;
 
 use App\Entity\Team;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**
@@ -10,8 +11,10 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
  */
 final class TeamFactory extends PersistentObjectFactory
 {
-    public function __construct()
-    {
+    public function __construct(
+        private ?UserPasswordHasherInterface $passwordHasher = null,
+    ) {
+        parent::__construct();
     }
 
     #[\Override]
@@ -24,14 +27,19 @@ final class TeamFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            // teamLabel : UNIQUE, 50 caractères max
-            'label' => 'Équipe '.self::faker()->unique()->lastName(),
+            'label' => self::faker()->words(2, true),
+            'founder' => UserFactory::new(),
+            'password' => 'password',
         ];
     }
 
     #[\Override]
     protected function initialize(): static
     {
-        return $this;
+        return $this->afterInstantiate(function (Team $team): void {
+            if (null !== $this->passwordHasher) {
+                $team->setPassword($this->passwordHasher->hashPassword($team, $team->getPassword()));
+            }
+        });
     }
 }
