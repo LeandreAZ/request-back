@@ -47,6 +47,23 @@ class CrewRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
+    public function isLabelTaken(string $label, Hunt $hunt, ?Crew $except = null): bool
+    {
+        $qb = $this->createQueryBuilder('c')
+            ->select('COUNT(c.id)')
+            ->innerJoin('c.competes', 'x')
+            ->andWhere('x.hunt = :hunt')
+            ->andWhere('LOWER(c.label) = :label')
+            ->setParameter('hunt', $hunt)
+            ->setParameter('label', mb_strtolower(trim($label)));
+
+        if (null !== $except) {
+            $qb->andWhere('c != :except')->setParameter('except', $except);
+        }
+
+        return $qb->getQuery()->getSingleScalarResult() > 0;
+    }
+
     public function findOneByIdAndHunt(int $id, Hunt $hunt): ?Crew
     {
         return $this->createQueryBuilder('c')

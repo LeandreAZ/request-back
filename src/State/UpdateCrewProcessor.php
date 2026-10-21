@@ -8,8 +8,10 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use App\Dto\CrewView;
 use App\Dto\UpdateCrewInput;
+use App\Repository\CrewRepository;
 use App\Service\FounderCrew;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 /**
@@ -21,6 +23,7 @@ final readonly class UpdateCrewProcessor implements ProcessorInterface
         private EntityManagerInterface $entityManager,
         private FounderCrew $founderCrew,
         private UserPasswordHasherInterface $passwordHasher,
+        private CrewRepository $crewRepository,
     ) {
     }
 
@@ -29,7 +32,10 @@ final readonly class UpdateCrewProcessor implements ProcessorInterface
         [$crew, $hunt, $founder] = $this->founderCrew->get((int) $uriVariables['huntId']);
 
         if (null !== $data->label) {
-            $crew->setLabel($data->label);
+            if ($this->crewRepository->isLabelTaken($data->label, $hunt, $crew)) {
+                throw new ConflictHttpException('A crew with this name already exists for this hunt.');
+            }
+            $crew->setLabel(trim($data->label));
         }
 
         if (null !== $data->password) {

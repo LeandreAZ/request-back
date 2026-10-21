@@ -64,8 +64,12 @@ final readonly class CreateCrewProcessor implements ProcessorInterface
             throw new ConflictHttpException('You already joined this hunt.');
         }
 
+        if ($this->crewRepository->isLabelTaken((string) $data->label, $hunt)) {
+            throw new ConflictHttpException('A crew with this name already exists for this hunt.');
+        }
+
         $crew = new Crew()
-            ->setLabel((string) $data->label)
+            ->setLabel(trim((string) $data->label))
             ->setFounder($player);
         $crew->setPassword($this->passwordHasher->hashPassword($crew, (string) $data->password));
 
