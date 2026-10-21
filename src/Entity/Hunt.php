@@ -93,6 +93,7 @@ class Hunt
     private ?bool $isIndividual = null;
 
     #[ORM\Column]
+    #[Assert\GreaterThan(value: 0, message: 'Le nombre de participants doit être strictement supérieur à 0.')]
     private ?int $nbMaxParticipants = null;
 
     #[ORM\Column]
