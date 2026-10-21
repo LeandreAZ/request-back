@@ -33,7 +33,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     normalizationContext: ['groups' => ['riddle:read']],
 )]
 #[ORM\UniqueConstraint(name: 'UNIQ_RIDDLE_ORDER', columns: ['hunt_id', 'riddle_order'])]
-#[UniqueEntity(fields: ['hunt', 'riddleOrder'], errorPath: 'riddleOrder', message: 'Cet ordre est déjà utilisé par une autre énigme de cette chasse.')]
+#[UniqueEntity(fields: ['hunt', 'riddleOrder'], message: 'Cet ordre est déjà utilisé par une autre énigme de cette chasse.', errorPath: 'riddleOrder')]
 class Riddle
 {
     #[ORM\Id]

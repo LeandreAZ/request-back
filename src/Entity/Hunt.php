@@ -2,8 +2,6 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\BooleanFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
@@ -25,7 +23,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     ],
     normalizationContext: ['groups' => ['hunt:read']],
 )]
-#[ApiFilter(BooleanFilter::class, properties: ['available'])]
 class Hunt implements PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -294,7 +291,7 @@ class Hunt implements PasswordAuthenticatedUserInterface
         return (string) $this->label;
     }
 
-    public function isIndividual(): ?bool
+    public function getIsIndividual(): ?bool
     {
         return $this->isIndividual;
     }
