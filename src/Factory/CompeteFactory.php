@@ -28,8 +28,8 @@ final class CompeteFactory extends PersistentObjectFactory
         return [
             'crew' => CrewFactory::new(),
             'hunt' => HuntFactory::new()->team(),
-            // crewScore : temps total de l'équipe en secondes, malus compris (le plus petit gagne)
-            'crewScore' => self::faker()->numberBetween(600, 5400),
+            // crewScore : 0 comme en base, calculé ensuite à partir des participations des membres
+            'crewScore' => 0,
         ];
     }
 
