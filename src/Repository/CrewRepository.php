@@ -46,4 +46,16 @@ class CrewRepository extends ServiceEntityRepository
             ->getQuery()
             ->getOneOrNullResult();
     }
+
+    public function findOneByIdAndHunt(int $id, Hunt $hunt): ?Crew
+    {
+        return $this->createQueryBuilder('c')
+            ->innerJoin('c.competes', 'x')
+            ->andWhere('c.id = :id')
+            ->andWhere('x.hunt = :hunt')
+            ->setParameter('id', $id)
+            ->setParameter('hunt', $hunt)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

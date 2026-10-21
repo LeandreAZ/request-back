@@ -3,15 +3,19 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
 use App\Dto\CreateCrewInput;
 use App\Dto\CrewView;
+use App\Dto\JoinCrewInput;
 use App\Repository\CrewRepository;
 use App\State\CreateCrewProcessor;
 use App\State\HuntCrewsProvider;
+use App\State\JoinCrewProcessor;
+use App\State\LeaveCrewProcessor;
 use App\State\MyCrewProvider;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -44,6 +48,26 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
             security: "is_granted('ROLE_USER')",
             output: CrewView::class,
             provider: MyCrewProvider::class,
+        ),
+        new Post(
+            uriTemplate: '/hunts/{huntId}/crews/{crewId}/members',
+            uriVariables: [
+                'huntId' => new Link(fromClass: Hunt::class),
+                'crewId' => new Link(fromClass: Crew::class),
+            ],
+            status: 200,
+            security: "is_granted('ROLE_USER')",
+            input: JoinCrewInput::class,
+            output: CrewView::class,
+            read: false,
+            processor: JoinCrewProcessor::class,
+        ),
+        new Delete(
+            uriTemplate: '/hunts/{huntId}/crew',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            security: "is_granted('ROLE_USER')",
+            read: false,
+            processor: LeaveCrewProcessor::class,
         ),
     ],
     normalizationContext: ['groups' => ['crew:read']],
