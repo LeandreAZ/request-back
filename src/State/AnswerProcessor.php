@@ -14,6 +14,7 @@ use App\Repository\ParticipateRepository;
 use App\Repository\PlayRepository;
 use App\Repository\RiddleRepository;
 use App\Service\AnswerChecker;
+use App\Service\CrewScoreCalculator;
 use App\Service\CurrentPlayer;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Clock\ClockInterface;
@@ -33,6 +34,7 @@ final readonly class AnswerProcessor implements ProcessorInterface
         private PlayRepository $playRepository,
         private AnswerChecker $answerChecker,
         private ClockInterface $clock,
+        private CrewScoreCalculator $crewScoreCalculator,
     ) {
     }
 
@@ -55,6 +57,7 @@ final readonly class AnswerProcessor implements ProcessorInterface
             ?? throw new NotFoundHttpException('Riddle not found.');
 
         $correct = $this->answerChecker->isCorrect($riddle, $data);
+        $finished = false;
 
         $elapsed = $participation->addElapsedTime($this->clock->now());
         $play = $this->playRepository->findCurrentPlay($participation) ?? $this->createPlay($participation, $riddle);
@@ -73,12 +76,17 @@ final readonly class AnswerProcessor implements ProcessorInterface
                 $this->createPlay($participation, $next);
             } else {
                 $participation->setParticipationStatus(ParticipationStatus::FINISHED);
+                $finished = true;
             }
         }
 
         $participation->refreshScore();
 
         $this->entityManager->flush();
+        if ($finished) {
+            $this->crewScoreCalculator->refresh($participation->getParticipant(), $participation->getHunt());
+            $this->entityManager->flush();
+        }
 
         return $this->result($correct, $participation);
     }

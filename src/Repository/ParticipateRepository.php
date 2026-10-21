@@ -57,4 +57,26 @@ class ParticipateRepository extends ServiceEntityRepository
 
         return null !== $participation;
     }
+
+    /**
+     * @return list<Participate>
+     */
+    public function findFinishedByCrew(Crew $crew, Hunt $hunt): array
+    {
+        return $this->getEntityManager()
+            ->createQuery(
+                'SELECT p
+                 FROM App\Entity\Participate p
+                 WHERE p.hunt = :hunt
+                 AND p.participationStatus = :finished
+                 AND EXISTS (
+                     SELECT j FROM App\Entity\Join j
+                     WHERE j.crew = :crew AND j.participant = p.participant
+                 )'
+            )
+            ->setParameter('hunt', $hunt)
+            ->setParameter('crew', $crew)
+            ->setParameter('finished', ParticipationStatus::FINISHED)
+            ->getResult();
+    }
 }

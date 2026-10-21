@@ -10,12 +10,14 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Dto\CreateCrewInput;
+use App\Dto\CrewLeaderboardEntry;
 use App\Dto\CrewView;
 use App\Dto\JoinCrewInput;
 use App\Dto\TransferFounderInput;
 use App\Dto\UpdateCrewInput;
 use App\Repository\CrewRepository;
 use App\State\CreateCrewProcessor;
+use App\State\CrewLeaderboardProvider;
 use App\State\HuntCrewsProvider;
 use App\State\JoinCrewProcessor;
 use App\State\LeaveCrewProcessor;
@@ -103,6 +105,14 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
             output: CrewView::class,
             read: false,
             processor: TransferFounderProcessor::class,
+        ),
+        new GetCollection(
+            uriTemplate: '/hunts/{huntId}/crews/leaderboard',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            paginationEnabled: false,
+            normalizationContext: ['groups' => ['crew-leaderboard:read']],
+            output: CrewLeaderboardEntry::class,
+            provider: CrewLeaderboardProvider::class,
         ),
     ],
     normalizationContext: ['groups' => ['crew:read']],
