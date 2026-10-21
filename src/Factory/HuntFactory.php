@@ -4,6 +4,7 @@ namespace App\Factory;
 
 use App\Entity\Hunt;
 use App\Enum\HuntDifficulty;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**
@@ -18,8 +19,10 @@ final class HuntFactory extends PersistentObjectFactory
         'du parc de Champagne', 'du centre-ville de Reims',
     ];
 
-    public function __construct()
-    {
+    public function __construct(
+        private ?UserPasswordHasherInterface $passwordHasher = null,
+    ) {
+        parent::__construct();
     }
 
     #[\Override]
@@ -40,6 +43,7 @@ final class HuntFactory extends PersistentObjectFactory
         $dateEnd = $dateStart
             ->modify(sprintf('+%d days', self::faker()->numberBetween(1, 90)))
             ->setTime(18, 0);
+        $isIndividual = self::faker()->boolean();
 
         return [
             // huntLabel : UNIQUE, 50 caractères max
@@ -58,8 +62,9 @@ final class HuntFactory extends PersistentObjectFactory
             'available' => self::faker()->boolean(80),
             'image' => null,
             'team' => TeamFactory::new(),
-            'isIndividual' => self::faker()->boolean(),
-            'nbMaxParticipants' => self::faker()->numberBetween(1, 20),
+            'isIndividual' => $isIndividual,
+            // individuelle : nombre max d'inscrits ; en équipe : nombre max de joueurs par équipe
+            'nbMaxParticipants' => $isIndividual ? self::faker()->numberBetween(1, 20) : self::faker()->numberBetween(3, 6),
             'password' => null,
         ];
     }
@@ -69,6 +74,15 @@ final class HuntFactory extends PersistentObjectFactory
         return $this->with(['available' => false]);
     }
 
+    /** Chasse jouée en équipe : nbMaxParticipants est alors le nombre max de joueurs dans une équipe. */
+    public function team(): static
+    {
+        return $this->with(fn () => [
+            'isIndividual' => false,
+            'nbMaxParticipants' => self::faker()->numberBetween(3, 6),
+        ]);
+    }
+
     #[\Override]
     protected function initialize(): static
     {
@@ -76,6 +90,10 @@ final class HuntFactory extends PersistentObjectFactory
             ->afterInstantiate(function (Hunt $hunt): void {
                 if ($hunt->getDateEnd() <= $hunt->getDateStart()) {
                     throw new \LogicException(sprintf('Chasse "%s" : la date de fin doit être postérieure à la date de début.', $hunt->getLabel()));
+                }
+                // huntPassword : facultatif, stocké haché comme celui des équipes
+                if (null !== $this->passwordHasher && null !== $hunt->getPassword()) {
+                    $hunt->setPassword($this->passwordHasher->hashPassword($hunt, $hunt->getPassword()));
                 }
             })
         ;
