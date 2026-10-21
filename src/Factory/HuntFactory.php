@@ -60,7 +60,7 @@ final class HuntFactory extends PersistentObjectFactory
             'team' => TeamFactory::new(),
             'isIndividual' => self::faker()->boolean(),
             'nbMaxParticipants' => self::faker()->numberBetween(1, 20),
-            'isPrivate' => self::faker()->boolean(20),
+            'password' => null,
         ];
     }
 

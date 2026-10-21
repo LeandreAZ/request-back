@@ -12,7 +12,9 @@ use App\Repository\HuntRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: HuntRepository::class)]
@@ -24,7 +26,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     normalizationContext: ['groups' => ['hunt:read']],
 )]
 #[ApiFilter(BooleanFilter::class, properties: ['available'])]
-class Hunt
+class Hunt implements PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -90,14 +92,16 @@ class Hunt
     private Collection $participations;
 
     #[ORM\Column]
+    #[Groups(['hunt:read'])]
     private ?bool $isIndividual = null;
 
     #[ORM\Column]
     #[Assert\GreaterThan(value: 0, message: 'Le nombre de participants doit être strictement supérieur à 0.')]
+    #[Groups(['hunt:read'])]
     private ?int $nbMaxParticipants = null;
 
-    #[ORM\Column]
-    private ?bool $isPrivate = null;
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $password = null;
 
     /**
      * @var Collection<int, Compete>
@@ -314,16 +318,26 @@ class Hunt
         return $this;
     }
 
-    public function isPrivate(): ?bool
+    public function getPassword(): ?string
     {
-        return $this->isPrivate;
+        return $this->password;
     }
 
-    public function setIsPrivate(bool $isPrivate): static
+    public function setPassword(?string $password): static
     {
-        $this->isPrivate = $isPrivate;
+        $this->password = $password;
 
         return $this;
+    }
+
+    /**
+     * A hunt is private when it has an access code.
+     */
+    #[Groups(['hunt:read'])]
+    #[SerializedName('isPrivate')]
+    public function isPrivate(): bool
+    {
+        return null !== $this->password;
     }
 
     /**
