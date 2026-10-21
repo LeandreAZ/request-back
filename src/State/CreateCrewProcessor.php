@@ -11,12 +11,14 @@ use App\Dto\CrewView;
 use App\Entity\Compete;
 use App\Entity\Crew;
 use App\Entity\Join;
+use App\Repository\BelongRepository;
 use App\Repository\CrewRepository;
 use App\Repository\HuntRepository;
 use App\Repository\ParticipateRepository;
 use App\Service\CurrentPlayer;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
@@ -35,6 +37,7 @@ final readonly class CreateCrewProcessor implements ProcessorInterface
         private ParticipateRepository $participateRepository,
         private UserPasswordHasherInterface $passwordHasher,
         private ClockInterface $clock,
+        private BelongRepository $belongRepository,
     ) {
     }
 
@@ -46,6 +49,11 @@ final readonly class CreateCrewProcessor implements ProcessorInterface
 
         if ($hunt->getIsIndividual()) {
             throw new UnprocessableEntityHttpException('This hunt is played alone, not in crews.');
+        }
+
+        // A designer cannot play a hunt created by his own team, so he cannot take a place in a crew either
+        if (null !== $this->belongRepository->findOneBy(['participant' => $player, 'team' => $hunt->getTeam()])) {
+            throw new AccessDeniedHttpException('You cannot play a hunt designed by your own team.');
         }
 
         if (null !== $this->crewRepository->findOneByMemberAndHunt($player, $hunt)) {

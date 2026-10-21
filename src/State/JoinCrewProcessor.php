@@ -9,6 +9,7 @@ use ApiPlatform\State\ProcessorInterface;
 use App\Dto\CrewView;
 use App\Dto\JoinCrewInput;
 use App\Entity\Join;
+use App\Repository\BelongRepository;
 use App\Repository\CrewRepository;
 use App\Repository\HuntRepository;
 use App\Repository\ParticipateRepository;
@@ -33,6 +34,7 @@ final readonly class JoinCrewProcessor implements ProcessorInterface
         private ParticipateRepository $participateRepository,
         private UserPasswordHasherInterface $passwordHasher,
         private ClockInterface $clock,
+        private BelongRepository $belongRepository,
     ) {
     }
 
@@ -43,6 +45,11 @@ final readonly class JoinCrewProcessor implements ProcessorInterface
             ?? throw new NotFoundHttpException('Hunt not found.');
         $crew = $this->crewRepository->findOneByIdAndHunt((int) $uriVariables['crewId'], $hunt)
             ?? throw new NotFoundHttpException('Crew not found for this hunt.');
+
+        // A designer cannot play a hunt created by his own team, so he cannot take a place in a crew either
+        if (null !== $this->belongRepository->findOneBy(['participant' => $player, 'team' => $hunt->getTeam()])) {
+            throw new AccessDeniedHttpException('You cannot play a hunt designed by your own team.');
+        }
 
         if (!$this->passwordHasher->isPasswordValid($crew, (string) $data->password)) {
             throw new AccessDeniedHttpException('Code d\'équipe incorrect.');
