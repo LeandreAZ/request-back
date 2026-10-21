@@ -19,6 +19,8 @@ final class CrewFactory extends PersistentObjectFactory
         'Les Fureteurs', 'Les Renards', 'Les Hiboux', 'Les Chercheurs d\'indices', 'Les Globe-trotteurs',
         'Les Énigmatiques', 'Les Sherlocks', 'Les Boussoles', 'Les Cartographes', 'Les Baroudeurs',
         'Les Lynx', 'Les Corsaires', 'Les Nomades', 'Les Dénicheurs', 'Les Astucieux',
+        'Les Vagabonds', 'Les Flâneurs', 'Les Fouineurs', 'Les Intrépides', 'Les Arpenteurs',
+        'Les Écureuils', 'Les Faucons', 'Les Loups', 'Les Randonneurs', 'Les Voyageurs',
     ];
 
     public function __construct(
