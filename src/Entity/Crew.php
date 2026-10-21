@@ -2,13 +2,52 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\Post;
+use App\Dto\CreateCrewInput;
+use App\Dto\CrewView;
 use App\Repository\CrewRepository;
+use App\State\CreateCrewProcessor;
+use App\State\HuntCrewsProvider;
+use App\State\MyCrewProvider;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
 #[ORM\Entity(repositoryClass: CrewRepository::class)]
+#[ApiResource(
+    operations: [
+        new GetCollection(
+            uriTemplate: '/hunts/{huntId}/crews',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            paginationEnabled: false,
+            security: "is_granted('ROLE_USER')",
+            output: CrewView::class,
+            provider: HuntCrewsProvider::class,
+        ),
+        new Post(
+            uriTemplate: '/hunts/{huntId}/crews',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            security: "is_granted('ROLE_USER')",
+            input: CreateCrewInput::class,
+            output: CrewView::class,
+            read: false,
+            processor: CreateCrewProcessor::class,
+        ),
+        new Get(
+            uriTemplate: '/hunts/{huntId}/crew',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            security: "is_granted('ROLE_USER')",
+            output: CrewView::class,
+            provider: MyCrewProvider::class,
+        ),
+    ],
+    normalizationContext: ['groups' => ['crew:read']],
+)]
 class Crew implements PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]

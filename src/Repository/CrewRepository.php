@@ -3,6 +3,8 @@
 namespace App\Repository;
 
 use App\Entity\Crew;
+use App\Entity\Hunt;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -16,28 +18,32 @@ class CrewRepository extends ServiceEntityRepository
         parent::__construct($registry, Crew::class);
     }
 
-    //    /**
-    //     * @return Crew[] Returns an array of Crew objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * @return list<Crew>
+     */
+    public function findByHunt(Hunt $hunt): array
+    {
+        return $this->createQueryBuilder('c')
+            ->innerJoin('c.competes', 'x')
+            ->leftJoin('c.joins', 'j')->addSelect('j')
+            ->leftJoin('j.participant', 'p')->addSelect('p')
+            ->andWhere('x.hunt = :hunt')
+            ->setParameter('hunt', $hunt)
+            ->orderBy('c.label', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 
-    //    public function findOneBySomeField($value): ?Crew
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    public function findOneByMemberAndHunt(User $member, Hunt $hunt): ?Crew
+    {
+        return $this->createQueryBuilder('c')
+            ->innerJoin('c.competes', 'x')
+            ->innerJoin('c.joins', 'j')
+            ->andWhere('x.hunt = :hunt')
+            ->andWhere('j.participant = :member')
+            ->setParameter('hunt', $hunt)
+            ->setParameter('member', $member)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }
