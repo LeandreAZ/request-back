@@ -22,6 +22,7 @@ final class RiddleGameStory extends Story
     {
         $huntM = UserTeamHuntStory::get('huntM');
         $huntCroixRouge = UserTeamHuntStory::get('huntCroixRouge');
+        $huntCentreVille = UserTeamHuntStory::get('huntCentreVille');
 
         RiddleFactory::new()->create([
             'hunt' => $huntM,
@@ -106,6 +107,56 @@ final class RiddleGameStory extends Story
             'solution' => null,
             'difficulty' => RiddleDifficulty::EASY,
         ]);
+
+        RiddleFactory::new()->create([
+            'hunt' => $huntCentreVille,
+            'title' => 'La place piétonne',
+            'type' => RiddleType::GPS,
+            'riddleorder' => 1,
+            'malus' => 30,
+            'locationText' => 'Près de la fontaine de la place d\'Erlon.',
+            'locationImage' => null,
+            'latitude' => 49.255900,
+            'longitude' => 4.029300,
+            'solution' => null,
+            'difficulty' => RiddleDifficulty::EASY,
+        ]);
+
+        $riddle8 = RiddleFactory::new()->create([
+            'hunt' => $huntCentreVille,
+            'title' => 'La rivière de la ville',
+            'type' => RiddleType::MULTIPLE_CHOICE,
+            'riddleorder' => 2,
+            'malus' => 20,
+            'locationText' => 'Quelle rivière traverse Reims ?',
+            'locationImage' => null,
+            'latitude' => null,
+            'longitude' => null,
+            'solution' => null,
+            'difficulty' => RiddleDifficulty::intermediate,
+        ]);
+
+        RiddleFactory::new()->create([
+            'hunt' => $huntCentreVille,
+            'title' => 'Le sacre des rois',
+            'type' => RiddleType::TEXT,
+            'riddleorder' => 3,
+            'malus' => 40,
+            'locationText' => 'Monument où les rois de France étaient couronnés.',
+            'locationImage' => null,
+            'latitude' => null,
+            'longitude' => null,
+            'solution' => 'cathedrale',
+            'difficulty' => RiddleDifficulty::HARD,
+        ]);
+
+        foreach (['La Vesle' => 1, 'La Marne' => 0, 'La Seine' => 0, 'L\'Aisne' => 0] as $label => $isCorrect) {
+            ChoiceFactory::new()->create([
+                'label' => $label,
+                'isCorrect' => $isCorrect,
+                'riddleId' => $riddle8,
+            ]);
+        }
 
         ChoiceFactory::new()->create([
             'label' => 'Rouge',

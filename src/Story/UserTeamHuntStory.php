@@ -2,7 +2,6 @@
 
 namespace App\Story;
 
-use App\Entity\Hunt;
 use App\Enum\HuntDifficulty;
 use App\Factory\BelongFactory;
 use App\Factory\CompeteFactory;
@@ -28,7 +27,7 @@ final class UserTeamHuntStory extends Story
      *  un compte par rôle (participant, concepteur, administrateur)
      *  une chasse indisponible (huntNoel) qui ne doit pas apparaître aux participants
      *  claire et hugo appartiennent à l'équipe M.
-     *  lucas et emma forment Les Explorateurs, thomas Les Curieux.
+     *  lucas et emma forment Les Explorateurs, thomas Les Curieux, inscrites sur la chasse en équipe huntCentreVille.
      */
     private function buildNonFakeData(): void
     {
@@ -145,13 +144,31 @@ final class UserTeamHuntStory extends Story
             'dateEnd' => new \DateTimeImmutable('2026-12-20 18:00:00'),
             'image' => null,
             'team' => $teamM,
-            // privée et en équipe : nbMaxParticipants compte des équipes de joueurs
+            // privée et en équipe : une équipe compte au plus 5 joueurs
             'isIndividual' => false,
-            'nbMaxParticipants' => 15,
+            'nbMaxParticipants' => 5,
             'password' => 'Noel2026!',
         ]);
+        // publique, en équipe et en cours : une équipe compte au plus 4 joueurs
+        $huntCentreVille = HuntFactory::createOne([
+            'label' => 'Rallye du centre-ville',
+            'description' => 'Parcours en équipe dans le centre-ville de Reims',
+            'difficulty' => HuntDifficulty::MEDIUM,
+            'duration' => 30,
+            'dateStart' => new \DateTimeImmutable('2026-10-01 08:00:00'),
+            'dateEnd' => new \DateTimeImmutable('2026-11-30 18:00:00'),
+            'available' => true,
+            'image' => null,
+            'team' => $teamCroixRouge,
+            'isIndividual' => false,
+            'nbMaxParticipants' => 4,
+            'password' => null,
+        ]);
+        // crewScore calculé à partir des participations des membres (GameProgressStory)
+        $competeExplorateurs = CompeteFactory::createOne(['crew' => $crewExplorateurs, 'hunt' => $huntCentreVille]);
+        $competeCurieux = CompeteFactory::createOne(['crew' => $crewCurieux, 'hunt' => $huntCentreVille]);
 
-        foreach (compact('claire', 'hugo', 'nadia', 'lucas', 'emma', 'thomas', 'teamM', 'teamCroixRouge', 'crewExplorateurs', 'crewCurieux', 'huntM', 'huntCroixRouge', 'huntNoel') as $name => $object) {
+        foreach (compact('claire', 'hugo', 'nadia', 'lucas', 'emma', 'thomas', 'teamM', 'teamCroixRouge', 'crewExplorateurs', 'crewCurieux', 'huntM', 'huntCroixRouge', 'huntNoel', 'huntCentreVille', 'competeExplorateurs', 'competeCurieux') as $name => $object) {
             $this->addState($name, $object);
         }
     }
@@ -176,35 +193,25 @@ final class UserTeamHuntStory extends Story
         ]);
         $this->addToPool('fakeHunts', $hunts);
 
-        // équipes de joueurs : 3 à 5 joueurs générés, le fondateur est l'un d'eux
-        $crews = [];
-        for ($i = 0; $i < 8; ++$i) {
-            $members = faker()->randomElements($players, faker()->numberBetween(3, 5));
-            $crew = CrewFactory::createOne(['founder' => faker()->randomElement($members)]);
-            foreach ($members as $member) {
-                JoinFactory::createOne(['participant' => $member, 'crew' => $crew]);
-            }
-            $crews[] = $crew;
-        }
-        $this->addToPool('fakeCrews', $crews);
-
-        // chaque équipe joue 0 ou 1 chasse en équipe disponible, sans dépasser nbMaxParticipants (compté en équipes)
-        $teamHunts = array_values(array_filter($hunts, fn (Hunt $hunt) => !$hunt->isIndividual() && $hunt->isAvailable()));
-        $registered = [];
-        foreach ($crews as $crew) {
-            $openHunts = array_values(array_filter($teamHunts, fn (Hunt $hunt) => ($registered[$hunt->getId()] ?? 0) < $hunt->getNbMaxParticipants()));
-            if ([] === $openHunts || faker()->boolean(30)) {
+        // équipes de joueurs : 1 à 3 par chasse en équipe disponible et en cours (une équipe ne sert qu'à une chasse)
+        $now = new \DateTimeImmutable();
+        $competes = [];
+        foreach ($hunts as $hunt) {
+            if ($hunt->isIndividual() || !$hunt->isAvailable() || $hunt->getDateStart() > $now || $hunt->getDateEnd() <= $now) {
                 continue;
             }
-            $hunt = faker()->randomElement($openHunts);
-            // crewScore : temps total en secondes, malus compris, autour de la durée estimée de la chasse
-            $estimated = $hunt->getDuration() * 60;
-            CompeteFactory::createOne([
-                'crew' => $crew,
-                'hunt' => $hunt,
-                'crewScore' => faker()->numberBetween((int) ($estimated * 0.6), $estimated * 2),
-            ]);
-            $registered[$hunt->getId()] = ($registered[$hunt->getId()] ?? 0) + 1;
+            // tirage sans remise : un joueur n'est que dans une équipe par chasse
+            $free = faker()->shuffleArray($players);
+            for ($i = faker()->numberBetween(1, 3); $i > 0; --$i) {
+                // taille d'une équipe : 1 à nbMaxParticipants joueurs
+                $members = array_splice($free, 0, faker()->numberBetween(1, $hunt->getNbMaxParticipants()));
+                $crew = CrewFactory::createOne(['founder' => faker()->randomElement($members)]);
+                foreach ($members as $member) {
+                    JoinFactory::createOne(['participant' => $member, 'crew' => $crew]);
+                }
+                $competes[] = CompeteFactory::createOne(['crew' => $crew, 'hunt' => $hunt]);
+            }
         }
+        $this->addToPool('fakeCompetes', $competes);
     }
 }
