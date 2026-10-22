@@ -2,6 +2,8 @@
 
 namespace App\Repository;
 
+use App\Entity\Crew;
+use App\Entity\Hunt;
 use App\Entity\Participate;
 use App\Enum\ParticipationStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -33,6 +35,48 @@ class ParticipateRepository extends ServiceEntityRepository
             ->addOrderBy('p.currentMalus', 'ASC')
             ->setMaxResults($limit)
             ->getQuery()
+            ->getResult();
+    }
+
+    public function hasCrewStarted(Crew $crew, Hunt $hunt): bool
+    {
+        $participation = $this->getEntityManager()
+            ->createQuery(
+                'SELECT p
+                 FROM App\Entity\Participate p
+                 WHERE p.hunt = :hunt
+                 AND EXISTS (
+                     SELECT j FROM App\Entity\Join j
+                     WHERE j.crew = :crew AND j.participant = p.participant
+                 )'
+            )
+            ->setParameter('hunt', $hunt)
+            ->setParameter('crew', $crew)
+            ->setMaxResults(1)
+            ->getOneOrNullResult();
+
+        return null !== $participation;
+    }
+
+    /**
+     * @return list<Participate>
+     */
+    public function findFinishedByCrew(Crew $crew, Hunt $hunt): array
+    {
+        return $this->getEntityManager()
+            ->createQuery(
+                'SELECT p
+                 FROM App\Entity\Participate p
+                 WHERE p.hunt = :hunt
+                 AND p.participationStatus = :finished
+                 AND EXISTS (
+                     SELECT j FROM App\Entity\Join j
+                     WHERE j.crew = :crew AND j.participant = p.participant
+                 )'
+            )
+            ->setParameter('hunt', $hunt)
+            ->setParameter('crew', $crew)
+            ->setParameter('finished', ParticipationStatus::FINISHED)
             ->getResult();
     }
 }

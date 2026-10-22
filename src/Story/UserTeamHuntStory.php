@@ -197,7 +197,7 @@ final class UserTeamHuntStory extends Story
         $now = new \DateTimeImmutable();
         $competes = [];
         foreach ($hunts as $hunt) {
-            if ($hunt->isIndividual() || !$hunt->isAvailable() || $hunt->getDateStart() > $now || $hunt->getDateEnd() <= $now) {
+            if ($hunt->getIsIndividual() || !$hunt->isAvailable() || $hunt->getDateStart() > $now || $hunt->getDateEnd() <= $now) {
                 continue;
             }
             // tirage sans remise : un joueur n'est que dans une équipe par chasse

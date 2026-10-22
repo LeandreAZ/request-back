@@ -2,13 +2,121 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
+use App\Dto\CreateCrewInput;
+use App\Dto\CrewLeaderboardEntry;
+use App\Dto\CrewView;
+use App\Dto\JoinCrewInput;
+use App\Dto\TransferFounderInput;
+use App\Dto\UpdateCrewInput;
 use App\Repository\CrewRepository;
+use App\State\CreateCrewProcessor;
+use App\State\CrewLeaderboardProvider;
+use App\State\HuntCrewsProvider;
+use App\State\JoinCrewProcessor;
+use App\State\LeaveCrewProcessor;
+use App\State\MyCrewProvider;
+use App\State\RemoveCrewMemberProcessor;
+use App\State\TransferFounderProcessor;
+use App\State\UpdateCrewProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
 #[ORM\Entity(repositoryClass: CrewRepository::class)]
+#[ApiResource(
+    operations: [
+        new GetCollection(
+            uriTemplate: '/hunts/{huntId}/crews',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            paginationEnabled: false,
+            security: "is_granted('ROLE_USER')",
+            output: CrewView::class,
+            provider: HuntCrewsProvider::class,
+        ),
+        new Post(
+            uriTemplate: '/hunts/{huntId}/crews',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            security: "is_granted('ROLE_USER')",
+            input: CreateCrewInput::class,
+            output: CrewView::class,
+            read: false,
+            processor: CreateCrewProcessor::class,
+        ),
+        new Get(
+            uriTemplate: '/hunts/{huntId}/crew',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            security: "is_granted('ROLE_USER')",
+            output: CrewView::class,
+            provider: MyCrewProvider::class,
+        ),
+        new Post(
+            uriTemplate: '/hunts/{huntId}/crews/{crewId}/members',
+            uriVariables: [
+                'huntId' => new Link(fromClass: Hunt::class),
+                'crewId' => new Link(fromClass: Crew::class),
+            ],
+            status: 200,
+            security: "is_granted('ROLE_USER')",
+            input: JoinCrewInput::class,
+            output: CrewView::class,
+            read: false,
+            processor: JoinCrewProcessor::class,
+        ),
+        new Delete(
+            uriTemplate: '/hunts/{huntId}/crew',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            security: "is_granted('ROLE_USER')",
+            read: false,
+            processor: LeaveCrewProcessor::class,
+        ),
+        new Patch(
+            uriTemplate: '/hunts/{huntId}/crew',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            security: "is_granted('ROLE_USER')",
+            input: UpdateCrewInput::class,
+            output: CrewView::class,
+            read: false,
+            processor: UpdateCrewProcessor::class,
+        ),
+        new Delete(
+            uriTemplate: '/hunts/{huntId}/crew/members/{userId}',
+            uriVariables: [
+                'huntId' => new Link(fromClass: Hunt::class),
+                'userId' => new Link(fromClass: User::class),
+            ],
+            security: "is_granted('ROLE_USER')",
+            read: false,
+            processor: RemoveCrewMemberProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/hunts/{huntId}/crew/founder',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            status: 200,
+            security: "is_granted('ROLE_USER')",
+            input: TransferFounderInput::class,
+            output: CrewView::class,
+            read: false,
+            processor: TransferFounderProcessor::class,
+        ),
+        new GetCollection(
+            uriTemplate: '/hunts/{huntId}/crews/leaderboard',
+            uriVariables: ['huntId' => new Link(fromClass: Hunt::class)],
+            paginationEnabled: false,
+            normalizationContext: ['groups' => ['crew-leaderboard:read']],
+            output: CrewLeaderboardEntry::class,
+            provider: CrewLeaderboardProvider::class,
+        ),
+    ],
+    normalizationContext: ['groups' => ['crew:read']],
+)]
 class Crew implements PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]

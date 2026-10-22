@@ -6,10 +6,12 @@ namespace App\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
+use App\Dto\JoinHuntInput;
 use App\Entity\Participate;
 use App\Entity\Play;
 use App\Enum\ParticipationStatus;
 use App\Repository\BelongRepository;
+use App\Repository\CrewRepository;
 use App\Repository\HuntRepository;
 use App\Repository\ParticipateRepository;
 use App\Repository\RiddleRepository;
@@ -20,9 +22,10 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 /**
- * @implements ProcessorInterface<null, Participate>
+ * @implements ProcessorInterface<JoinHuntInput, Participate>
  */
 final readonly class JoinHuntProcessor implements ProcessorInterface
 {
@@ -34,6 +37,8 @@ final readonly class JoinHuntProcessor implements ProcessorInterface
         private RiddleRepository $riddleRepository,
         private BelongRepository $belongRepository,
         private ClockInterface $clock,
+        private UserPasswordHasherInterface $passwordHasher,
+        private CrewRepository $crewRepository,
     ) {
     }
 
@@ -52,8 +57,16 @@ final readonly class JoinHuntProcessor implements ProcessorInterface
             throw new UnprocessableEntityHttpException('Cette chasse se termine trop tôt : vous n\'auriez pas le temps de la finir.');
         }
 
+        if ($hunt->isPrivate() && !$this->passwordHasher->isPasswordValid($hunt, $data->password ?? '')) {
+            throw new AccessDeniedHttpException('Code d\'accès incorrect.');
+        }
+
         if (null !== $this->participateRepository->findOneBy(['participant' => $player, 'hunt' => $hunt])) {
             throw new ConflictHttpException('You already joined this hunt.');
+        }
+
+        if (!$hunt->getIsIndividual() && null === $this->crewRepository->findOneByMemberAndHunt($player, $hunt)) {
+            throw new UnprocessableEntityHttpException('This hunt is played in crews: join or create a crew first.');
         }
 
         // A designer cannot play a hunt created by his own team

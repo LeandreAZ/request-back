@@ -3,6 +3,8 @@
 namespace App\Repository;
 
 use App\Entity\Compete;
+use App\Entity\Hunt;
+use App\Enum\ParticipationStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -16,28 +18,26 @@ class CompeteRepository extends ServiceEntityRepository
         parent::__construct($registry, Compete::class);
     }
 
-    //    /**
-    //     * @return Compete[] Returns an array of Compete objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Compete
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    /**
+     * @return list<Compete>
+     */
+    public function findLeaderboard(Hunt $hunt): array
+    {
+        return $this->getEntityManager()
+            ->createQuery(
+                'SELECT x, c
+                 FROM App\Entity\Compete x
+                 JOIN x.crew c
+                 WHERE x.hunt = :hunt
+                 AND EXISTS (
+                     SELECT p FROM App\Entity\Participate p, App\Entity\Join j
+                     WHERE j.crew = c AND p.participant = j.participant
+                     AND p.hunt = :hunt AND p.participationStatus = :finished
+                 )
+                 ORDER BY x.crewScore ASC, c.label ASC'
+            )
+            ->setParameter('hunt', $hunt)
+            ->setParameter('finished', ParticipationStatus::FINISHED)
+            ->getResult();
+    }
 }
