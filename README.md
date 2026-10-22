@@ -27,6 +27,7 @@ echo "JWT_PASSPHRASE=request_dev_passphrase" >> .env.local
 php bin/console lexik:jwt:generate-keypair
 docker compose up -d
 composer db:reset
+symfony server:ca:install
 composer start
 ```
 
