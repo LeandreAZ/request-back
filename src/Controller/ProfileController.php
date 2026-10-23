@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Validator\StrongPassword;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -54,13 +55,9 @@ final class ProfileController extends AbstractController
             $errors[] = 'L\'adresse e-mail est obligatoire.';
         }
 
-        // Mot de passe : uniquement s'il est rempli, mêmes règles qu'à l'inscription
-        if ('' !== $plainPassword) {
-            if (mb_strlen($plainPassword) < 12) {
-                $errors[] = 'Votre mot de passe doit contenir au moins 12 caractères.';
-            } elseif (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).+$/', $plainPassword)) {
-                $errors[] = 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial.';
-            }
+        // Mot de passe : uniquement s'il est rempli, même règle qu'à l'inscription
+        foreach ($validator->validate($plainPassword, new StrongPassword()) as $violation) {
+            $errors[] = $violation->getMessage();
         }
 
         if (!$errors) {
