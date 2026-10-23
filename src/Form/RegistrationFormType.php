@@ -3,6 +3,7 @@
 namespace App\Form;
 
 use App\Entity\User;
+use App\Validator\StrongPassword;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
@@ -12,7 +13,6 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\IsTrue;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
-use Symfony\Component\Validator\Constraints\Regex;
 
 class RegistrationFormType extends AbstractType
 {
@@ -35,21 +35,14 @@ class RegistrationFormType extends AbstractType
                 'mapped' => false,
                 'attr' => [
                     'autocomplete' => 'new-password',
-                    'placeholder' => '12 caractères minimum',
+                    'placeholder' => '12 caractères, une majuscule, un caractère spécial',
                 ],
                 'constraints' => [
                     new NotBlank(
                         message: 'Veuillez saisir un mot de passe.',
                     ),
-                    new Length(
-                        min: 12,
-                        minMessage: 'Votre mot de passe doit contenir au moins {{ limit }} caractères.',
-                        max: 4096,
-                    ),
-                    new Regex(
-                        pattern: '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).+$/',
-                        message: 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial.',
-                    ),
+                    new Length(max: 4096),
+                    new StrongPassword(),
                 ],
             ])
         ;
