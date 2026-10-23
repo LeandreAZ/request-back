@@ -14,7 +14,7 @@ use function Symfony\Component\String\u;
 final class UserFactory extends PersistentObjectFactory
 {
     /** Mot de passe en clair des comptes générés (pratique pour se connecter en démo). */
-    public const DEFAULT_PASSWORD = 'Player2026!';
+    public const DEFAULT_PASSWORD = 'PlayerQuest2026!';
 
     public function __construct()
     {

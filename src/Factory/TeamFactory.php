@@ -29,7 +29,7 @@ final class TeamFactory extends PersistentObjectFactory
         return [
             'label' => self::faker()->unique()->words(2, true),
             'founder' => UserFactory::new(),
-            'password' => 'password',
+            'password' => 'TeamQuest2026!',
         ];
     }
 
