@@ -8,11 +8,14 @@ use App\Repository\TeamRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TeamRepository::class)]
+#[ORM\UniqueConstraint(name: 'UNIQ_TEAM_LABEL', columns: ['label'])]
+#[UniqueEntity('label', message: 'Ce nom d\'équipe est déjà utilisé.')]
 #[ApiResource(
     operations: [new NotExposed()],
     normalizationContext: ['groups' => ['team:read']],
