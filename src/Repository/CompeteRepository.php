@@ -40,4 +40,33 @@ class CompeteRepository extends ServiceEntityRepository
             ->setParameter('finished', ParticipationStatus::FINISHED)
             ->getResult();
     }
+
+    /**
+     * toutes les participations d'équipes, avec le nombre de membres et de membres ayant terminé.
+     *
+     * @return list<array{compete: Compete, members: int, finished: int}>
+     */
+    public function findAllWithProgress(): array
+    {
+        $rows = $this->getEntityManager()
+            ->createQuery(
+                'SELECT x, c, h,
+                    (SELECT COUNT(j1.participant) FROM App\Entity\Join j1 WHERE j1.crew = c) AS members,
+                    (SELECT COUNT(p.participant) FROM App\Entity\Participate p, App\Entity\Join j2
+                     WHERE j2.crew = c AND p.participant = j2.participant
+                     AND p.hunt = h AND p.participationStatus = :finished) AS finished
+                 FROM App\Entity\Compete x
+                 JOIN x.crew c
+                 JOIN x.hunt h
+                 ORDER BY h.label ASC, x.crewScore ASC, c.label ASC'
+            )
+            ->setParameter('finished', ParticipationStatus::FINISHED)
+            ->getResult();
+
+        return array_map(fn (array $row) => [
+            'compete' => $row[0],
+            'members' => (int) $row['members'],
+            'finished' => (int) $row['finished'],
+        ], $rows);
+    }
 }

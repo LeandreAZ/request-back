@@ -1,0 +1,28 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Participations des équipes{% endblock %}
+
+{% block main %}
+    <table class="table datagrid">
+        <thead>
+        <tr>
+            <th>Chasse</th>
+            <th>Équipe</th>
+            <th>Score d'équipe</th>
+            <th>Membres ayant terminé</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for row in participations %}
+            <tr>
+                <td>{{ row.compete.hunt.label }}</td>
+                <td>{{ row.compete.crew.label }}</td>
+                <td>{{ row.compete.crewScore }}</td>
+                <td>{{ row.finished }} / {{ row.members }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">Aucune participation d'équipe.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
