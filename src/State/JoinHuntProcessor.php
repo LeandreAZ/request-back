@@ -53,7 +53,7 @@ final readonly class JoinHuntProcessor implements ProcessorInterface
             throw new UnprocessableEntityHttpException('This hunt is not open.');
         }
 
-        if ($now->modify(\sprintf('+%d minutes', $hunt->getDuration())) > $hunt->getDateEnd()) {
+        if ($now->modify(\sprintf('+%d seconds', $hunt->getDuration())) > $hunt->getDateEnd()) {
             throw new UnprocessableEntityHttpException('Cette chasse se termine trop tôt : vous n\'auriez pas le temps de la finir.');
         }
 

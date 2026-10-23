@@ -46,6 +46,7 @@ class Hunt implements PasswordAuthenticatedUserInterface
     #[Groups(['hunt:read'])]
     private HuntDifficulty $difficulty;
 
+    /** durée estimée, en secondes */
     #[ORM\Column(nullable: false)]
     #[Groups(['hunt:read'])]
     #[Assert\NotNull(message: 'La durée de la chasse est obligatoire.')]

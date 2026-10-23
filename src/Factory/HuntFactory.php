@@ -55,8 +55,8 @@ final class HuntFactory extends PersistentObjectFactory
                 'Découverte %s en résolvant des énigmes',
             ]).'.', $place),
             'difficulty' => self::faker()->randomElement(HuntDifficulty::cases()),
-            // huntDuration : > 0, en minutes
-            'duration' => self::faker()->numberBetween(2, 12) * 5,
+            // huntDuration : > 0, en secondes (10 à 60 minutes)
+            'duration' => self::faker()->numberBetween(2, 12) * 5 * 60,
             'dateStart' => $dateStart,
             'dateEnd' => $dateEnd,
             'available' => self::faker()->boolean(80),
