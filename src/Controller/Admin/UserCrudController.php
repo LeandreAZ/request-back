@@ -2,7 +2,9 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Team;
 use App\Entity\User;
+use App\Service\UserDeletion;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
@@ -31,6 +33,7 @@ class UserCrudController extends AbstractCrudController
 
     public function __construct(
         private readonly UserPasswordHasherInterface $passwordHasher,
+        private readonly UserDeletion $userDeletion,
     ) {
     }
 
@@ -114,7 +117,18 @@ class UserCrudController extends AbstractCrudController
             return;
         }
 
-        parent::deleteEntity($entityManager, $entityInstance);
+        $blockingTeams = $this->userDeletion->blockingTeams($entityInstance);
+        if ([] !== $blockingTeams) {
+            $this->addFlash('danger', sprintf(
+                'Suppression impossible : cet utilisateur est le seul membre de l\'équipe %s, qui a encore des chasses. Ajoutez un membre ou supprimez ses chasses d\'abord.',
+                implode(', ', array_map(fn (Team $team) => '« '.$team->getLabel().' »', $blockingTeams)),
+            ));
+
+            return;
+        }
+
+        // transmet le rôle de fondateur, supprime les équipes devenues vides et recalcule les scores d'équipe
+        $this->userDeletion->delete($entityInstance);
     }
 
     private function hashPassword(User $user): void

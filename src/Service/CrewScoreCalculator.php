@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Entity\Crew;
 use App\Entity\Hunt;
 use App\Entity\User;
 use App\Repository\CompeteRepository;
@@ -26,8 +27,15 @@ final readonly class CrewScoreCalculator
         }
 
         $crew = $this->crewRepository->findOneByMemberAndHunt($player, $hunt);
-        $compete = null === $crew ? null : $this->competeRepository->findOneBy(['crew' => $crew, 'hunt' => $hunt]);
-        if (null === $crew || null === $compete) {
+        if (null !== $crew) {
+            $this->refreshCrew($crew, $hunt);
+        }
+    }
+
+    public function refreshCrew(Crew $crew, Hunt $hunt): void
+    {
+        $compete = $this->competeRepository->findOneBy(['crew' => $crew, 'hunt' => $hunt]);
+        if (null === $compete) {
             return;
         }
 
