@@ -141,6 +141,10 @@
         "test:phpstan": "phpstan analyse",
         "test:twigcs": "twig-cs-fixer lint templates",
         "test:yaml": "php bin/console lint:yaml config",
+        "test:phpunit": [
+            "@php bin/console doctrine:database:create --env=test --if-not-exists",
+            "phpunit"
+        ],
         "fix:twigcs": "twig-cs-fixer lint --fix templates",
         "test": [
             "@test:phpcs",
@@ -162,6 +166,7 @@
         "test:twigcs": "Vérifie le style des templates Twig avec Twig CS Fixer",
         "fix:twigcs": "Corrige le style des templates Twig avec Twig CS Fixer",
         "test:yaml": "Vérifie la syntaxe des fichiers YAML du dossier config",
+        "test:phpunit": "Prépare la base de test et lance les tests PHPUnit (Docker doit tourner)",
         "test": "Lance tous les contrôles de qualité",
         "fix": "Lance toutes les corrections automatiques de style"
     },
