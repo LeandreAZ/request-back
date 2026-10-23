@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Hunt;
+use App\Form\DurationType;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
@@ -97,7 +98,10 @@ class HuntCrudController extends AbstractCrudController
             ->setHelp('Utilisé seulement pour les chasses en équipe.');
         // seul le statut est affiché, jamais le code
         yield BooleanField::new('private', 'Privée')->hideOnForm()->renderAsSwitch(false);
-        yield IntegerField::new('duration', 'Durée (min)')->hideOnIndex();
+        yield Field::new('duration', 'Durée estimée')
+            ->hideOnIndex()
+            ->setFormType(DurationType::class)
+            ->setTemplatePath('admin/field/duration.html.twig');
         yield TextareaField::new('description')->hideOnIndex();
         yield TextField::new('image')->hideOnIndex();
 

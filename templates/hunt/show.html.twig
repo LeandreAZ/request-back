@@ -41,7 +41,7 @@
 
             <div class="d-flex flex-wrap gap-3 hunt-meta">
                 {% if hunt.duration %}
-                    <span>⏱ {{ hunt.duration }} minutes</span>
+                    <span>⏱ {{ hunt.duration|duration }}</span>
                 {% endif %}
                 <span>✦ {{ hunt.riddles|length }} {{ hunt.riddles|length > 1 ? 'énigmes' : 'énigme' }}</span>
             </div>
