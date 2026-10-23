@@ -6,6 +6,7 @@ use App\Entity\Belong;
 use App\Entity\Team;
 use App\Entity\User;
 use App\Repository\UserRepository;
+use App\Validator\StrongPassword;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
@@ -121,9 +122,11 @@ class TeamCrudController extends AbstractCrudController
             ->setFormTypeOptions([
                 'mapped' => false,
                 'required' => $creating,
-                'constraints' => $creating ? [new NotBlank(message: 'Le mot de passe de l\'équipe est obligatoire.')] : [],
+                'constraints' => $creating
+                    ? [new NotBlank(message: 'Le mot de passe de l\'équipe est obligatoire.'), new StrongPassword()]
+                    : [new StrongPassword()],
             ])
-            ->setHelp($creating ? 'Les concepteurs l\'utilisent pour rejoindre l\'équipe.' : 'Laisser vide pour conserver le mot de passe actuel.');
+            ->setHelp(($creating ? 'Les concepteurs l\'utilisent pour rejoindre l\'équipe. ' : 'Laisser vide pour conserver le mot de passe actuel. ').'12 caractères minimum, dont une majuscule et un caractère spécial.');
     }
 
     public function createNewFormBuilder(EntityDto $entityDto, KeyValueStore $formOptions, AdminContext $context): FormBuilderInterface

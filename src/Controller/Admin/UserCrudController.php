@@ -89,7 +89,7 @@ class UserCrudController extends AbstractCrudController
                 'constraints' => $creating ? [new NotBlank(message: 'Le mot de passe est obligatoire.')] : [],
             ])
             ->setRequired($creating)
-            ->setHelp($creating ? '8 caractères minimum.' : 'Laisser vide pour conserver le mot de passe actuel.');
+            ->setHelp(($creating ? '' : 'Laisser vide pour conserver le mot de passe actuel. ').'12 caractères minimum, dont une majuscule et un caractère spécial.');
 
         yield DateTimeField::new('createdAt', 'Inscrit le')->hideOnForm();
     }
