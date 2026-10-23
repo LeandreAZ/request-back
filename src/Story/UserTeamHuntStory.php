@@ -35,7 +35,7 @@ final class UserTeamHuntStory extends Story
             'lastName' => 'Demo',
             'firstName' => 'Demo',
             'email' => 'contributor@example.test',
-            'password' => 'Design2026!',
+            'password' => 'DesignQuest2026!',
             'image' => '/images/users/1.jpg',
             'createdAt' => new \DateTimeImmutable('2026-09-01 09:00:00'),
         ]);
@@ -43,7 +43,7 @@ final class UserTeamHuntStory extends Story
             'lastName' => 'Demo',
             'firstName' => 'Demo',
             'email' => 'contributor@example.test',
-            'password' => 'Design2026!',
+            'password' => 'DesignQuest2026!',
             'image' => null,
             'createdAt' => new \DateTimeImmutable('2026-09-01 09:10:00'),
         ]);
@@ -51,7 +51,7 @@ final class UserTeamHuntStory extends Story
             'lastName' => 'Demo',
             'firstName' => 'Demo',
             'email' => 'contributor@example.test',
-            'password' => 'Admin2026!',
+            'password' => 'AdminQuest2026!',
             'image' => '/images/users/3.jpg',
             'createdAt' => new \DateTimeImmutable('2026-09-01 09:20:00'),
         ]);
@@ -59,7 +59,7 @@ final class UserTeamHuntStory extends Story
             'lastName' => 'Demo',
             'firstName' => 'Demo',
             'email' => 'contributor@example.test',
-            'password' => 'Player2026!',
+            'password' => 'PlayerQuest2026!',
             'image' => null,
             'createdAt' => new \DateTimeImmutable('2026-09-05 11:00:00'),
         ]);
@@ -67,7 +67,7 @@ final class UserTeamHuntStory extends Story
             'lastName' => 'Demo',
             'firstName' => 'Demo',
             'email' => 'contributor@example.test',
-            'password' => 'Player2026!',
+            'password' => 'PlayerQuest2026!',
             'image' => '/images/users/5.jpg',
             'createdAt' => new \DateTimeImmutable('2026-09-05 11:30:00'),
         ]);
@@ -75,19 +75,19 @@ final class UserTeamHuntStory extends Story
             'lastName' => 'Demo',
             'firstName' => 'Demo',
             'email' => 'contributor@example.test',
-            'password' => 'Player2026!',
+            'password' => 'PlayerQuest2026!',
             'image' => null,
             'createdAt' => new \DateTimeImmutable('2026-09-06 08:45:00'),
         ]);
         $teamM = TeamFactory::createOne([
             'label' => 'Équipe Bâtiment M',
             'founder' => $claire,
-            'password' => 'Team2026!',
+            'password' => 'TeamQuest2026!',
         ]);
         $teamCroixRouge = TeamFactory::createOne([
             'label' => 'Équipe Croix-Rouge',
             'founder' => $nadia,
-            'password' => 'Team2026!',
+            'password' => 'TeamQuest2026!',
         ]);
         BelongFactory::createOne(['participant' => $claire, 'team' => $teamM]);
         BelongFactory::createOne(['participant' => $hugo, 'team' => $teamM]);
@@ -96,12 +96,12 @@ final class UserTeamHuntStory extends Story
         $crewExplorateurs = CrewFactory::createOne([
             'label' => 'Les Explorateurs',
             'founder' => $lucas,
-            'password' => 'Crew2026!',
+            'password' => 'CrewQuest2026!',
         ]);
         $crewCurieux = CrewFactory::createOne([
             'label' => 'Les Curieux',
             'founder' => $thomas,
-            'password' => 'Crew2026!',
+            'password' => 'CrewQuest2026!',
         ]);
         JoinFactory::createOne(['participant' => $lucas, 'crew' => $crewExplorateurs]);
         JoinFactory::createOne(['participant' => $emma, 'crew' => $crewExplorateurs]);

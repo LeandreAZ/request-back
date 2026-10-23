@@ -41,7 +41,7 @@ final class CrewFactory extends PersistentObjectFactory
         return [
             'label' => self::faker()->unique()->randomElement(self::LABELS),
             'founder' => UserFactory::new(),
-            'password' => 'password',
+            'password' => 'CrewQuest2026!',
         ];
     }
 
