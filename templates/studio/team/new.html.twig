@@ -17,6 +17,7 @@
         <p class="studio-muted">Tu deviendras automatiquement fondateur et membre de cette équipe.</p>
 
         {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            <div class="studio-form-errors">{{ form_errors(form) }}</div>
             {{ form_row(form.label) }}
             {{ form_row(form.plainPassword) }}
             <button class="studio-btn studio-btn-primary studio-btn-block">Créer l'équipe</button>
