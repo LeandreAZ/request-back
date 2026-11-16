@@ -73,6 +73,14 @@
 
                     <li class="nav-item request-divider d-none d-lg-block"></li>
 
+                    {% if is_granted('ROLE_DESIGNER') %}
+                        <li class="nav-item">
+                            <a class="nav-link request-link" href="{{ path('studio_home') }}">
+                                Studio
+                            </a>
+                        </li>
+                    {% endif %}
+
                     {% if app.user %}
                         <li class="nav-item">
                             <a class="nav-link request-link" href="{{ path('app_profile') }}">
