@@ -1,0 +1,34 @@
+{% extends 'studio/layout.html.twig' %}
+
+{% block title %}Énigmes{% endblock %}
+{% block studio_tab %}riddles{% endblock %}
+
+{% block breadcrumb %}<li>Énigmes</li>{% endblock %}
+{% block heading %}Énigmes{% endblock %}
+{% block lead %}Choisis la chasse dont tu veux gérer les énigmes.{% endblock %}
+
+{% block content %}
+    {% if hunts is empty %}
+        <div class="studio-card studio-empty studio-form">
+            <h2>Aucune chasse pour l'instant</h2>
+            <p>Crée d'abord une chasse, puis ajoute-lui ses énigmes.</p>
+            <a href="{{ path('studio_hunt_new') }}" class="studio-btn studio-btn-primary">Créer une chasse</a>
+        </div>
+    {% else %}
+        <div class="studio-grid">
+            {% for hunt in hunts %}
+                {% set riddles = hunt.riddles|length %}
+                <article class="studio-item">
+                    <h2 class="studio-item-title">{{ hunt.label }}</h2>
+                    <div class="studio-chips">
+                        <span class="studio-chip">{{ riddles == 0 ? 'Aucune énigme' : riddles ~ (riddles > 1 ? ' énigmes' : ' énigme') }}</span>
+                        <span class="studio-chip">{{ hunt.available ? 'Publiée' : 'Non publiée' }}</span>
+                    </div>
+                    <div class="studio-item-actions">
+                        <a href="{{ path('studio_riddle_index', {id: hunt.id}) }}" class="studio-btn studio-btn-primary">Gérer les énigmes</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}
