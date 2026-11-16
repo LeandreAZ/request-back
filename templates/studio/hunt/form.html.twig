@@ -23,6 +23,7 @@
         <p class="studio-muted">Équipe organisatrice : <strong>{{ team.label }}</strong></p>
 
         {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            <div class="studio-form-errors">{{ form_errors(form) }}</div>
             {{ form_row(form.label) }}
             {{ form_row(form.description) }}
 
@@ -44,6 +45,7 @@
                 </div>
                 {{ form_help(form.isIndividual) }}
                 {{ form_errors(form.isIndividual) }}
+                {% do form.isIndividual.setRendered() %}
             </fieldset>
 
             {{ form_row(form.nbMaxParticipants) }}
