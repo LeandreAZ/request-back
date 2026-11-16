@@ -48,6 +48,7 @@ security:
     access_control:
         - { path: ^/api/login, roles: PUBLIC_ACCESS }
         - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/studio, roles: ROLE_DESIGNER }
         - { path: ^/profile, roles: ROLE_USER }
 
 when@test:
