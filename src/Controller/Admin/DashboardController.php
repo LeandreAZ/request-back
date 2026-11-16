@@ -28,10 +28,12 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
         yield MenuItem::section('Administration');
         yield MenuItem::linkTo(UserCrudController::class, 'Utilisateurs', 'fa fa-users');
-        yield MenuItem::linkTo(TeamCrudController::class, 'Équipes', 'fa fa-people-group');
+        yield MenuItem::linkTo(TeamCrudController::class, 'Équipes de conception', 'fa fa-people-group');
         yield MenuItem::linkTo(HuntCrudController::class, 'Chasses', 'fa fa-map');
         yield MenuItem::linkTo(RiddleCrudController::class, 'Énigmes', 'fa fa-puzzle-piece');
         yield MenuItem::linkTo(ChoiceCrudController::class, 'Choix', 'fa fa-list');
         yield MenuItem::linkToRoute('Participations', 'fa fa-flag-checkered', 'admin_participations');
+        yield MenuItem::linkTo(CrewCrudController::class, 'Équipes de joueurs', 'fa fa-user-group');
+        yield MenuItem::linkToRoute('Participations des équipes', 'fa fa-trophy', 'admin_crew_participations');
     }
 }

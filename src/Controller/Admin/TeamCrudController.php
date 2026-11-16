@@ -19,9 +19,12 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 /**
  * @extends AbstractCrudController<Team>
@@ -31,14 +34,32 @@ class TeamCrudController extends AbstractCrudController
     /** @var list<User>|null designers choisis dans le formulaire */
     private ?array $submittedMembers = null;
 
+    /** mot de passe saisi dans le formulaire (null : garder le mot de passe actuel) */
+    private ?string $submittedPassword = null;
+
     public function __construct(
         private readonly UserRepository $userRepository,
+        private readonly UserPasswordHasherInterface $passwordHasher,
     ) {
     }
 
     public static function getEntityFqcn(): string
     {
         return Team::class;
+    }
+
+    /**
+     * par défaut, l'administrateur connecté est le fondateur de l'équipe créée.
+     */
+    public function createEntity(string $entityFqcn): Team
+    {
+        $team = new Team();
+        $user = $this->getUser();
+        if ($user instanceof User) {
+            $team->setFounder($user);
+        }
+
+        return $team;
     }
 
     public function configureCrud(Crud $crud): Crud
@@ -64,6 +85,8 @@ class TeamCrudController extends AbstractCrudController
     {
         yield IdField::new('id')->hideOnForm();
         yield TextField::new('label', 'Nom');
+        yield AssociationField::new('founder', 'Fondateur')->setRequired(true);
+
         yield Field::new('members', 'Membres')
             ->hideOnForm()
             ->setTemplatePath('admin/field/members.html.twig')
@@ -75,6 +98,7 @@ class TeamCrudController extends AbstractCrudController
         yield AssociationField::new('hunts', 'Chasses')->hideOnForm();
 
         $team = $this->getContext()?->getEntity()->getInstance();
+
         yield Field::new('members', 'Designers')
             ->onlyOnForms()
             ->setFormType(EntityType::class)
@@ -89,38 +113,61 @@ class TeamCrudController extends AbstractCrudController
                 'attr' => ['data-ea-widget' => 'ea-autocomplete'],
             ])
             ->setHelp('Attention ! Seuls les utilisateurs ayant le rôle Designer peuvent être ajoutés');
+
+        $creating = Crud::PAGE_NEW === $pageName;
+        yield Field::new('plainPassword', $creating ? 'Mot de passe' : 'Nouveau mot de passe')
+            ->onlyOnForms()
+            ->setFormType(PasswordType::class)
+            ->setFormTypeOptions([
+                'mapped' => false,
+                'required' => $creating,
+                'constraints' => $creating ? [new NotBlank(message: 'Le mot de passe de l\'équipe est obligatoire.')] : [],
+            ])
+            ->setHelp($creating ? 'Les concepteurs l\'utilisent pour rejoindre l\'équipe.' : 'Laisser vide pour conserver le mot de passe actuel.');
     }
 
     public function createNewFormBuilder(EntityDto $entityDto, KeyValueStore $formOptions, AdminContext $context): FormBuilderInterface
     {
-        return $this->captureMembers(parent::createNewFormBuilder($entityDto, $formOptions, $context));
+        return $this->captureSubmittedData(parent::createNewFormBuilder($entityDto, $formOptions, $context));
     }
 
     public function createEditFormBuilder(EntityDto $entityDto, KeyValueStore $formOptions, AdminContext $context): FormBuilderInterface
     {
-        return $this->captureMembers(parent::createEditFormBuilder($entityDto, $formOptions, $context));
+        return $this->captureSubmittedData(parent::createEditFormBuilder($entityDto, $formOptions, $context));
     }
 
     public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
+        $this->hashPassword($entityInstance);
         parent::persistEntity($entityManager, $entityInstance);
         $this->syncMembers($entityManager, $entityInstance);
     }
 
     public function updateEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
+        $this->hashPassword($entityInstance);
         $this->syncMembers($entityManager, $entityInstance);
         parent::updateEntity($entityManager, $entityInstance);
     }
 
-    private function captureMembers(FormBuilderInterface $builder): FormBuilderInterface
+    private function captureSubmittedData(FormBuilderInterface $builder): FormBuilderInterface
     {
         $builder->addEventListener(FormEvents::POST_SUBMIT, function (FormEvent $event): void {
             $members = $event->getForm()->get('members')->getData();
             $this->submittedMembers = null === $members ? [] : [...$members];
+
+            $password = $event->getForm()->get('plainPassword')->getData();
+            $this->submittedPassword = \is_string($password) && '' !== $password ? $password : null;
         });
 
         return $builder;
+    }
+
+    private function hashPassword(Team $team): void
+    {
+        if (null !== $this->submittedPassword) {
+            $team->setPassword($this->passwordHasher->hashPassword($team, $this->submittedPassword));
+        }
     }
 
     private function syncMembers(EntityManagerInterface $entityManager, Team $team): void
@@ -128,13 +175,16 @@ class TeamCrudController extends AbstractCrudController
         if (null === $this->submittedMembers) {
             return;
         }
+
         $wanted = $this->submittedMembers;
+
         foreach ($team->getBelongs()->toArray() as $belong) {
             if (!\in_array($belong->getParticipant(), $wanted, true)) {
                 $team->removeBelong($belong);
                 $belong->getParticipant()?->removeBelong($belong);
             }
         }
+
         $current = $team->getMembers();
         foreach ($wanted as $user) {
             if (!\in_array($user, $current, true)) {

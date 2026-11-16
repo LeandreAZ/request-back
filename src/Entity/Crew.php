@@ -252,4 +252,32 @@ class Crew implements PasswordAuthenticatedUserInterface
 
         return $this;
     }
+
+    /**
+     * renvoie la chasse jouée par l'équipe (une équipe de joueurs ne participe qu'à une chasse).
+     */
+    public function getHunt(): ?Hunt
+    {
+        $compete = $this->competes->first();
+
+        return false === $compete ? null : $compete->getHunt();
+    }
+
+    /**
+     * renvoie les membres de l'équipe.
+     *
+     * @return list<User>
+     */
+    public function getMembers(): array
+    {
+        return $this->joins
+            ->map(fn (Join $join) => $join->getParticipant())
+            ->filter(fn (?User $user) => null !== $user)
+            ->getValues();
+    }
+
+    public function __toString(): string
+    {
+        return (string) $this->label;
+    }
 }

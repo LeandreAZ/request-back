@@ -27,7 +27,7 @@ final class TeamFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'label' => self::faker()->words(2, true),
+            'label' => self::faker()->unique()->words(2, true),
             'founder' => UserFactory::new(),
             'password' => 'password',
         ];
