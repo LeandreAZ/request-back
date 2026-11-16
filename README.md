@@ -143,13 +143,13 @@ To check that authentication works, request a token with a test account (the ser
 Linux, macOS, Git Bash:
 
 ```bash
-curl -k -X POST https://127.0.0.1:8000/api/login -H "Content-Type: application/json" -d '{"email":"contributor@example.test","password":"Player2026!"}'
+curl -k -X POST https://127.0.0.1:8000/api/login -H "Content-Type: application/json" -d '{"email":"contributor@example.test","password":"PlayerQuest2026!"}'
 ```
 
 Windows PowerShell:
 
 ```powershell
-curl.exe -k -X POST https://127.0.0.1:8000/api/login -H "Content-Type: application/json" -d '{\"email\":\"contributor@example.test\",\"password\":\"Player2026!\"}'
+curl.exe -k -X POST https://127.0.0.1:8000/api/login -H "Content-Type: application/json" -d '{\"email\":\"contributor@example.test\",\"password\":\"PlayerQuest2026!\"}'
 ```
 
 The response contains a `token`. Send it in the `Authorization: Bearer <token>` header to call the protected routes (current participation, riddle, answers, profile).
@@ -174,6 +174,18 @@ composer start
 | `composer test:twigcs` | Checks Twig template style |
 | `composer fix:twigcs` | Fixes Twig template style |
 | `composer test:yaml` | Checks YAML syntax of `config` files |
+| `composer test:phpunit` | Prepares the test database and runs the PHPUnit tests (Docker must be running) |
+
+## Automated Tests
+
+PHPUnit tests live in `tests/`. They use a separate database (`app_test`) that is reset before each test, and their own token signing keys, generated in `var/jwt-test` on the first run: your development data and keys are never touched.
+
+```bash
+docker compose up -d
+composer test:phpunit
+```
+
+These tests need the database, so they are not part of `composer test` nor of the CI pipeline yet.
 
 ## Code Quality
 

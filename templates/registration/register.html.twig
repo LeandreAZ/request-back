@@ -182,7 +182,7 @@
                                             {
                                                 attr: {
                                                 class: 'request-input',
-                                                placeholder: '12 caractères minimum',
+                                                placeholder: '12 caractères, une majuscule, un caractère spécial',
                                                 autocomplete: 'new-password',
                                             },
                                             },
@@ -198,6 +198,15 @@
                                             Afficher
                                         </button>
                                     </div>
+
+                                    {{ form_errors(
+                                        registrationForm.plainPassword,
+                                        {
+                                            attr: {
+                                            class: 'request-error',
+                                        },
+                                        },
+                                    ) }}
 
                                 </div>
 
