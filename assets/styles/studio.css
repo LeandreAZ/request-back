@@ -723,3 +723,24 @@ body.studio {
         padding: 1.8rem 0;
     }
 }
+
+.studio-current-image {
+    display: block;
+    max-width: 220px;
+    border-radius: 6px;
+    margin: -.6rem 0 1rem;
+}
+
+.studio-form-errors ul {
+    list-style: none;
+    padding: .7rem 1rem;
+    margin: 0 0 1.2rem;
+    border: 1px solid rgba(224, 108, 122, .6);
+    border-radius: 6px;
+    background: rgba(224, 108, 122, .12);
+    color: var(--studio-danger);
+}
+
+.studio-form-errors:empty {
+    display: none;
+}
