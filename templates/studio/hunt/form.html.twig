@@ -1,0 +1,64 @@
+{% extends 'studio/layout.html.twig' %}
+{% form_theme form 'studio/form_theme.html.twig' %}
+
+{% set editing = hunt.id is not null %}
+
+{% block title %}{{ editing ? 'Modifier la chasse « ' ~ hunt.label ~ ' »' : 'Créer une chasse au trésor' }}{% endblock %}
+{% block studio_tab %}{{ editing ? 'hunts' : 'hunt_new' }}{% endblock %}
+
+{% block breadcrumb %}
+    {% if editing %}
+        <li><a href="{{ path('studio_hunt_index') }}">Mes chasses</a></li>
+        <li>{{ hunt.label }}</li>
+    {% else %}
+        <li>Création d'une chasse</li>
+    {% endif %}
+{% endblock %}
+{% block heading %}{{ editing ? 'Modifier la chasse « ' ~ hunt.label ~ ' »' : 'Créer une chasse au trésor' }}{% endblock %}
+{% block lead %}{{ editing ? 'Modifie les informations de la chasse.' : 'Renseigne les informations de la nouvelle chasse de ton équipe. Tu ajouteras ses énigmes ensuite.' }}{% endblock %}
+
+{% block content %}
+    <div class="studio-card studio-form">
+        <h2>Informations de la chasse</h2>
+        <p class="studio-muted">Équipe organisatrice : <strong>{{ team.label }}</strong></p>
+
+        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            {{ form_row(form.label) }}
+            {{ form_row(form.description) }}
+
+            <div class="studio-row-2">
+                {{ form_row(form.difficulty) }}
+            </div>
+            {{ form_row(form.duration) }}
+
+            <fieldset class="studio-field">
+                <legend class="required">{{ form.isIndividual.vars.label }}</legend>
+                <div class="studio-choice-group">
+                    {% for choice in form.isIndividual %}
+                        <label class="studio-choice">
+                            {{ form_widget(choice) }}
+                            <span class="studio-choice-title">{{ choice.vars.label }}</span>
+                            <span class="studio-choice-text">{{ choice.vars.attr['data-help'] }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+                {{ form_help(form.isIndividual) }}
+                {{ form_errors(form.isIndividual) }}
+            </fieldset>
+
+            {{ form_row(form.nbMaxParticipants) }}
+
+            <div class="studio-row-2">
+                {{ form_row(form.dateStart) }}
+                {{ form_row(form.dateEnd) }}
+            </div>
+
+            {{ form_row(form.image) }}
+            {{ form_row(form.accessCode) }}
+            {% if form.removeAccessCode is defined %}{{ form_row(form.removeAccessCode) }}{% endif %}
+            {{ form_row(form.available) }}
+
+            <button class="studio-btn studio-btn-primary studio-btn-block">{{ editing ? 'Enregistrer les modifications' : 'Créer la chasse' }}</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
