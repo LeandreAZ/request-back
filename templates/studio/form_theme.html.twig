@@ -31,6 +31,18 @@
     {{ form_errors(form) }}
 {% endblock %}
 
+{# une proposition de QCM : texte, case « correct » et bouton pour la retirer #}
+{% block choice_entry_widget %}
+    <div class="studio-choice-row" data-choice-row>
+        {{ form_widget(form.label, {attr: {'aria-label': 'Proposition'}}) }}
+        <label class="studio-correct">
+            {{ form_widget(form.isCorrect, {attr: {'data-correct': ''}}) }}
+            Correct
+        </label>
+        <button type="button" class="studio-remove" data-choices-remove aria-label="Retirer ce choix">×</button>
+    </div>
+{% endblock %}
+
 {# heures / minutes / secondes côte à côte #}
 {% block duration_row %}
     <fieldset class="studio-field">
