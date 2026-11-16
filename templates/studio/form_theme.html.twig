@@ -1,0 +1,50 @@
+{# Thème de formulaire du Studio : un bloc par champ, aide et erreurs sous le champ #}
+{% use 'form_div_layout.html.twig' %}
+
+{% block form_row %}
+    {% set widget_attr = help is not empty ? {attr: {'aria-describedby': id ~ '_help'}} : {} %}
+    <div class="studio-field{{ row_attr.class is defined ? ' ' ~ row_attr.class : '' }}">
+        {{ form_label(form) }}
+        {{ form_widget(form, widget_attr) }}
+        {{ form_help(form) }}
+        {{ form_errors(form) }}
+    </div>
+{% endblock %}
+
+{% block checkbox_row %}
+    <div class="studio-field studio-check">
+        {{ form_widget(form) }}
+        {{ form_label(form) }}
+    </div>
+    {{ form_errors(form) }}
+{% endblock %}
+
+{% block form_help %}
+    {% if help is not empty %}
+        <p id="{{ id }}_help" class="studio-help">{{ help|trans(help_translation_parameters, translation_domain) }}</p>
+    {% endif %}
+{% endblock %}
+
+{% block repeated_row %}
+    {{ form_row(form.first) }}
+    {{ form_row(form.second) }}
+    {{ form_errors(form) }}
+{% endblock %}
+
+{# heures / minutes / secondes côte à côte #}
+{% block duration_row %}
+    <fieldset class="studio-field">
+        <legend class="{{ required ? 'required' : '' }}">{{ label }}</legend>
+        <div class="duration-input">
+            {% for child in form %}
+                <div>
+                    {{ form_label(child) }}
+                    {{ form_widget(child) }}
+                </div>
+            {% endfor %}
+        </div>
+        {{ form_help(form) }}
+        {{ form_errors(form) }}
+        {% for child in form %}{{ form_errors(child) }}{% endfor %}
+    </fieldset>
+{% endblock %}
