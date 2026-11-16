@@ -1,0 +1,64 @@
+{% extends 'studio/layout.html.twig' %}
+
+{% block title %}Chasses de {{ team.label }}{% endblock %}
+{% block studio_tab %}hunts{% endblock %}
+
+{% block breadcrumb %}<li>Mes chasses</li>{% endblock %}
+{% block heading %}Chasses de l'{{ team.label }}{% endblock %}
+{% block lead %}Les chasses conçues par ton équipe : modifie-les, gère leurs énigmes, publie-les ou supprime-les.{% endblock %}
+
+{% block content %}
+    <div class="studio-toolbar">
+        <a href="{{ path('studio_hunt_new') }}" class="studio-btn studio-btn-primary studio-btn-lg">+ Créer une nouvelle chasse</a>
+    </div>
+
+    {% if hunts is empty %}
+        <div class="studio-card studio-empty studio-form">
+            <h2>Aucune chasse pour l'instant</h2>
+            <p>Crée la première chasse au trésor de ton équipe.</p>
+            <a href="{{ path('studio_hunt_new') }}" class="studio-btn studio-btn-primary">Créer une chasse</a>
+        </div>
+    {% else %}
+        <div class="studio-grid">
+            {% for hunt in hunts %}
+                {% set riddles = hunt.riddles|length %}
+                {% set players = hunt.participations|length %}
+                {% set locked = hunt.participations is not empty or hunt.competes is not empty %}
+                <article class="studio-item">
+                    <div class="studio-item-head">
+                        <h2 class="studio-item-title">{{ hunt.label }}</h2>
+                        <span class="studio-status {{ hunt.available ? 'is-published' : 'is-draft' }}">{{ hunt.available ? 'Publiée' : 'Non publiée' }}</span>
+                    </div>
+                    <div><span class="studio-label">{{ hunt.difficulty|trans }}</span></div>
+
+                    <div class="studio-chips">
+                        <span class="studio-chip">{{ riddles == 0 ? '0 énigme configurée' : riddles ~ (riddles > 1 ? ' énigmes' : ' énigme') }}</span>
+                        <span class="studio-chip">{{ players }} {{ players > 1 ? 'participants inscrits' : 'participant inscrit' }}</span>
+                        <span class="studio-chip">{{ hunt.isIndividual ? 'Solo' : 'Équipes ≤ ' ~ hunt.nbMaxParticipants }}</span>
+                        <span class="studio-chip">{{ hunt.duration|duration }}</span>
+                        {% if hunt.private %}<span class="studio-chip">Privée</span>{% endif %}
+                    </div>
+                    <p class="studio-muted small mb-0">Du {{ hunt.dateStart|date('d/m/Y H:i') }} au {{ hunt.dateEnd|date('d/m/Y H:i') }}</p>
+
+                    <div class="studio-item-actions">
+                        <a href="{{ path('studio_hunt_edit', {id: hunt.id}) }}" class="studio-btn studio-btn-primary">Modifier</a>
+                        {% if studio_tabs()|filter(t => t.key == 'riddles')|length > 0 %}
+                            <a href="{{ path('studio_riddle_index', {id: hunt.id}) }}" class="studio-btn">Gérer les énigmes</a>
+                        {% endif %}
+                        <form method="post" action="{{ path('studio_hunt_publish', {id: hunt.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('publish_hunt_' ~ hunt.id) }}">
+                            <button class="studio-btn">{{ hunt.available ? 'Dépublier' : 'Publier' }}</button>
+                        </form>
+                        <form method="post" action="{{ path('studio_hunt_delete', {id: hunt.id}) }}" data-confirm="Supprimer la chasse « {{ hunt.label }} » et toutes ses énigmes ?">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete_hunt_' ~ hunt.id) }}">
+                            <button class="studio-btn studio-btn-danger"{% if locked %} disabled aria-describedby="locked-{{ hunt.id }}"{% endif %}>Supprimer</button>
+                        </form>
+                    </div>
+                    {% if locked %}
+                        <p class="studio-warning" id="locked-{{ hunt.id }}">Suppression impossible : des participants sont inscrits.</p>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}
