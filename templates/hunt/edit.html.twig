@@ -48,7 +48,7 @@
 
                     <div class="request-field">
                         {{ form_label(form.duration, null, {label_attr: {class: 'request-label is-required'}}) }}
-                        {{ form_widget(form.duration, {attr: {class: 'request-input', min: 1}}) }}
+                        {{ form_widget(form.duration, {attr: {class: 'duration-input'}}) }}
                         <div class="request-error">{{ form_errors(form.duration) }}</div>
                     </div>
                 </div>
