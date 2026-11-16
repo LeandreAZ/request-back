@@ -1,0 +1,62 @@
+{% extends 'studio/layout.html.twig' %}
+
+{% block title %}Mes équipes de conception{% endblock %}
+{% block studio_tab %}teams{% endblock %}
+
+{% block breadcrumb %}<li>Mes équipes</li>{% endblock %}
+{% block heading %}Mes équipes de conception{% endblock %}
+{% block lead %}Les équipes de conception dont tu fais partie et leurs membres. L'équipe active est celle dont tu gères les chasses.{% endblock %}
+
+{% block content %}
+    <div class="studio-toolbar">
+        <a href="{{ path('studio_team_new') }}" class="studio-btn studio-btn-primary studio-btn-lg">+ Créer une équipe</a>
+    </div>
+
+    {% if teams is empty %}
+        <div class="studio-card studio-empty studio-form">
+            <h2>Aucune équipe pour l'instant</h2>
+            <p>Pour concevoir des chasses, crée ta première équipe de conception.</p>
+            <a href="{{ path('studio_team_new') }}" class="studio-btn studio-btn-primary">Créer une équipe</a>
+        </div>
+    {% else %}
+        <div class="studio-team-list">
+            {% for team in teams %}
+                {% set is_active = active is not null and active.id == team.id %}
+                <article class="studio-card{{ is_active ? ' studio-team-active' : '' }}">
+                    <div class="studio-item-head">
+                        <div>
+                            <h2>{{ team.label }}</h2>
+                            <p class="studio-muted mb-0">
+                                {{ team.members|length }} {{ team.members|length > 1 ? 'membres' : 'membre' }},
+                                {{ team.hunts|length }} {{ team.hunts|length > 1 ? 'chasses conçues' : 'chasse conçue' }}
+                            </p>
+                        </div>
+                        {% if is_active %}
+                            <span class="studio-label mb-0">Équipe active</span>
+                        {% else %}
+                            <form method="post" action="{{ path('studio_team_activate', {id: team.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('activate_team_' ~ team.id) }}">
+                                <button class="studio-btn">Définir comme équipe active</button>
+                            </form>
+                        {% endif %}
+                    </div>
+
+                    <ul class="studio-members">
+                        {% for member in team.members %}
+                            <li class="studio-member">
+                                <span class="studio-avatar">{{ member.firstName|first|upper }}{{ member.lastName|first|upper }}</span>
+                                <div>
+                                    <div class="studio-member-name">
+                                        {{ member.firstName }} {{ member.lastName }}{% if member == app.user %} (toi){% endif %}
+                                    </div>
+                                    <div class="studio-member-mail">{{ member.email }}</div>
+                                </div>
+                                <span class="studio-role">{{ member == team.founder ? 'Fondateur' : 'Concepteur' }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

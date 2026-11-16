@@ -1,0 +1,87 @@
+{% extends 'studio/layout.html.twig' %}
+{% form_theme form 'studio/form_theme.html.twig' %}
+
+{% set editing = riddle.id is not null %}
+{% set page_title = editing ? 'Modifier l\'énigme « ' ~ riddle.title ~ ' »' : 'Créer une énigme : ' ~ category.label %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block studio_tab %}riddles{% endblock %}
+
+{% block breadcrumb %}
+    <li><a href="{{ path('studio_riddle_index', {id: hunt.id}) }}">Énigmes de « {{ hunt.label }} »</a></li>
+    <li>{{ editing ? riddle.title : category.label }}</li>
+{% endblock %}
+{% block heading %}{{ page_title }}{% endblock %}
+{% block lead %}{{ category.description }}{% endblock %}
+
+{% block stylesheets %}
+    {% if form.latitude is defined %}
+        <link rel="stylesheet" href="{{ asset('vendor/leaflet/dist/leaflet.min.css') }}">
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <div class="studio-card studio-form">
+        <h2>Catégorie : {{ category.label }}</h2>
+
+        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            <div class="studio-form-errors">{{ form_errors(form) }}</div>
+            <div class="studio-row-2">
+                {{ form_row(form.title) }}
+                {{ form_row(form.riddleOrder) }}
+            </div>
+
+            {{ form_row(form.locationText) }}
+            {% if riddle.locationImage %}
+                <img src="{{ riddle.locationImage }}" alt="Image actuelle de l'énoncé" class="studio-current-image">
+            {% endif %}
+            {{ form_row(form.locationImage) }}
+            {% if form.removeLocationImage is defined %}{{ form_row(form.removeLocationImage) }}{% endif %}
+
+            {% if form.solution is defined %}
+                {{ form_row(form.solution) }}
+            {% endif %}
+
+            {% if form.latitude is defined %}
+                <div class="studio-field">
+                    <span class="studio-field-label">Position sur la carte</span>
+                    <div class="studio-map" data-map data-lat="#{{ form.latitude.vars.id }}" data-lng="#{{ form.longitude.vars.id }}" data-marker="{{ asset('vendor/leaflet/dist/images/marker-icon.png') }}" role="application" aria-label="Carte : clique pour placer le point de validation"></div>
+                    <p class="studio-help">Clique sur la carte pour placer le point de validation : le joueur devra s'en approcher à moins de 30 mètres. Tu peux aussi saisir les coordonnées.</p>
+                </div>
+                <div class="studio-row-2">
+                    {{ form_row(form.latitude) }}
+                    {{ form_row(form.longitude) }}
+                </div>
+            {% endif %}
+
+            {% if form.choices is defined %}
+                <fieldset class="studio-field" data-choices data-prototype="{{ form_widget(form.choices.vars.prototype)|e('html_attr') }}" data-next-index="{{ form.choices|length > 0 ? max(form.choices|keys) + 1 : 0 }}">
+                    <legend>{{ form.choices.vars.label }}</legend>
+                    <div data-choices-list>
+                        {% for choice in form.choices %}
+                            {{ form_widget(choice) }}
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="studio-btn" data-choices-add>+ Ajouter un choix</button>
+                    {{ form_errors(form.choices) }}
+                    {% for choice in form.choices %}{{ form_errors(choice.label) }}{% endfor %}
+                    {% do form.choices.setRendered() %}
+                </fieldset>
+            {% endif %}
+
+            <div class="studio-row-2">
+                {{ form_row(form.difficulty) }}
+            </div>
+            {{ form_row(form.malus) }}
+
+            <button class="studio-btn studio-btn-primary studio-btn-block">{{ editing ? 'Enregistrer les modifications' : 'Créer l\'énigme' }}</button>
+        {{ form_end(form) }}
+
+        {% if editing %}
+            <form method="post" action="{{ path('studio_riddle_delete', {id: riddle.id}) }}" class="mt-3" data-confirm="Supprimer l'énigme « {{ riddle.title }} » ?">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete_riddle_' ~ riddle.id) }}">
+                <button class="studio-btn studio-btn-danger studio-btn-block">Supprimer cette énigme</button>
+            </form>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'studio/layout.html.twig' %}
+
+{% block title %}Énigmes de « {{ hunt.label }} »{% endblock %}
+{% block studio_tab %}riddles{% endblock %}
+
+{% block breadcrumb %}
+    <li><a href="{{ path('studio_hunt_index') }}">Mes chasses</a></li>
+    <li>Énigmes de « {{ hunt.label }} »</li>
+{% endblock %}
+{% block heading %}Énigmes de la chasse « {{ hunt.label }} »{% endblock %}
+{% block lead %}Les énigmes s'enchaînent dans l'ordre de leur position. Clique sur « Modifier » pour éditer une énigme ou sur « Supprimer » pour la retirer.{% endblock %}
+
+{% block content %}
+    <div class="studio-toolbar">
+        {% if locked %}
+            <p class="studio-warning m-0">Des joueurs sont inscrits : tu peux corriger les énigmes, mais plus en ajouter, en retirer ni les réordonner.</p>
+        {% else %}
+            <a href="{{ path('studio_riddle_category', {id: hunt.id}) }}" class="studio-btn studio-btn-primary studio-btn-lg">+ Ajouter une énigme</a>
+        {% endif %}
+    </div>
+
+    {% if riddles is empty %}
+        <div class="studio-card studio-empty studio-form">
+            <h2>Aucune énigme pour l'instant</h2>
+            <p>Une chasse a besoin d'au moins une énigme pour être jouée.</p>
+        </div>
+    {% else %}
+        <div class="studio-grid">
+            {% for riddle in riddles %}
+                <article class="studio-item">
+                    <h2 class="studio-item-title">{{ riddle.riddleOrder }}. {{ riddle.title }}</h2>
+                    <div><span class="studio-label">{{ categories[riddle.type.value].label }}</span></div>
+                    <div class="studio-chips">
+                        <span class="studio-chip">Malus : {{ riddle.malus|duration }}</span>
+                        <span class="studio-chip">{{ riddle.difficulty|trans }}</span>
+                    </div>
+                    <div class="studio-item-actions">
+                        <a href="{{ path('studio_riddle_edit', {id: riddle.id}) }}" class="studio-btn studio-btn-primary">Modifier</a>
+                        <form method="post" action="{{ path('studio_riddle_delete', {id: riddle.id}) }}" data-confirm="Supprimer l'énigme « {{ riddle.title }} » ?">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete_riddle_' ~ riddle.id) }}">
+                            <button class="studio-btn studio-btn-danger"{% if locked %} disabled{% endif %}>Supprimer</button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

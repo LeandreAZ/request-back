@@ -1,0 +1,26 @@
+{% extends 'studio/layout.html.twig' %}
+{% form_theme form 'studio/form_theme.html.twig' %}
+
+{% block title %}Créer une équipe de conception{% endblock %}
+{% block studio_tab %}teams{% endblock %}
+
+{% block breadcrumb %}
+    <li><a href="{{ path('studio_team_index') }}">Mes équipes</a></li>
+    <li>Création d'une équipe</li>
+{% endblock %}
+{% block heading %}Créer une équipe de conception{% endblock %}
+{% block lead %}Une équipe de conception regroupe les concepteurs qui créent ensemble des chasses.{% endblock %}
+
+{% block content %}
+    <div class="studio-card studio-form studio-form-narrow">
+        <h2>Nouvelle équipe</h2>
+        <p class="studio-muted">Tu deviendras automatiquement fondateur et membre de cette équipe.</p>
+
+        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            <div class="studio-form-errors">{{ form_errors(form) }}</div>
+            {{ form_row(form.label) }}
+            {{ form_row(form.plainPassword) }}
+            <button class="studio-btn studio-btn-primary studio-btn-block">Créer l'équipe</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
