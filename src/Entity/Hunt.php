@@ -234,7 +234,7 @@ class Hunt implements PasswordAuthenticatedUserInterface
         return $this->riddles;
     }
 
-    #[Groups(['my-participation:read'])]
+    #[Groups(['hunt:read', 'my-participation:read'])]
     public function getRiddleCount(): int
     {
         return $this->riddles->count();

@@ -59,7 +59,7 @@ final readonly class AnswerProcessor implements ProcessorInterface
         $correct = $this->answerChecker->isCorrect($riddle, $data);
         $finished = false;
 
-        $elapsed = $participation->addElapsedTime($this->clock->now());
+        $elapsed = $participation->recordElapsedTime($this->clock->now());
         $play = $this->playRepository->findCurrentPlay($participation) ?? $this->createPlay($participation, $riddle);
         $play->addRiddleTime($elapsed)->setAttempts(($play->getAttempts() ?? 0) + 1);
 

@@ -70,11 +70,9 @@ class Riddle
     private ?int $riddleOrder = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 9, scale: 6, nullable: true)]
-    #[Groups(['riddle:read'])]
     private ?string $longitude = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 9, scale: 6, nullable: true)]
-    #[Groups(['riddle:read'])]
     private ?string $latitude = null;
 
     #[ORM\Column]
