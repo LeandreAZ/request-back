@@ -20,7 +20,6 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: RiddleRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 #[ORM\UniqueConstraint(name: 'UNIQ_RIDDLE_ORDER', columns: ['hunt_id', 'riddle_order'])]
 #[ApiResource(
     operations: [
@@ -123,6 +122,10 @@ class Riddle
     {
         $this->type = $type;
 
+        if (!$type->hasPenalty()) {
+            $this->malus = 0;
+        }
+
         return $this;
     }
 
@@ -193,15 +196,6 @@ class Riddle
         return $this->getType()?->hasPenalty() ?? true;
     }
 
-    #[ORM\PrePersist]
-    #[ORM\PreUpdate]
-    public function resetMalusWithoutPenalty(): void
-    {
-        if (!$this->hasPenalty()) {
-            $this->malus = 0;
-        }
-    }
-
     public function getLongitude(): ?string
     {
         return $this->longitude;
@@ -233,7 +227,7 @@ class Riddle
 
     public function setMalus(int $malus): static
     {
-        $this->malus = $malus;
+        $this->malus = $this->hasPenalty() ? $malus : 0;
 
         return $this;
     }
