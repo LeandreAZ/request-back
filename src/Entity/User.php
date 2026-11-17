@@ -174,6 +174,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return (string) $this->email;
     }
 
+    public function __toString(): string
+    {
+        return trim($this->firstName.' '.$this->lastName);
+    }
+
     /**
      * @see UserInterface
      */
