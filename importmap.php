@@ -20,6 +20,10 @@ return [
         'path' => './assets/studio.js',
         'entrypoint' => true,
     ],
+    'admin-riddle' => [
+        'path' => './assets/admin-riddle.js',
+        'entrypoint' => true,
+    ],
     '@hotwired/stimulus' => [
         'version' => '3.2.2',
     ],
