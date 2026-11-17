@@ -28,11 +28,11 @@ class Hunt implements PasswordAuthenticatedUserInterface
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['hunt:read'])]
+    #[Groups(['hunt:read', 'my-participation:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
-    #[Groups(['hunt:read'])]
+    #[Groups(['hunt:read', 'my-participation:read'])]
     #[Assert\NotBlank(message: 'Le titre de la chasse est obligatoire.')]
     #[Assert\Length(max: 50)]
     private ?string $label = null;
@@ -46,7 +46,6 @@ class Hunt implements PasswordAuthenticatedUserInterface
     #[Groups(['hunt:read'])]
     private HuntDifficulty $difficulty;
 
-    /** durée estimée, en secondes */
     #[ORM\Column(nullable: false)]
     #[Groups(['hunt:read'])]
     #[Assert\NotNull(message: 'La durée de la chasse est obligatoire.')]
@@ -233,6 +232,12 @@ class Hunt implements PasswordAuthenticatedUserInterface
     public function getRiddles(): Collection
     {
         return $this->riddles;
+    }
+
+    #[Groups(['my-participation:read'])]
+    public function getRiddleCount(): int
+    {
+        return $this->riddles->count();
     }
 
     public function addRiddle(Riddle $riddle): static
