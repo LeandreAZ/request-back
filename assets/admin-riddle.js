@@ -10,10 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const update = () => {
         if (noPenaltyTypes.includes(type.value))
         {
-            malus.value = 0
-            malus.readOnly = true
-        } else{
-            malus.readOnly = false
+            malus.value = 0;
+            malus.readOnly = true;
+        } else {
+            malus.readOnly = false;
         }
     };
 
