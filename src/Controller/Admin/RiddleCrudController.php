@@ -104,7 +104,6 @@ class RiddleCrudController extends AbstractCrudController
         yield ChoiceField::new('type')->renderAsBadges();
         yield ChoiceField::new('difficulty', 'Difficulté')->hideOnIndex();
         yield IntegerField::new('malus', 'Malus (s)')
-
             ->setHtmlAttribute('data-no-penalty-types', json_encode($noPenaltyValues));
         yield TextField::new('solution')->hideOnIndex();
         yield TextField::new('locationText', 'Indice de lieu')->hideOnIndex();
