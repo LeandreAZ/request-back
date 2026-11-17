@@ -62,6 +62,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
         ),
         new GetCollection(
             uriTemplate: '/me/participations',
+            normalizationContext: ['groups' => ['participate:read', 'my-participation:read']],
             security: "is_granted('ROLE_USER')",
             provider: MyParticipationsProvider::class,
         ),

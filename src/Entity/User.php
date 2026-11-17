@@ -9,7 +9,6 @@ use ApiPlatform\Metadata\Post;
 use App\Repository\UserRepository;
 use App\State\MeProvider;
 use App\State\UserPasswordHasherProcessor;
-use App\Validator\StrongPassword;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -60,13 +59,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 180)]
     #[Assert\Email(message: 'L\'email n\'est pas valide.')]
     #[Assert\Length(max: 180)]
-    #[Groups(['me:read', 'user:create'])]
-    #[Assert\NotBlank(groups: ['user:create'])]
+    #[Groups(['me:read', 'user:create', 'user:write'])]
+    #[Assert\NotBlank(message: 'L\'adresse e-mail est obligatoire.')]
     private ?string $email = null;
 
     #[Groups(['user:write'])]
     #[Assert\NotBlank(groups: ['user:create'])]
-    #[StrongPassword]
+    #[Assert\Length(min: 8)]
     private ?string $plainPassword = null;
 
     /**
@@ -83,13 +82,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 50)]
     #[Groups(['user:read', 'user:write'])]
-    #[Assert\NotBlank(message: 'Le nom est obligatoire.', groups: ['user:create'])]
+    #[Assert\NotBlank(message: 'Le nom est obligatoire.')]
     #[Assert\Length(max: 50)]
     private ?string $lastName = null;
 
     #[ORM\Column(length: 255)]
     #[Groups(['user:read', 'user:write'])]
-    #[Assert\NotBlank(message: 'Le prénom est obligatoire.', groups: ['user:create'])]
+    #[Assert\NotBlank(message: 'Le prénom est obligatoire.')]
     #[Assert\Length(max: 255)]
     private ?string $firstName = null;
 
@@ -173,6 +172,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getUserIdentifier(): string
     {
         return (string) $this->email;
+    }
+
+    public function __toString(): string
+    {
+        return trim($this->firstName.' '.$this->lastName);
     }
 
     /**
@@ -467,10 +471,5 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         }
 
         return $this;
-    }
-
-    public function __toString(): string
-    {
-        return \sprintf('%s %s (%s)', $this->firstName, $this->lastName, $this->email);
     }
 }
