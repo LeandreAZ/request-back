@@ -121,13 +121,14 @@ final class RiddleFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         $type = self::faker()->randomElement(RiddleType::cases());
+        $penalty = $type->hasPenalty();
 
         return [
             'hunt' => HuntFactory::new(),
             'type' => $type,
             'difficulty' => self::faker()->randomElement(RiddleDifficulty::cases()),
             'riddleOrder' => self::faker()->numberBetween(1, 15),
-            'malus' => self::faker()->numberBetween(1, 10) * 5,
+            'malus' => $penalty ? self::faker()->numberBetween(1, 10) * 5 : 0,
             'locationImage' => null,
             'solution' => null,
             'latitude' => null,
