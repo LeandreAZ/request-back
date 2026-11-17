@@ -129,6 +129,8 @@ class Participate
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $lastTimeCheckpoint = null;
 
+    private ?\DateTimeImmutable $clockReference = null;
+
     public function getParticipant(): ?User
     {
         return $this->participant;
@@ -225,9 +227,29 @@ class Participate
         return $this;
     }
 
+    #[Groups(['participate:read'])]
     public function isRiddleRunning(): bool
     {
         return null !== $this->lastTimeCheckpoint;
+    }
+
+    public function setClockReference(\DateTimeImmutable $now): static
+    {
+        $this->clockReference = $now;
+
+        return $this;
+    }
+
+    #[Groups(['participate:read'])]
+    public function getElapsedTime(): int
+    {
+        $time = $this->currentTime ?? 0;
+
+        if (null === $this->lastTimeCheckpoint || null === $this->clockReference) {
+            return $time;
+        }
+
+        return $time + max(0, $this->clockReference->getTimestamp() - $this->lastTimeCheckpoint->getTimestamp());
     }
 
     public function refreshScore(): static
@@ -237,7 +259,7 @@ class Participate
         return $this;
     }
 
-    public function addElapsedTime(\DateTimeImmutable $now): int
+    public function recordElapsedTime(\DateTimeImmutable $now): int
     {
         if (null === $this->lastTimeCheckpoint) {
             return 0;
