@@ -23,6 +23,7 @@ Linux, macOS, Git Bash:
 git clone https://example.invalid
 cd sae5-01-back
 composer install
+php bin/console importmap:install
 echo "JWT_PASSPHRASE=request_dev_passphrase" >> .env.local
 php bin/console lexik:jwt:generate-keypair
 docker compose up -d
@@ -37,6 +38,7 @@ Windows PowerShell:
 git clone https://example.invalid
 cd sae5-01-back
 composer install
+php bin/console importmap:install
 Add-Content -Path .env.local -Value "JWT_PASSPHRASE=request_dev_passphrase"
 php bin/console lexik:jwt:generate-keypair
 docker compose up -d
@@ -55,6 +57,8 @@ composer install
 ```
 
 Dependencies are not versioned: `composer install` is essential after cloning, otherwise the application will not start.
+
+Run `php bin/console importmap:install` too, after cloning and after each pull: it downloads the JavaScript and CSS of the Twig pages.
 
 ### Services
 
