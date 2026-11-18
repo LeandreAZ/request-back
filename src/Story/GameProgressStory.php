@@ -50,7 +50,7 @@ final class GameProgressStory extends Story
         $this->participate($emma, $huntM, $riddlesM, ParticipationStatus::FINISHED, [
             [1, 80],
             [1, 60],
-            [3, 210],
+            [1, 210],
             [1, 120],
         ]);
         $this->participate($thomas, $huntCroixRouge, $riddlesCR, ParticipationStatus::PAUSED, [
@@ -58,14 +58,14 @@ final class GameProgressStory extends Story
         ]);
         $this->participate($emma, $huntCroixRouge, $riddlesCR, ParticipationStatus::FINISHED, [
             [1, 110],
-            [2, 180],
+            [1, 180],
         ]);
         $this->participate($lucas, $huntCroixRouge, $riddlesCR, ParticipationStatus::FINISHED, [
             [1, 70],
             [1, 130],
         ]);
 
-        // chasse en équipe : lucas 1200 et emma 1500 (Les Explorateurs), thomas 1600 (Les Curieux)
+        // chasse en équipe : lucas 1200 et emma 1470 (Les Explorateurs), thomas 1600 (Les Curieux)
         $huntCentreVille = UserTeamHuntStory::get('huntCentreVille');
         $riddlesCV = $this->riddlesOf($huntCentreVille);
         $this->crewScore(UserTeamHuntStory::get('competeExplorateurs'), [
@@ -75,7 +75,7 @@ final class GameProgressStory extends Story
                 [1, 500],
             ]),
             $this->participate($emma, $huntCentreVille, $riddlesCV, ParticipationStatus::FINISHED, [
-                [2, 400],
+                [1, 400],
                 [1, 480],
                 [2, 550],
             ]),
@@ -185,6 +185,9 @@ final class GameProgressStory extends Story
         $malus = 0;
         foreach ($plays as $i => [$attempts, $riddleTime]) {
             $riddle = $riddles[$i];
+            if (!$riddle->hasPenalty()) {
+                $attempts = 1;
+            }
             $riddleMalus = ($attempts - 1) * $riddle->getMalus();
             PlayFactory::createOne([
                 'participant' => $user,

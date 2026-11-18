@@ -16,6 +16,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: RiddleRepository::class)]
@@ -121,6 +122,10 @@ class Riddle
     {
         $this->type = $type;
 
+        if (!$type->hasPenalty()) {
+            $this->malus = 0;
+        }
+
         return $this;
     }
 
@@ -184,6 +189,13 @@ class Riddle
         return $this;
     }
 
+    #[Groups(['riddle:read'])]
+    #[SerializedName('hasPenalty')]
+    public function hasPenalty(): bool
+    {
+        return $this->getType()?->hasPenalty() ?? true;
+    }
+
     public function getLongitude(): ?string
     {
         return $this->longitude;
@@ -215,7 +227,7 @@ class Riddle
 
     public function setMalus(int $malus): static
     {
-        $this->malus = $malus;
+        $this->malus = $this->hasPenalty() ? $malus : 0;
 
         return $this;
     }

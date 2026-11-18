@@ -7,6 +7,7 @@ use App\Enum\RiddleType;
 use App\Repository\RiddleRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
 use EasyCorp\Bundle\EasyAdminBundle\Config\KeyValueStore;
@@ -50,6 +51,11 @@ class RiddleCrudController extends AbstractCrudController
         return Riddle::class;
     }
 
+    public function configureAssets(Assets $assets): Assets
+    {
+        return $assets->addAssetMapperEntry('admin-riddle');
+    }
+
     public function configureCrud(Crud $crud): Crud
     {
         return $crud
@@ -86,6 +92,10 @@ class RiddleCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
+        $cases = RiddleType::cases();
+        $noPenalty = array_filter($cases, fn (RiddleType $type) => !$type->hasPenalty());
+        $noPenaltyValues = array_values(array_map(fn (RiddleType $type) => $type->value, $noPenalty));
+
         yield AssociationField::new('hunt', 'Chasse')
             ->setRequired(true)
             ->setFormTypeOption('disabled', Crud::PAGE_EDIT === $pageName);
@@ -93,7 +103,8 @@ class RiddleCrudController extends AbstractCrudController
         yield TextField::new('title', 'Titre');
         yield ChoiceField::new('type')->renderAsBadges();
         yield ChoiceField::new('difficulty', 'Difficulté')->hideOnIndex();
-        yield IntegerField::new('malus', 'Malus (s)');
+        yield IntegerField::new('malus', 'Malus (s)')
+            ->setHtmlAttribute('data-no-penalty-types', json_encode($noPenaltyValues));
         yield TextField::new('solution')->hideOnIndex();
         yield TextField::new('locationText', 'Indice de lieu')->hideOnIndex();
         yield TextField::new('locationImage', 'Image du lieu')->hideOnIndex();

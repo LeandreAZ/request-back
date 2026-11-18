@@ -108,8 +108,8 @@ final class RiddleController extends AbstractController
             ->setHunt($hunt)
             ->setType(self::CATEGORIES[$category]['type'])
             ->setRiddleOrder($riddleRepository->nextOrder($hunt))
-            ->setDifficulty(RiddleDifficulty::intermediate)
-            ->setMalus(30);
+            ->setDifficulty(RiddleDifficulty::intermediate);
+        $riddle->setMalus($riddle->hasPenalty() ? 30 : 0);
 
         $form = $this->createForm(self::CATEGORIES[$category]['form'], $riddle);
         $form->handleRequest($request);

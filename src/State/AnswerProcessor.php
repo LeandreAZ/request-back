@@ -61,12 +61,17 @@ final readonly class AnswerProcessor implements ProcessorInterface
 
         $elapsed = $participation->recordElapsedTime($this->clock->now());
         $play = $this->playRepository->findCurrentPlay($participation) ?? $this->createPlay($participation, $riddle);
-        $play->addRiddleTime($elapsed)->setAttempts(($play->getAttempts() ?? 0) + 1);
+        $play->addRiddleTime($elapsed);
+        if ($correct || $riddle->hasPenalty()) {
+            $play->setAttempts(($play->getAttempts() ?? 0) + 1);
+        }
 
         if (!$correct) {
-            $malus = $riddle->getMalus() ?? 0;
-            $play->setRiddleMalus($play->getRiddleMalus() + $malus);
-            $participation->setCurrentMalus(($participation->getCurrentMalus() ?? 0) + $malus);
+            if ($riddle->hasPenalty()) {
+                $malus = $riddle->getMalus() ?? 0;
+                $play->setRiddleMalus($play->getRiddleMalus() + $malus);
+                $participation->setCurrentMalus(($participation->getCurrentMalus() ?? 0) + $malus);
+            }
         } else {
             $participation->setLastTimeCheckpoint(null);
             $next = $this->findRiddle($participation, ($riddle->getRiddleOrder() ?? 0) + 1);

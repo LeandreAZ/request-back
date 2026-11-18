@@ -31,7 +31,9 @@
                     <h2 class="studio-item-title">{{ riddle.riddleOrder }}. {{ riddle.title }}</h2>
                     <div><span class="studio-label">{{ categories[riddle.type.value].label }}</span></div>
                     <div class="studio-chips">
-                        <span class="studio-chip">Malus : {{ riddle.malus|duration }}</span>
+                        {% if riddle.hasPenalty %}
+                            <span class="studio-chip">Malus : {{ riddle.malus|duration }}</span>
+                        {% endif %}
                         <span class="studio-chip">{{ riddle.difficulty|trans }}</span>
                     </div>
                     <div class="studio-item-actions">

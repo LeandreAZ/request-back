@@ -16,4 +16,12 @@ enum RiddleType: string implements TranslatableInterface
     {
         return $translator->trans('riddle_type.'.$this->value, locale: $locale);
     }
+
+    public function hasPenalty(): bool
+    {
+        return match ($this) {
+            self::TEXT, self::MULTIPLE_CHOICE => true,
+            self::QR_CODE, self::GPS => false,
+        };
+    }
 }

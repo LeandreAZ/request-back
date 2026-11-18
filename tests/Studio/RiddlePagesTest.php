@@ -80,7 +80,7 @@ class RiddlePagesTest extends StudioTestCase
         $riddle = RiddleFactory::repository()->findOneBy(['title' => 'Le point de rendez-vous']);
         $this->assertSame('49.243100', $riddle->getLatitude());
         $this->assertSame('4.062900', $riddle->getLongitude());
-        $this->assertSame(60, $riddle->getMalus());
+        $this->assertSame(0, $riddle->getMalus());
     }
 
     public function testGpsCoordinatesAreRequired(): void

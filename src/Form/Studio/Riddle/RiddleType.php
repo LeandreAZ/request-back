@@ -83,8 +83,11 @@ class RiddleType extends AbstractType
             ])
             ->add('malus', DurationType::class, [
                 'label' => 'Malus en cas d\'erreur',
-                'help' => 'Temps ajouté au chrono du joueur à chaque mauvaise réponse.',
+                'help' => $riddle->hasPenalty() ?
+                    'Temps ajouté au chrono du joueur à chaque mauvaise réponse.'
+                    : 'Pas de malus pour ce type d\'énigme : seul le temps compte.',
                 'constraints' => [new NotNull(message: 'Le malus est obligatoire.')],
+                'disabled' => !$riddle->hasPenalty(),
             ])
             ->addEventListener(FormEvents::POST_SUBMIT, self::checkStatement(...));
     }
