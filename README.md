@@ -25,7 +25,7 @@ cd sae5-01-back
 composer install
 php bin/console importmap:install
 echo "JWT_PASSPHRASE=request_dev_passphrase" >> .env.local
-php bin/console lexik:jwt:generate-keypair
+composer jwt:keys
 docker compose up -d
 composer db:reset
 symfony server:ca:install
@@ -40,7 +40,7 @@ cd sae5-01-back
 composer install
 php bin/console importmap:install
 Add-Content -Path .env.local -Value "JWT_PASSPHRASE=request_dev_passphrase"
-php bin/console lexik:jwt:generate-keypair
+composer jwt:keys
 docker compose up -d
 composer db:reset
 composer start
@@ -123,22 +123,12 @@ Add-Content -Path .env.local -Value "JWT_PASSPHRASE=request_dev_passphrase"
 Then generate the key pair, which uses this passphrase:
 
 ```bash
-php bin/console lexik:jwt:generate-keypair
+composer jwt:keys
 ```
 
-The keys are created in `config/jwt/` and ignored by Git. If you change the passphrase later, regenerate the keys:
+This command works the same way on Linux, macOS and Windows. On Windows, PHP often cannot find its OpenSSL configuration and fails with `error:80000003:system library::No such process`: the command avoids this by pointing PHP to the minimal configuration shipped in `config/openssl.cnf`.
 
-```bash
-php bin/console lexik:jwt:generate-keypair --overwrite
-```
-
-If the command fails on Windows with `error:80000003:system library::No such process`, PHP cannot find its OpenSSL configuration. Generate the keys with the `openssl` tool shipped with Git Bash instead, using the same passphrase as in `.env.local`:
-
-```bash
-mkdir -p config/jwt
-openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -aes256 -pass pass:request_dev_passphrase -out config/jwt/private.pem
-openssl pkey -in config/jwt/private.pem -passin pass:request_dev_passphrase -pubout -out config/jwt/public.pem
-```
+The keys are created in `config/jwt/` and ignored by Git. If you change the passphrase later, delete the `config/jwt/` folder and run `composer jwt:keys` again.
 
 Without these keys, every login answers `500 Internal Server Error` ("An error occurred while trying to encode the JWT token"), even with valid credentials.
 
@@ -169,6 +159,7 @@ composer start
 | Command | Role |
 | --- | --- |
 | `composer start` | Starts the development web server |
+| `composer jwt:keys` | Generates the JWT signing keys (also works on Windows) |
 | `composer db:reset` | Recreates the database and reloads the test data |
 | `composer test` | Runs all quality controls |
 | `composer fix` | Runs all automatic style fixes |

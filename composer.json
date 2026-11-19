@@ -131,6 +131,10 @@
             "Composer\\Config::disableProcessTimeout",
             "symfony serve"
         ],
+        "jwt:keys": [
+            "@putenv OPENSSL_CONF=config/openssl.cnf",
+            "@php bin/console lexik:jwt:generate-keypair --skip-if-exists"
+        ],
         "db:reset": [
             "symfony console doctrine:database:drop --force --if-exists",
             "symfony console doctrine:database:create",
@@ -160,6 +164,7 @@
     },
     "scripts-descriptions": {
         "start": "Lance le serveur web de développement Symfony",
+        "jwt:keys": "Génère les clés de signature des jetons JWT (fonctionne aussi sous Windows)",
         "db:reset": "Recrée la base de données et recharge le jeu d'essai",
         "test:phpcs": "Vérifie le style du code PHP avec PHP CS Fixer",
         "fix:phpcs": "Corrige le style du code PHP avec PHP CS Fixer",
