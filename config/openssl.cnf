@@ -1,0 +1,4 @@
+# Minimal OpenSSL configuration so that PHP can generate the JWT keys on Windows.
+openssl_conf = openssl_init
+
+[openssl_init]
