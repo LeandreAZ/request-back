@@ -14,6 +14,7 @@ use App\Repository\RiddleRepository;
 use App\Security\Voter\TeamMemberVoter;
 use App\Service\ActiveTeam;
 use App\Service\ImageUploader;
+use App\Service\QrCodeManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
@@ -28,7 +29,6 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/studio', name: 'studio_riddle_')]
 final class RiddleController extends AbstractController
 {
-    /** catégories proposées, avec leur formulaire dédié */
     public const CATEGORIES = [
         'text' => ['type' => RiddleType::TEXT, 'form' => TextRiddleType::class, 'label' => 'Texte', 'description' => 'Réponse libre saisie par le participant, comparée à la solution enregistrée.'],
         'multiple_choice' => ['type' => RiddleType::MULTIPLE_CHOICE, 'form' => MultipleChoiceRiddleType::class, 'label' => 'QCM', 'description' => 'Le participant choisit une réponse parmi plusieurs propositions.'],
@@ -40,6 +40,7 @@ final class RiddleController extends AbstractController
         private readonly ActiveTeam $activeTeam,
         private readonly EntityManagerInterface $entityManager,
         private readonly ImageUploader $imageUploader,
+        private readonly QrCodeManager $qrCodeManager,
     ) {
     }
 
@@ -210,6 +211,8 @@ final class RiddleController extends AbstractController
         if ('' === trim((string) $riddle->getLocationText())) {
             $riddle->setLocationText(null);
         }
+
+        $this->qrCodeManager->sync($riddle);
 
         foreach ($riddle->getChoices() as $choice) {
             $this->entityManager->persist($choice);
