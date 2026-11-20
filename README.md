@@ -9,22 +9,20 @@ Back-end and API part of Re'Quest, a treasure hunt application for the computer 
 * PHP 8.4 with extensions `zip`, `intl`, `pdo_pgsql`, `openssl`, `curl`, and `mbstring`
 * Composer
 * Symfony CLI
-* Docker and Docker Compose
+* Docker and Docker Compose (on Windows and macOS: Docker Desktop)
 
 ### Quick start
 
-Copy the whole block and paste it in a terminal. It installs everything and starts the server.
+> **Start Docker first.** On Windows and macOS, open Docker Desktop and wait until it says it is running. Otherwise `docker compose up -d` fails and the database cannot be created.
+
+Copy the whole block and paste it in a terminal. It installs everything and starts the server. The same block works in every terminal: PowerShell, Git Bash, Linux and macOS.
 
 To copy a block, hover it and click the copy icon in its top-right corner. This works for every command block in this README.
-
-Linux, macOS, Git Bash:
 
 ```bash
 git clone https://example.invalid
 cd sae5-01-back
 composer install
-php bin/console importmap:install
-echo "JWT_PASSPHRASE=request_dev_passphrase" >> .env.local
 composer jwt:keys
 docker compose up -d
 composer db:reset
@@ -32,19 +30,7 @@ symfony server:ca:install
 composer start
 ```
 
-Windows PowerShell:
-
-```powershell
-git clone https://example.invalid
-cd sae5-01-back
-composer install
-php bin/console importmap:install
-Add-Content -Path .env.local -Value "JWT_PASSPHRASE=request_dev_passphrase"
-composer jwt:keys
-docker compose up -d
-composer db:reset
-composer start
-```
+The first install and the first page can take a few minutes on Windows: this is normal, the following pages are fast.
 
 The application is then available at https://127.0.0.1:8000. Log in with one of the test accounts listed below.
 
@@ -106,25 +92,13 @@ The fixtures contain two kinds of data: handwritten data covering every business
 
 The API authenticates its users with a JWT token. The token is signed with a private key and checked with a public key. These keys are never versioned: each developer generates their own after cloning.
 
-First define a passphrase in `.env.local` (never in `.env`, which is versioned). The value below works as is; you may replace `request_dev_passphrase` with your own.
-
-Linux, macOS, Git Bash:
-
-```bash
-echo "JWT_PASSPHRASE=request_dev_passphrase" >> .env.local
-```
-
-Windows PowerShell:
-
-```powershell
-Add-Content -Path .env.local -Value "JWT_PASSPHRASE=request_dev_passphrase"
-```
-
-Then generate the key pair, which uses this passphrase:
+Generate the key pair:
 
 ```bash
 composer jwt:keys
 ```
+
+The keys are protected by a passphrase. In development, it is already defined in `.env.dev`, so there is nothing to configure. To use your own, add a `JWT_PASSPHRASE=...` line to `.env.local`, then regenerate the keys as explained below. On Windows PowerShell 5, do not create this file with `echo ... >> .env.local`: it writes in UTF-16, which Symfony cannot read. Use `Add-Content` or an editor instead.
 
 This command works the same way on Linux, macOS and Windows. On Windows, PHP often cannot find its OpenSSL configuration and fails with `error:80000003:system library::No such process`: the command avoids this by pointing PHP to the minimal configuration shipped in `config/openssl.cnf`.
 
