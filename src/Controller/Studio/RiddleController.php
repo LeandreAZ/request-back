@@ -181,6 +181,27 @@ final class RiddleController extends AbstractController
     }
 
     /**
+     * aperçu du QR code pendant la saisie de la solution : généré à la volée, rien n'est enregistré.
+     */
+    #[Route('/riddles/qr-preview', name: 'qr_preview', methods: ['GET'])]
+    public function qrPreview(Request $request): Response
+    {
+        $text = trim($request->query->getString('text'));
+        if ('' === $text) {
+            return new Response(status: Response::HTTP_NO_CONTENT);
+        }
+        // même limite que la colonne solution
+        if (mb_strlen($text) > 255) {
+            return new Response(status: Response::HTTP_BAD_REQUEST);
+        }
+
+        return new Response($this->qrCodeManager->render($text), headers: [
+            'Content-Type' => 'image/svg+xml',
+            'Cache-Control' => 'no-store',
+        ]);
+    }
+
+    /**
      * des joueurs ont commencé la chasse : ajouter ou retirer une énigme changerait leur parcours.
      */
     private function refuseWhenLocked(Hunt $hunt): bool
