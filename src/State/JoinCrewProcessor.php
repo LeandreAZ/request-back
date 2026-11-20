@@ -72,6 +72,6 @@ final readonly class JoinCrewProcessor implements ProcessorInterface
         $this->entityManager->persist($join);
         $this->entityManager->flush();
 
-        return CrewView::fromCrew($crew, $hunt, $player);
+        return CrewView::fromCrew($crew, $hunt, $player, $this->participateRepository->hasCrewStarted($crew, $hunt));
     }
 }

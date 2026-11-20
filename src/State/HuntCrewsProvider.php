@@ -9,6 +9,7 @@ use ApiPlatform\State\ProviderInterface;
 use App\Dto\CrewView;
 use App\Repository\CrewRepository;
 use App\Repository\HuntRepository;
+use App\Repository\ParticipateRepository;
 use App\Service\CurrentPlayer;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -21,6 +22,7 @@ final readonly class HuntCrewsProvider implements ProviderInterface
     public function __construct(
         private HuntRepository $huntRepository,
         private CrewRepository $crewRepository,
+        private ParticipateRepository $participateRepository,
         private CurrentPlayer $currentPlayer,
         private ClockInterface $clock,
     ) {
@@ -35,9 +37,13 @@ final readonly class HuntCrewsProvider implements ProviderInterface
         $hunt = $this->huntRepository->findPlayable((int) $uriVariables['huntId'], $this->clock->now())
             ?? throw new NotFoundHttpException('Hunt not found.');
 
-        return array_map(
-            static fn ($crew) => CrewView::fromCrew($crew, $hunt, $viewer),
-            $this->crewRepository->findByHunt($hunt),
-        );
+        $startedCrewIds = $this->participateRepository->findStartedCrewIds($hunt);
+        $crews = [];
+        foreach ($this->crewRepository->findByHunt($hunt) as $crew) {
+            $isLocked = \in_array($crew->getId(), $startedCrewIds, true);
+            $crews[] = CrewView::fromCrew($crew, $hunt, $viewer, $isLocked);
+        }
+
+        return $crews;
     }
 }

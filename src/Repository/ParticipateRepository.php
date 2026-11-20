@@ -2,8 +2,10 @@
 
 namespace App\Repository;
 
+use App\Entity\Compete;
 use App\Entity\Crew;
 use App\Entity\Hunt;
+use App\Entity\Join;
 use App\Entity\Participate;
 use App\Enum\ParticipationStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -78,5 +80,28 @@ class ParticipateRepository extends ServiceEntityRepository
             ->setParameter('crew', $crew)
             ->setParameter('finished', ParticipationStatus::FINISHED)
             ->getResult();
+    }
+
+    /**
+     * @return list<int>
+     */
+    public function findStartedCrewIds(Hunt $hunt): array
+    {
+        $rows = $this->createQueryBuilder('p')
+            ->select('DISTINCT IDENTITY(j.crew)')
+            ->innerJoin(Join::class, 'j', 'WITH', 'j.participant = p.participant')
+            ->innerJoin(Compete::class, 'c', 'WITH', 'c.crew = j.crew')
+            ->andWhere('p.hunt = :hunt')
+            ->andWhere('c.hunt = :hunt')
+            ->setParameter('hunt', $hunt)
+            ->getQuery()
+            ->getSingleColumnResult();
+
+        $crewIds = [];
+        foreach ($rows as $crewId) {
+            $crewIds[] = (int) $crewId;
+        }
+
+        return $crewIds;
     }
 }

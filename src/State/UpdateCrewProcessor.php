@@ -9,6 +9,7 @@ use ApiPlatform\State\ProcessorInterface;
 use App\Dto\CrewView;
 use App\Dto\UpdateCrewInput;
 use App\Repository\CrewRepository;
+use App\Repository\ParticipateRepository;
 use App\Service\FounderCrew;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
@@ -24,6 +25,7 @@ final readonly class UpdateCrewProcessor implements ProcessorInterface
         private FounderCrew $founderCrew,
         private UserPasswordHasherInterface $passwordHasher,
         private CrewRepository $crewRepository,
+        private ParticipateRepository $participateRepository,
     ) {
     }
 
@@ -44,6 +46,6 @@ final readonly class UpdateCrewProcessor implements ProcessorInterface
 
         $this->entityManager->flush();
 
-        return CrewView::fromCrew($crew, $hunt, $founder);
+        return CrewView::fromCrew($crew, $hunt, $founder, $this->participateRepository->hasCrewStarted($crew, $hunt));
     }
 }
