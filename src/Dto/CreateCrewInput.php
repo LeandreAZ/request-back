@@ -18,5 +18,10 @@ final class CreateCrewInput
         max: 50,
         minMessage: 'Le code doit contenir au moins {{ limit }} caractères.',
         maxMessage: 'Le code ne doit pas dépasser {{ limit }} caractères.')]
+    #[Assert\Regex(
+        pattern: '/^\s|\s$/',
+        message: 'Le code ne doit pas commencer ni finir par un espace.',
+        match: false,
+    )]
     public ?string $password = null;
 }
