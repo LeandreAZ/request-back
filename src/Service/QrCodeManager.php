@@ -4,13 +4,25 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Entity\Riddle;
 use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\ErrorCorrectionLevel;
 use Endroid\QrCode\Exception\ValidationException;
 use Endroid\QrCode\Writer\SvgWriter;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Filesystem\Filesystem;
 
 final readonly class QrCodeManager
 {
+    private const string PUBLIC_PREFIX = '/uploads/';
+
+    public function __construct(
+        #[Autowire('%kernel.project_dir%/public')]
+        private string $publicDir,
+        private Filesystem $filesystem,
+    ) {
+    }
+
     /**
      * @throws ValidationException
      */
@@ -27,5 +39,15 @@ final readonly class QrCodeManager
         $qrCode = $builder->build();
 
         return $qrCode->getString();
+    }
+
+    public function remove(Riddle $riddle): void
+    {
+        $path = $riddle->getQrCode();
+        if (null === $path || !str_starts_with($path, self::PUBLIC_PREFIX) || str_contains($path, '..')) {
+            return;
+        }
+
+        $this->filesystem->remove($this->publicDir.$path);
     }
 }
