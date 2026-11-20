@@ -3,7 +3,6 @@
 namespace App\Factory;
 
 use App\Entity\Crew;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**
@@ -23,9 +22,8 @@ final class CrewFactory extends PersistentObjectFactory
         'Les Écureuils', 'Les Faucons', 'Les Loups', 'Les Randonneurs', 'Les Voyageurs',
     ];
 
-    public function __construct(
-        private ?UserPasswordHasherInterface $passwordHasher = null,
-    ) {
+    public function __construct()
+    {
         parent::__construct();
     }
 
@@ -43,15 +41,5 @@ final class CrewFactory extends PersistentObjectFactory
             'founder' => UserFactory::new(),
             'password' => 'CrewQuest2026!',
         ];
-    }
-
-    #[\Override]
-    protected function initialize(): static
-    {
-        return $this->afterInstantiate(function (Crew $crew): void {
-            if (null !== $this->passwordHasher) {
-                $crew->setPassword($this->passwordHasher->hashPassword($crew, $crew->getPassword()));
-            }
-        });
     }
 }

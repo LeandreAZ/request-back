@@ -19,7 +19,6 @@ use Psr\Clock\ClockInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 /**
  * @implements ProcessorInterface<JoinCrewInput, CrewView>
@@ -32,7 +31,6 @@ final readonly class JoinCrewProcessor implements ProcessorInterface
         private HuntRepository $huntRepository,
         private CrewRepository $crewRepository,
         private ParticipateRepository $participateRepository,
-        private UserPasswordHasherInterface $passwordHasher,
         private ClockInterface $clock,
         private BelongRepository $belongRepository,
     ) {
@@ -51,7 +49,11 @@ final readonly class JoinCrewProcessor implements ProcessorInterface
             throw new AccessDeniedHttpException('You cannot play a hunt designed by your own team.');
         }
 
-        if (!$this->passwordHasher->isPasswordValid($crew, (string) $data->password)) {
+        // the code is entered manually, so spaces around it and case are ignored
+        if (!hash_equals(
+            mb_strtolower((string) $crew->getPassword()),
+            mb_strtolower(trim((string) $data->password)),
+        )) {
             throw new AccessDeniedHttpException('Code d\'équipe incorrect.');
         }
 
