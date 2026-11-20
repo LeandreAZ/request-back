@@ -8,6 +8,7 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use App\Dto\CrewView;
 use App\Dto\TransferFounderInput;
+use App\Repository\ParticipateRepository;
 use App\Service\FounderCrew;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -21,6 +22,7 @@ final readonly class TransferFounderProcessor implements ProcessorInterface
     public function __construct(
         private EntityManagerInterface $entityManager,
         private FounderCrew $founderCrew,
+        private ParticipateRepository $participateRepository,
     ) {
     }
 
@@ -38,7 +40,7 @@ final readonly class TransferFounderProcessor implements ProcessorInterface
                 $crew->setFounder($member);
                 $this->entityManager->flush();
 
-                return CrewView::fromCrew($crew, $hunt, $founder);
+                return CrewView::fromCrew($crew, $hunt, $founder, $this->participateRepository->hasCrewStarted($crew, $hunt));
             }
         }
 

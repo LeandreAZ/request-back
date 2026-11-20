@@ -84,6 +84,6 @@ final readonly class CreateCrewProcessor implements ProcessorInterface
         $this->entityManager->persist($compete);
         $this->entityManager->flush();
 
-        return CrewView::fromCrew($crew, $hunt, $player);
+        return CrewView::fromCrew($crew, $hunt, $player, $this->participateRepository->hasCrewStarted($crew, $hunt));
     }
 }

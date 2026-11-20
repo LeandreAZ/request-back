@@ -27,10 +27,12 @@ final readonly class CrewView
         public int $placesLeft,
         #[Groups(['crew:read'])]
         public bool $isFounder,
+        #[Groups(['crew:read'])]
+        public bool $isLocked,
     ) {
     }
 
-    public static function fromCrew(Crew $crew, Hunt $hunt, User $viewer): self
+    public static function fromCrew(Crew $crew, Hunt $hunt, User $viewer, bool $isLocked): self
     {
         $members = [];
         foreach ($crew->getJoins() as $join) {
@@ -44,6 +46,7 @@ final readonly class CrewView
             members: $members,
             placesLeft: max(0, $hunt->getNbMaxParticipants() - \count($members)),
             isFounder: $crew->getFounder() === $viewer,
+            isLocked: $isLocked,
         );
     }
 }
