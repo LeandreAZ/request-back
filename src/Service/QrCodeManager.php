@@ -74,4 +74,9 @@ final readonly class QrCodeManager
 
         $this->filesystem->remove($this->publicDir.$path);
     }
+
+    public function removeAll(): void
+    {
+        $this->filesystem->remove($this->publicDir.self::PUBLIC_PREFIX.self::FOLDER);
+    }
 }
