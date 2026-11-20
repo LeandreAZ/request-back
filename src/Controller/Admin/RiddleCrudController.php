@@ -5,6 +5,8 @@ namespace App\Controller\Admin;
 use App\Entity\Riddle;
 use App\Enum\RiddleType;
 use App\Repository\RiddleRepository;
+use App\Service\QrCodeManager;
+use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
@@ -32,7 +34,26 @@ class RiddleCrudController extends AbstractCrudController
     public function __construct(
         private readonly RiddleRepository $riddleRepository,
         private readonly AdminUrlGenerator $adminUrlGenerator,
+        private readonly QrCodeManager $qrCodeManager,
     ) {
+    }
+
+    public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
+    {
+        $this->qrCodeManager->sync($entityInstance);
+        parent::persistEntity($entityManager, $entityInstance);
+    }
+
+    public function updateEntity(EntityManagerInterface $entityManager, $entityInstance): void
+    {
+        $this->qrCodeManager->sync($entityInstance);
+        parent::updateEntity($entityManager, $entityInstance);
+    }
+
+    public function deleteEntity(EntityManagerInterface $entityManager, $entityInstance): void
+    {
+        parent::deleteEntity($entityManager, $entityInstance);
+        $this->qrCodeManager->remove($entityInstance);
     }
 
     public function createNewFormBuilder(EntityDto $entityDto, KeyValueStore $formOptions, AdminContext $context): FormBuilderInterface
