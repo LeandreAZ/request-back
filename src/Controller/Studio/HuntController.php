@@ -7,6 +7,7 @@ use App\Form\Studio\HuntType;
 use App\Security\Voter\TeamMemberVoter;
 use App\Service\ActiveTeam;
 use App\Service\ImageUploader;
+use App\Service\QrCodeManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
@@ -27,6 +28,7 @@ final class HuntController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly ImageUploader $imageUploader,
         private readonly UserPasswordHasherInterface $passwordHasher,
+        private readonly QrCodeManager $qrCodeManager,
     ) {
     }
 
@@ -137,6 +139,7 @@ final class HuntController extends AbstractController
         $this->imageUploader->remove($hunt->getImage());
         foreach ($hunt->getRiddles() as $riddle) {
             $this->imageUploader->remove($riddle->getLocationImage());
+            $this->qrCodeManager->remove($riddle);
         }
         $this->entityManager->remove($hunt);
         $this->entityManager->flush();

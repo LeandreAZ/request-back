@@ -170,6 +170,7 @@ final class RiddleController extends AbstractController
         if ($this->isCsrfTokenValid('delete_riddle_'.$riddle->getId(), $request->request->getString('_token'))
             && !$this->refuseWhenLocked($hunt)) {
             $this->imageUploader->remove($riddle->getLocationImage());
+            $this->qrCodeManager->remove($riddle);
             $hunt->removeRiddle($riddle);
             $this->entityManager->remove($riddle);
             $this->entityManager->flush();
