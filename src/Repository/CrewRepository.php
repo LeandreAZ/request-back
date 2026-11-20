@@ -47,6 +47,39 @@ class CrewRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
+    /**
+     * équipes du joueur pour plusieurs chasses, en une seule requête, indexées par l'id de la chasse.
+     *
+     * @param list<Hunt> $hunts
+     *
+     * @return array<int, Crew>
+     */
+    public function findByMemberForHunts(User $member, array $hunts): array
+    {
+        if ([] === $hunts) {
+            return [];
+        }
+
+        /** @var list<array{0: Crew, huntId: int}> $rows */
+        $rows = $this->createQueryBuilder('c')
+            ->addSelect('IDENTITY(x.hunt) AS huntId')
+            ->innerJoin('c.competes', 'x')
+            ->innerJoin('c.joins', 'j')
+            ->andWhere('x.hunt IN (:hunts)')
+            ->andWhere('j.participant = :member')
+            ->setParameter('hunts', $hunts)
+            ->setParameter('member', $member)
+            ->getQuery()
+            ->getResult();
+
+        $crews = [];
+        foreach ($rows as $row) {
+            $crews[(int) $row['huntId']] = $row[0];
+        }
+
+        return $crews;
+    }
+
     public function isLabelTaken(string $label, Hunt $hunt, ?Crew $except = null): bool
     {
         $qb = $this->createQueryBuilder('c')
