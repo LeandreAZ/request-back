@@ -131,6 +131,11 @@ class Participate
 
     private ?\DateTimeImmutable $clockReference = null;
 
+    /**
+     * équipe du joueur pour cette chasse, non persistée : remplie par le provider qui liste les participations.
+     */
+    private ?Crew $crew = null;
+
     public function getParticipant(): ?User
     {
         return $this->participant;
@@ -238,6 +243,25 @@ class Participate
         $this->clockReference = $now;
 
         return $this;
+    }
+
+    public function setCrew(?Crew $crew): static
+    {
+        $this->crew = $crew;
+
+        return $this;
+    }
+
+    #[Groups(['my-participation:read'])]
+    public function getCrewLabel(): ?string
+    {
+        return $this->crew?->getLabel();
+    }
+
+    #[Groups(['my-participation:read'])]
+    public function getCrewId(): ?int
+    {
+        return $this->crew?->getId();
     }
 
     #[Groups(['participate:read'])]
