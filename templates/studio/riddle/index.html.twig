@@ -38,6 +38,9 @@
                     </div>
                     <div class="studio-item-actions">
                         <a href="{{ path('studio_riddle_edit', {id: riddle.id}) }}" class="studio-btn studio-btn-primary">Modifier</a>
+                        {% if riddle.qrCode %}
+                            <a href="{{ riddle.qrCode }}" download="qr-code-enigme-{{ riddle.id }}.svg" class="studio-btn">Télécharger le QR code</a>
+                        {% endif %}
                         <form method="post" action="{{ path('studio_riddle_delete', {id: riddle.id}) }}" data-confirm="Supprimer l'énigme « {{ riddle.title }} » ?">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete_riddle_' ~ riddle.id) }}">
                             <button class="studio-btn studio-btn-danger"{% if locked %} disabled{% endif %}>Supprimer</button>

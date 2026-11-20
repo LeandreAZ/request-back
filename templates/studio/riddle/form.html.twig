@@ -48,6 +48,9 @@
                     <img alt="Aperçu du QR code contenant le code attendu" hidden>
                     <p class="studio-help" data-qr-preview-empty>Saisis le code attendu pour voir le QR code.</p>
                     <p class="studio-help">Aperçu seulement : le QR code est enregistré quand tu enregistres l'énigme.</p>
+                    {% if riddle.qrCode %}
+                        <a href="{{ riddle.qrCode }}" download="qr-code-enigme-{{ riddle.id }}.svg" class="studio-btn">Télécharger le QR code enregistré</a>
+                    {% endif %}
                 </div>
             {% endif %}
 
