@@ -42,6 +42,15 @@
                 {{ form_row(form.solution) }}
             {% endif %}
 
+            {% if riddle.type.value == 'qr_code' %}
+                <div class="studio-field studio-qr-preview" data-qr-preview data-source="#{{ form.solution.vars.id }}" data-url="{{ path('studio_riddle_qr_preview') }}">
+                    <span class="studio-field-label">Aperçu du QR code</span>
+                    <img alt="Aperçu du QR code contenant le code attendu" hidden>
+                    <p class="studio-help" data-qr-preview-empty>Saisis le code attendu pour voir le QR code.</p>
+                    <p class="studio-help">Aperçu seulement : le QR code est enregistré quand tu enregistres l'énigme.</p>
+                </div>
+            {% endif %}
+
             {% if form.latitude is defined %}
                 <div class="studio-field">
                     <span class="studio-field-label">Position sur la carte</span>

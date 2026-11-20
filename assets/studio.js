@@ -40,6 +40,30 @@ document.querySelectorAll('[data-choices]').forEach((fieldset) => {
     });
 });
 
+// QR code : aperçu mis à jour pendant la saisie du code attendu (généré par le serveur, rien n'est enregistré)
+document.querySelectorAll('[data-qr-preview]').forEach((preview) => {
+    const input = document.querySelector(preview.dataset.source);
+    const image = preview.querySelector('img');
+    const empty = preview.querySelector('[data-qr-preview-empty]');
+    let timer = null;
+
+    const refresh = () => {
+        const text = input.value.trim();
+        image.hidden = text === '';
+        empty.hidden = text !== '';
+        if (text !== '') {
+            image.src = `${preview.dataset.url}?text=${encodeURIComponent(text)}`;
+        }
+    };
+
+    // attend une courte pause dans la frappe pour ne pas générer un QR code à chaque touche
+    input.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(refresh, 300);
+    });
+    refresh();
+});
+
 // GPS : un clic sur la carte place le point de validation et remplit les coordonnées
 const mapElement = document.querySelector('[data-map]');
 if (mapElement) {
