@@ -22,7 +22,6 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 /**
  * @implements ProcessorInterface<CreateCrewInput, CrewView>
@@ -35,7 +34,6 @@ final readonly class CreateCrewProcessor implements ProcessorInterface
         private HuntRepository $huntRepository,
         private CrewRepository $crewRepository,
         private ParticipateRepository $participateRepository,
-        private UserPasswordHasherInterface $passwordHasher,
         private ClockInterface $clock,
         private BelongRepository $belongRepository,
     ) {
@@ -70,8 +68,8 @@ final readonly class CreateCrewProcessor implements ProcessorInterface
 
         $crew = new Crew()
             ->setLabel(trim((string) $data->label))
+            ->setPassword((string) $data->password)
             ->setFounder($player);
-        $crew->setPassword($this->passwordHasher->hashPassword($crew, (string) $data->password));
 
         $join = new Join()->setParticipant($player);
         $crew->addJoin($join);

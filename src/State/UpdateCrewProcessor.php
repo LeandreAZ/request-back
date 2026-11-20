@@ -13,7 +13,6 @@ use App\Repository\ParticipateRepository;
 use App\Service\FounderCrew;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 /**
  * @implements ProcessorInterface<UpdateCrewInput, CrewView>
@@ -23,7 +22,6 @@ final readonly class UpdateCrewProcessor implements ProcessorInterface
     public function __construct(
         private EntityManagerInterface $entityManager,
         private FounderCrew $founderCrew,
-        private UserPasswordHasherInterface $passwordHasher,
         private CrewRepository $crewRepository,
         private ParticipateRepository $participateRepository,
     ) {
@@ -41,7 +39,7 @@ final readonly class UpdateCrewProcessor implements ProcessorInterface
         }
 
         if (null !== $data->password) {
-            $crew->setPassword($this->passwordHasher->hashPassword($crew, $data->password));
+            $crew->setPassword($data->password);
         }
 
         $this->entityManager->flush();
