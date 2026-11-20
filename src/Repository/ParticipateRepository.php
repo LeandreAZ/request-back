@@ -7,6 +7,7 @@ use App\Entity\Crew;
 use App\Entity\Hunt;
 use App\Entity\Join;
 use App\Entity\Participate;
+use App\Entity\User;
 use App\Enum\ParticipationStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -36,6 +37,22 @@ class ParticipateRepository extends ServiceEntityRepository
             ->orderBy('p.score', 'ASC')
             ->addOrderBy('p.currentMalus', 'ASC')
             ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * participations du joueur avec leur chasse chargée dans la même requête.
+     *
+     * @return list<Participate>
+     */
+    public function findByParticipantWithHunt(User $participant): array
+    {
+        return $this->createQueryBuilder('p')
+            ->addSelect('h')
+            ->innerJoin('p.hunt', 'h')
+            ->andWhere('p.participant = :participant')
+            ->setParameter('participant', $participant)
             ->getQuery()
             ->getResult();
     }
