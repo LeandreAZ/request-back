@@ -24,6 +24,7 @@ class CrewTest extends WebTestCase
     private const string CODE = 'CrewQuest2026!';
 
     private KernelBrowser $client;
+    private string $crewUri;
 
     protected function setUp(): void
     {
@@ -34,6 +35,8 @@ class CrewTest extends WebTestCase
         UserTeamHuntStory::load();
         RiddleGameStory::load();
         GameProgressStory::load();
+
+        $this->crewUri = '/api/hunts/'.UserTeamHuntStory::get('huntCentreVille')->getId().'/crew';
     }
 
     public function testCreateACrew(): void
@@ -71,6 +74,28 @@ class CrewTest extends WebTestCase
         $this->join('hugo', $crewId, self::CODE);
 
         $this->assertResponseStatusCodeSame(409);
+    }
+
+    public function testLeave(): void
+    {
+        $this->join('hugo', $this->createCrew()['id'], self::CODE);
+
+        $this->call('hugo', 'DELETE', $this->crewUri);
+        $this->assertResponseStatusCodeSame(204);
+
+        $this->call('hugo', 'GET', $this->crewUri);
+        $this->assertResponseStatusCodeSame(404);
+    }
+
+    public function testRemoveAMember(): void
+    {
+        $this->join('hugo', $this->createCrew()['id'], self::CODE);
+
+        $this->call('claire', 'DELETE', $this->crewUri.'/members/'.$this->user('hugo')->getId());
+        $this->assertResponseStatusCodeSame(204);
+
+        $this->call('hugo', 'GET', $this->crewUri);
+        $this->assertResponseStatusCodeSame(404);
     }
 
     /**
