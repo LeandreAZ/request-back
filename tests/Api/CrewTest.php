@@ -87,6 +87,18 @@ class CrewTest extends WebTestCase
         $this->assertResponseStatusCodeSame(404);
     }
 
+    public function testUpdateLabelAndCode(): void
+    {
+        $crewId = $this->createCrew()['id'];
+
+        $crew = $this->call('claire', 'PATCH', $this->crewUri, ['label' => 'Les Grands Navigateurs', 'password' => 'NouveauCode2026']);
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertSame('Les Grands Navigateurs', $crew['label']);
+
+        $this->join('hugo', $crewId, 'NouveauCode2026');
+        $this->assertResponseStatusCodeSame(200);
+    }
+
     public function testRemoveAMember(): void
     {
         $this->join('hugo', $this->createCrew()['id'], self::CODE);
@@ -96,6 +108,16 @@ class CrewTest extends WebTestCase
 
         $this->call('hugo', 'GET', $this->crewUri);
         $this->assertResponseStatusCodeSame(404);
+    }
+
+    public function testTransferFounder(): void
+    {
+        $this->join('hugo', $this->createCrew()['id'], self::CODE);
+
+        $crew = $this->call('claire', 'POST', $this->crewUri.'/founder', ['userId' => $this->user('hugo')->getId()]);
+
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertSame($this->user('hugo')->getId(), $crew['founder']['id']);
     }
 
     /**
