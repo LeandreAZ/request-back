@@ -41,7 +41,7 @@ final readonly class HuntCrewsProvider implements ProviderInterface
         $crews = [];
         foreach ($this->crewRepository->findByHunt($hunt) as $crew) {
             $isLocked = \in_array($crew->getId(), $startedCrewIds, true);
-            $crews[] = CrewView::fromCrew($crew, $hunt, $viewer, $isLocked);
+            $crews[] = CrewView::fromCrew($crew, $hunt, $viewer, $isLocked, false);
         }
 
         return $crews;
