@@ -9,6 +9,7 @@ use App\Factory\UserFactory;
 use App\Story\GameProgressStory;
 use App\Story\RiddleGameStory;
 use App\Story\UserTeamHuntStory;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
@@ -118,6 +119,41 @@ class CrewTest extends WebTestCase
 
         $this->assertResponseStatusCodeSame(200);
         $this->assertSame($this->user('hugo')->getId(), $crew['founder']['id']);
+    }
+
+    // les explorateurs ont fini la chasse, leur équipe est verrouillée
+    /**
+     * @return iterable<string, array{string, string, string, bool}>
+     */
+    public static function lockedChanges(): iterable
+    {
+        yield 'update' => ['lucas', 'PATCH', '', false];
+        yield 'remove a member' => ['lucas', 'DELETE', '/members/{emma}', false];
+        yield 'transfer founder' => ['lucas', 'POST', '/founder', true];
+        yield 'leave' => ['emma', 'DELETE', '', false];
+    }
+
+    #[DataProvider('lockedChanges')]
+    public function testLockedCrewRefusesEachChange(string $player, string $method, string $path, bool $sendEmma): void
+    {
+        $emmaId = $this->user('emma')->getId();
+        $body = match (true) {
+            $sendEmma => ['userId' => $emmaId],
+            'PATCH' === $method => ['label' => 'Les Aventuriers'],
+            default => null,
+        };
+
+        $this->call($player, $method, $this->crewUri.str_replace('{emma}', (string) $emmaId, $path), $body);
+
+        $this->assertResponseStatusCodeSame(409);
+    }
+
+    public function testCrewLeaderboard(): void
+    {
+        $this->client->request('GET', '/api/hunts/'.UserTeamHuntStory::get('huntCentreVille')->getId().'/crews/leaderboard', server: ['HTTP_ACCEPT' => 'application/ld+json']);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(['Les Explorateurs', 'Les Curieux'], array_column($this->decode()['member'], 'label'));
     }
 
     /**
