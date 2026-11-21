@@ -3,6 +3,8 @@
 namespace App\Tests\Api;
 
 use App\Entity\User;
+use App\Factory\CrewFactory;
+use App\Factory\JoinFactory;
 use App\Factory\UserFactory;
 use App\Story\GameProgressStory;
 use App\Story\RiddleGameStory;
@@ -56,6 +58,19 @@ class CrewTest extends WebTestCase
         $this->join('hugo', $this->createCrew()['id'], 'MauvaisCode');
 
         $this->assertResponseStatusCodeSame(403);
+    }
+
+    public function testJoinWhenFull(): void
+    {
+        $crewId = $this->createCrew()['id'];
+        // claire + 3 joueurs, l'équipe est pleine (4 max)
+        foreach (UserFactory::createMany(3) as $player) {
+            JoinFactory::createOne(['participant' => $player, 'crew' => CrewFactory::repository()->find($crewId)]);
+        }
+
+        $this->join('hugo', $crewId, self::CODE);
+
+        $this->assertResponseStatusCodeSame(409);
     }
 
     /**
