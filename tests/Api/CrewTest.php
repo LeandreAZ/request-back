@@ -43,12 +43,35 @@ class CrewTest extends WebTestCase
         $this->assertTrue($crew['isFounder']);
     }
 
+    public function testJoinWithTheRightCode(): void
+    {
+        $crew = $this->join('hugo', $this->createCrew()['id'], self::CODE);
+
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertCount(2, $crew['members']);
+    }
+
+    public function testJoinWithAWrongCode(): void
+    {
+        $this->join('hugo', $this->createCrew()['id'], 'MauvaisCode');
+
+        $this->assertResponseStatusCodeSame(403);
+    }
+
     /**
      * @return array<string, mixed>
      */
     private function createCrew(): array
     {
         return $this->call('claire', 'POST', '/api/hunts/'.UserTeamHuntStory::get('huntCentreVille')->getId().'/crews', ['label' => 'Les Navigateurs', 'password' => self::CODE]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function join(string $player, int $crewId, string $code): array
+    {
+        return $this->call($player, 'POST', '/api/hunts/'.UserTeamHuntStory::get('huntCentreVille')->getId().'/crews/'.$crewId.'/members', ['password' => $code]);
     }
 
     private function user(string $name): User
