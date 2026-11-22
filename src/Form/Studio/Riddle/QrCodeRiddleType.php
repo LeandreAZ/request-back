@@ -15,7 +15,7 @@ class QrCodeRiddleType extends RiddleType
     {
         $builder->add('solution', TextType::class, [
             'label' => 'Code attendu dans le QR',
-            'help' => 'Génère un QR code contenant exactement ce texte (avec n\'importe quel générateur de QR code), imprime-le et place-le sur le lieu de l\'énigme.',
+            'help' => 'Le QR code est généré automatiquement à partir de ce texte. Enregistre l\'énigme puis télécharge le QR code pour l\'imprimer et le placer sur le lieu de l\'énigme.',
             'attr' => ['placeholder' => 'RQ-M-2026-03', 'maxlength' => 255],
             'constraints' => [new NotBlank(message: 'Le code attendu est obligatoire.')],
         ]);

@@ -64,6 +64,9 @@ class Riddle
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $solution = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $qrCode = null;
+
     #[ORM\Column]
     #[Groups(['riddle:read'])]
     #[Assert\NotNull(message: 'L\'ordre est obligatoire.')]
@@ -173,6 +176,18 @@ class Riddle
     public function setSolution(?string $solution): static
     {
         $this->solution = $solution;
+
+        return $this;
+    }
+
+    public function getQrCode(): ?string
+    {
+        return $this->qrCode;
+    }
+
+    public function setQrCode(?string $qrCode): static
+    {
+        $this->qrCode = $qrCode;
 
         return $this;
     }

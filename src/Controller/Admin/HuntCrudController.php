@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Hunt;
 use App\Form\DurationType;
+use App\Service\QrCodeManager;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
@@ -42,6 +43,7 @@ class HuntCrudController extends AbstractCrudController
     public function __construct(
         private readonly AdminUrlGenerator $adminUrlGenerator,
         private readonly UserPasswordHasherInterface $passwordHasher,
+        private readonly QrCodeManager $qrCodeManager,
     ) {
     }
 
@@ -144,6 +146,15 @@ class HuntCrudController extends AbstractCrudController
     {
         $this->applyAccessCode($entityInstance);
         parent::updateEntity($entityManager, $entityInstance);
+    }
+
+    public function deleteEntity(EntityManagerInterface $entityManager, $entityInstance): void
+    {
+        $riddles = $entityInstance->getRiddles()->toArray();
+        parent::deleteEntity($entityManager, $entityInstance);
+        foreach ($riddles as $riddle) {
+            $this->qrCodeManager->remove($riddle);
+        }
     }
 
     private function captureAccessCode(FormBuilderInterface $builder): FormBuilderInterface

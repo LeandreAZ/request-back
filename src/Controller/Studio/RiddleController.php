@@ -14,6 +14,7 @@ use App\Repository\RiddleRepository;
 use App\Security\Voter\TeamMemberVoter;
 use App\Service\ActiveTeam;
 use App\Service\ImageUploader;
+use App\Service\QrCodeManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
@@ -28,7 +29,6 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/studio', name: 'studio_riddle_')]
 final class RiddleController extends AbstractController
 {
-    /** catégories proposées, avec leur formulaire dédié */
     public const CATEGORIES = [
         'text' => ['type' => RiddleType::TEXT, 'form' => TextRiddleType::class, 'label' => 'Texte', 'description' => 'Réponse libre saisie par le participant, comparée à la solution enregistrée.'],
         'multiple_choice' => ['type' => RiddleType::MULTIPLE_CHOICE, 'form' => MultipleChoiceRiddleType::class, 'label' => 'QCM', 'description' => 'Le participant choisit une réponse parmi plusieurs propositions.'],
@@ -40,6 +40,7 @@ final class RiddleController extends AbstractController
         private readonly ActiveTeam $activeTeam,
         private readonly EntityManagerInterface $entityManager,
         private readonly ImageUploader $imageUploader,
+        private readonly QrCodeManager $qrCodeManager,
     ) {
     }
 
@@ -169,6 +170,7 @@ final class RiddleController extends AbstractController
         if ($this->isCsrfTokenValid('delete_riddle_'.$riddle->getId(), $request->request->getString('_token'))
             && !$this->refuseWhenLocked($hunt)) {
             $this->imageUploader->remove($riddle->getLocationImage());
+            $this->qrCodeManager->remove($riddle);
             $hunt->removeRiddle($riddle);
             $this->entityManager->remove($riddle);
             $this->entityManager->flush();
@@ -176,6 +178,27 @@ final class RiddleController extends AbstractController
         }
 
         return $this->redirectToRoute('studio_riddle_index', ['id' => $hunt->getId()]);
+    }
+
+    /**
+     * aperçu du QR code pendant la saisie de la solution : généré à la volée, rien n'est enregistré.
+     */
+    #[Route('/riddles/qr-preview', name: 'qr_preview', methods: ['GET'])]
+    public function qrPreview(Request $request): Response
+    {
+        $text = trim($request->query->getString('text'));
+        if ('' === $text) {
+            return new Response(status: Response::HTTP_NO_CONTENT);
+        }
+        // même limite que la colonne solution
+        if (mb_strlen($text) > 255) {
+            return new Response(status: Response::HTTP_BAD_REQUEST);
+        }
+
+        return new Response($this->qrCodeManager->render($text), headers: [
+            'Content-Type' => 'image/svg+xml',
+            'Cache-Control' => 'no-store',
+        ]);
     }
 
     /**
@@ -210,6 +233,8 @@ final class RiddleController extends AbstractController
         if ('' === trim((string) $riddle->getLocationText())) {
             $riddle->setLocationText(null);
         }
+
+        $this->qrCodeManager->sync($riddle);
 
         foreach ($riddle->getChoices() as $choice) {
             $this->entityManager->persist($choice);
