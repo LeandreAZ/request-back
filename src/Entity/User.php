@@ -9,6 +9,7 @@ use ApiPlatform\Metadata\Post;
 use App\Repository\UserRepository;
 use App\State\MeProvider;
 use App\State\UserPasswordHasherProcessor;
+use App\Validator\StrongPassword;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -65,7 +66,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[Groups(['user:write'])]
     #[Assert\NotBlank(groups: ['user:create'])]
-    #[Assert\Length(min: 8)]
+    #[StrongPassword]
     private ?string $plainPassword = null;
 
     /**
