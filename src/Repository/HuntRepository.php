@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Hunt;
 use App\Entity\Team;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -66,6 +67,29 @@ class HuntRepository extends ServiceEntityRepository
             'riddles' => (int) $row['riddles'],
             'players' => (int) $row['players'],
             'locked' => (bool) $row['locked'],
+        ], $rows);
+    }
+
+    /**
+     * @return list<array{hunt: Hunt, riddles: int}>
+     */
+    public function findDesignedBy(User $user): array
+    {
+        $rows = $this->getEntityManager()
+            ->createQuery(
+                'SELECT h, t,
+                    (SELECT COUNT(r.id) FROM App\Entity\Riddle r WHERE r.hunt = h) AS riddles
+                 FROM App\Entity\Hunt h
+                 JOIN h.team t
+                 JOIN t.belongs b WITH b.participant = :user
+                 ORDER BY t.label ASC, h.dateStart DESC, h.id ASC'
+            )
+            ->setParameter('user', $user)
+            ->getResult();
+
+        return array_map(fn (array $row) => [
+            'hunt' => $row[0],
+            'riddles' => (int) $row['riddles'],
         ], $rows);
     }
 }
