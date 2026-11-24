@@ -1,4 +1,4 @@
-# image du back : php 8.4 + apache, le code est copié dedans (pas de volume)
+# image du back : php 8.4 + apache où le code est copié dedans (pas de volume)
 FROM php:8.4-apache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -21,5 +21,18 @@ RUN a2enmod rewrite
 RUN { echo "memory_limit = 512M"; echo "max_execution_time = 120"; } > "$PHP_INI_DIR/conf.d/app.ini"
 
 WORKDIR /var/www/html
+
+# d'abord les dépendances, comme ca docker garde le cache tant que composer.lock bouge pas
+COPY composer.json composer.lock symfony.lock ./
+RUN composer install --prefer-dist --no-interaction --no-scripts --no-autoloader
+
+COPY . .
+
+# avec les dev : les fixtures et foundry sont que en dev
+# les scripts font le cache:clear, assets:install et importmap:install
+RUN composer dump-autoload --optimize \
+    && composer run-script auto-scripts \
+    && mkdir -p var public/uploads config/jwt \
+    && chown -R www-data:www-data var public/uploads config/jwt
 
 EXPOSE 80
