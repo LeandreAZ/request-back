@@ -19,10 +19,11 @@
         </div>
     {% else %}
         <div class="studio-grid">
-            {% for hunt in hunts %}
-                {% set riddles = hunt.riddles|length %}
-                {% set players = hunt.participations|length %}
-                {% set locked = hunt.participations is not empty or hunt.competes is not empty %}
+            {% for row in hunts %}
+                {% set hunt = row.hunt %}
+                {% set riddles = row.riddles %}
+                {% set players = row.players %}
+                {% set locked = row.locked %}
                 <article class="studio-item">
                     <div class="studio-item-head">
                         <h2 class="studio-item-title">{{ hunt.label }}</h2>
