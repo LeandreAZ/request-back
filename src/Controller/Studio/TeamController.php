@@ -6,6 +6,7 @@ use App\Entity\Belong;
 use App\Entity\Team;
 use App\Entity\User;
 use App\Form\Studio\TeamType;
+use App\Repository\TeamRepository;
 use App\Security\Voter\TeamMemberVoter;
 use App\Service\ActiveTeam;
 use Doctrine\ORM\EntityManagerInterface;
@@ -27,10 +28,13 @@ final class TeamController extends AbstractController
     }
 
     #[Route('', name: 'index', methods: ['GET'])]
-    public function index(): Response
+    public function index(TeamRepository $teamRepository): Response
     {
+        /** @var User $user */
+        $user = $this->getUser();
+
         return $this->render('studio/team/index.html.twig', [
-            'teams' => $this->activeTeam->teams(),
+            'teams' => $teamRepository->findByMemberWithMembers($user),
             'active' => $this->activeTeam->get(),
         ]);
     }
