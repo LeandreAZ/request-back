@@ -713,6 +713,89 @@ body.studio {
     font-size: 1.25rem;
 }
 
+/* Mon profil : mise en page de la page profil du front, avec les composants du studio */
+
+.profile {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.profile-columns {
+    display: grid;
+    gap: 1.6rem;
+}
+
+.profile-identity {
+    display: flex;
+    gap: 1.4rem;
+    align-items: center;
+}
+
+.profile-avatar {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    overflow: hidden;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    color: var(--studio-bg);
+    background: linear-gradient(135deg, var(--studio-gold), var(--studio-burgundy-light));
+}
+
+.profile-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-password {
+    display: flex;
+    gap: .5rem;
+}
+
+.profile-password input {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-hunts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.profile-hunt {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: .85rem 0;
+    border-bottom: 1px solid var(--studio-border);
+}
+
+.profile-hunt:last-child {
+    border-bottom: 0;
+}
+
+.profile-hunt-title {
+    margin: 0 0 .2rem;
+    font-weight: 800;
+}
+
+@media (min-width: 992px) {
+    .profile-columns {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
 /* FAQ */
 
 .studio-faq {
