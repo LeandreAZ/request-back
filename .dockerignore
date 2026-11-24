@@ -1,0 +1,15 @@
+.git
+.idea
+vendor
+var
+public/bundles
+public/assets
+public/uploads
+assets/vendor
+config/jwt/*.pem
+.env.local
+.env.*.local
+.php-cs-fixer.cache
+.phpunit.cache
+phpunit.xml
+tests/_output
