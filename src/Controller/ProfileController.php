@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Repository\HuntRepository;
 use App\Validator\StrongPassword;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,9 +18,14 @@ final class ProfileController extends AbstractController
 {
     #[Route('/profile', name: 'app_profile', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
-    public function index(): Response
+    public function index(HuntRepository $huntRepository): Response
     {
-        return $this->render('profile/profile.html.twig');
+        /** @var User $user */
+        $user = $this->getUser();
+
+        return $this->render('profile/profile.html.twig', [
+            'designed_hunts' => $huntRepository->findDesignedBy($user),
+        ]);
     }
 
     #[Route('/profile', name: 'app_profile_update', methods: ['POST'])]
