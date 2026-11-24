@@ -29,8 +29,8 @@ class RegistrationController extends AbstractController
             // encode the plain password
             $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
 
-            // an account created on the back is a designer: ROLE_USER comes at his first login on the front
-            $user->setRoles(['ROLE_DESIGNER']);
+            // every account is a player, and an account created on the back is a designer too
+            $user->setRoles(['ROLE_USER', 'ROLE_DESIGNER']);
 
             $entityManager->persist($user);
             $entityManager->flush();
