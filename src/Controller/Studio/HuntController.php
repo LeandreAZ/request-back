@@ -4,6 +4,7 @@ namespace App\Controller\Studio;
 
 use App\Entity\Hunt;
 use App\Form\Studio\HuntType;
+use App\Repository\HuntRepository;
 use App\Security\Voter\TeamMemberVoter;
 use App\Service\ActiveTeam;
 use App\Service\ImageUploader;
@@ -33,19 +34,16 @@ final class HuntController extends AbstractController
     }
 
     #[Route('', name: 'index', methods: ['GET'])]
-    public function index(): Response
+    public function index(HuntRepository $huntRepository): Response
     {
         $team = $this->activeTeam->get();
         if (null === $team) {
             return $this->redirectToRoute('studio_home');
         }
 
-        $hunts = $team->getHunts()->toArray();
-        usort($hunts, fn (Hunt $a, Hunt $b) => $b->getDateStart() <=> $a->getDateStart());
-
         return $this->render('studio/hunt/index.html.twig', [
             'team' => $team,
-            'hunts' => $hunts,
+            'hunts' => $huntRepository->findByTeamWithCounts($team),
         ]);
     }
 
