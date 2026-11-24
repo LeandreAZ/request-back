@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Hunt;
+use App\Entity\Team;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -38,5 +39,33 @@ class HuntRepository extends ServiceEntityRepository
             ->setParameter('now', $now)
             ->getQuery()
             ->getOneOrNullResult();
+    }
+
+    /**
+     * @return list<array{hunt: Hunt, riddles: int, players: int, locked: bool}>
+     */
+    public function findByTeamWithCounts(Team $team): array
+    {
+        $rows = $this->getEntityManager()
+            ->createQuery(
+                'SELECT h,
+                    (SELECT COUNT(r.id) FROM App\Entity\Riddle r WHERE r.hunt = h) AS riddles,
+                    (SELECT COUNT(p.participant) FROM App\Entity\Participate p WHERE p.hunt = h) AS players,
+                    CASE WHEN EXISTS (SELECT p2 FROM App\Entity\Participate p2 WHERE p2.hunt = h)
+                           OR EXISTS (SELECT c FROM App\Entity\Compete c WHERE c.hunt = h)
+                         THEN true ELSE false END AS locked
+                 FROM App\Entity\Hunt h
+                 WHERE h.team = :team
+                 ORDER BY h.dateStart DESC, h.id ASC'
+            )
+            ->setParameter('team', $team)
+            ->getResult();
+
+        return array_map(fn (array $row) => [
+            'hunt' => $row[0],
+            'riddles' => (int) $row['riddles'],
+            'players' => (int) $row['players'],
+            'locked' => (bool) $row['locked'],
+        ], $rows);
     }
 }
