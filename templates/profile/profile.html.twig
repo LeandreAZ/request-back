@@ -22,13 +22,6 @@
 
     {% set months = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] %}
 
-    {% set has_designed_hunts = false %}
-    {% for belong in user.belongs %}
-        {% if belong.team.hunts is not empty %}
-            {% set has_designed_hunts = true %}
-        {% endif %}
-    {% endfor %}
-
     {% for message in app.flashes('profile_success') %}
         <div class="studio-flash studio-flash-success" role="status">{{ message }}</div>
     {% endfor %}
@@ -91,25 +84,24 @@
             <section class="studio-card" aria-labelledby="profile-hunts-title">
                 <h2 id="profile-hunts-title" class="mb-3">Mes chasses</h2>
 
-                {% if not has_designed_hunts %}
+                {% if designed_hunts is empty %}
                     <p class="studio-muted mb-0">Tu n'as encore conçu aucune chasse.</p>
                 {% else %}
                     <ul class="profile-hunts">
-                        {% for belong in user.belongs %}
-                            {% for hunt in belong.team.hunts %}
-                                {% set riddles = hunt.riddles|length %}
+                        {% for row in designed_hunts %}
+                            {% set hunt = row.hunt %}
+                            {% set riddles = row.riddles %}
 
-                                <li class="profile-hunt">
-                                    <div>
-                                        <p class="profile-hunt-title">{{ hunt.label }}</p>
-                                        <p class="studio-muted small mb-0">
-                                            {{ hunt.team.label }} · {{ riddles }} {{ riddles > 1 ? 'énigmes' : 'énigme' }}
-                                        </p>
-                                    </div>
+                            <li class="profile-hunt">
+                                <div>
+                                    <p class="profile-hunt-title">{{ hunt.label }}</p>
+                                    <p class="studio-muted small mb-0">
+                                        {{ hunt.team.label }} · {{ riddles }} {{ riddles > 1 ? 'énigmes' : 'énigme' }}
+                                    </p>
+                                </div>
 
-                                    <span class="studio-status {{ hunt.available ? 'is-published' : 'is-draft' }}">{{ hunt.available ? 'Publiée' : 'Non publiée' }}</span>
-                                </li>
-                            {% endfor %}
+                                <span class="studio-status {{ hunt.available ? 'is-published' : 'is-draft' }}">{{ hunt.available ? 'Publiée' : 'Non publiée' }}</span>
+                            </li>
                         {% endfor %}
                     </ul>
                 {% endif %}
