@@ -16,6 +16,16 @@ services:
       # pour garder les clés jwt d'un démarrage a l'autre
       - jwt_keys:/var/www/html/config/jwt
 
+  # front : le repo front doit etre cloné a coté de celui ci
+  # son apache relaie /api et /uploads vers app, donc pas d'adresse a donner
+  front:
+    build:
+      context: ${FRONT_PATH:-../sae5-01-front}
+    depends_on:
+      - app
+    ports:
+      - "8080:80"
+
   ###> doctrine/doctrine-bundle ###
   database:
     image: postgres:${POSTGRES_VERSION:-16}-alpine
