@@ -207,6 +207,34 @@ The response contains a `token`. Send it in the `Authorization: Bearer <token>` 
 composer start
 ```
 
+## Run with Docker
+
+Docker can also run the whole project, back and front, with nothing else installed than Docker and Git. The code is copied into the images: this is meant to launch the finished app, not to develop on it.
+
+Clone both repositories in the same folder:
+
+```bash
+git clone https://example.invalid
+git clone https://example.invalid
+cd sae5-01-back
+docker compose up --build
+```
+
+The first build takes a few minutes. Then:
+
+| Service | Address                |
+| ------- | ---------------------- |
+| Front   | http://localhost:8080  |
+| API     | http://localhost:8000  |
+| Studio  | http://localhost:8000  |
+| Adminer | http://localhost:7080  |
+
+* The database is reset with the test data at every start: everything created in the app is lost when the stack restarts.
+* The JWT keys are created at the first start and kept in a Docker volume.
+* It works the same on a server: replace `localhost` with the address of the server. The front forwards its API calls to the back itself, so nothing has to be configured.
+* A change in the code is only visible after a new `docker compose up --build`.
+* If the front repository is cloned somewhere else, set its path in `FRONT_PATH` before starting, for example `FRONT_PATH=../my-front docker compose up --build`.
+
 ## Composer Scripts
 
 | Command | Role |
