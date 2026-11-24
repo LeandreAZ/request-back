@@ -10,7 +10,7 @@ use Zenstruck\Foundry\Test\Factories;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
 /**
- * Au premier login de l'autre côté, le compte reçoit l'autre rôle (une seule fois).
+ * Le rôle concepteur est donné à la connexion au back (pas à celle de l'API du front), une seule fois.
  */
 class FirstLoginRoleTest extends WebTestCase
 {
@@ -26,16 +26,6 @@ class FirstLoginRoleTest extends WebTestCase
         $this->client = static::createClient();
     }
 
-    public function testApiLoginGivesRoleUserToADesigner(): void
-    {
-        UserFactory::createOne(['email' => self::EMAIL, 'roles' => ['ROLE_DESIGNER']]);
-
-        $this->loginFromApi();
-
-        $this->assertResponseIsSuccessful();
-        $this->assertSame(['ROLE_DESIGNER', 'ROLE_USER'], $this->storedRoles());
-    }
-
     public function testWebLoginGivesRoleDesignerToAPlayer(): void
     {
         UserFactory::createOne(['email' => self::EMAIL, 'roles' => ['ROLE_USER']]);
@@ -46,14 +36,25 @@ class FirstLoginRoleTest extends WebTestCase
         $this->assertSame(['ROLE_USER', 'ROLE_DESIGNER'], $this->storedRoles());
     }
 
-    public function testASecondLoginChangesNothing(): void
+    public function testApiLoginDoesNotGiveRoleDesigner(): void
     {
-        UserFactory::createOne(['email' => self::EMAIL, 'roles' => ['ROLE_DESIGNER']]);
+        UserFactory::createOne(['email' => self::EMAIL, 'roles' => ['ROLE_USER']]);
 
         $this->loginFromApi();
-        $this->loginFromApi();
 
-        $this->assertSame(['ROLE_DESIGNER', 'ROLE_USER'], $this->storedRoles());
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(['ROLE_USER'], $this->storedRoles());
+    }
+
+    public function testASecondWebLoginChangesNothing(): void
+    {
+        UserFactory::createOne(['email' => self::EMAIL, 'roles' => ['ROLE_USER']]);
+
+        $this->loginFromTheBack();
+        $this->client->restart();
+        $this->loginFromTheBack();
+
+        $this->assertSame(['ROLE_USER', 'ROLE_DESIGNER'], $this->storedRoles());
     }
 
     private function loginFromApi(): void
