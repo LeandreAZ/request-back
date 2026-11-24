@@ -1,9 +1,11 @@
 {#
     Mise en page de l'espace concepteur (Studio).
     Les pages remplissent : title, studio_tab (onglet actif), breadcrumb, heading, lead et content.
+    Une page ouverte aux visiteurs (la FAQ) vide breadcrumb_root : le menu du concepteur ne s'affiche qu'aux concepteurs.
 #}
 {% set tab = block('studio_tab') is defined ? block('studio_tab')|trim : '' %}
 {% set active_team = studio_active_team() %}
+{% set is_designer = is_granted('ROLE_DESIGNER') %}
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -34,14 +36,18 @@
                 <div class="collapse navbar-collapse" id="studio-nav">
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-4">
                         <li class="nav-item"><a class="nav-link studio-nav-link" href="{{ path('app_home') }}">Page d'accueil</a></li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle studio-nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Concepteur</a>
-                            <ul class="dropdown-menu dropdown-menu-end studio-dropdown">
-                                {% for item in studio_tabs() %}
-                                    <li><a class="dropdown-item" href="{{ path(item.route) }}">{{ item.label }}</a></li>
-                                {% endfor %}
-                            </ul>
-                        </li>
+                        {% if is_designer %}
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle studio-nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Concepteur</a>
+                                <ul class="dropdown-menu dropdown-menu-end studio-dropdown">
+                                    {% for item in studio_tabs() %}
+                                        <li><a class="dropdown-item" href="{{ path(item.route) }}">{{ item.label }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            </li>
+                        {% endif %}
+                        <li class="nav-item"><a class="nav-link studio-nav-link" href="{{ path('app_faq') }}">FAQ</a></li>
+                        {% if app.user %}
                         <li class="nav-item dropdown">
                             <a class="nav-link studio-user" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mon compte">
                                 <span class="studio-avatar">{{ app.user.firstName|first|upper }}{{ app.user.lastName|first|upper }}</span>
@@ -53,6 +59,9 @@
                                 <li><a class="dropdown-item" href="{{ path('app_logout') }}">Se déconnecter</a></li>
                             </ul>
                         </li>
+                        {% else %}
+                            <li class="nav-item"><a class="nav-link studio-nav-link" href="{{ path('app_login') }}">Se connecter</a></li>
+                        {% endif %}
                     </ul>
                 </div>
             </nav>
@@ -62,7 +71,7 @@
             <div class="container studio-container">
                 <ol class="studio-breadcrumb">
                     <li><a href="{{ path('app_home') }}">Accueil</a></li>
-                    <li><a href="{{ path('studio_home') }}">Espace concepteur</a></li>
+                    {% block breadcrumb_root %}<li><a href="{{ path('studio_home') }}">Espace concepteur</a></li>{% endblock %}
                     {% block breadcrumb %}{% endblock %}
                 </ol>
 
@@ -70,13 +79,15 @@
                 <p class="studio-lead">{% block lead %}{% endblock %}</p>
 
                 <div class="studio-hero-bottom">
-                    <nav class="studio-tabs" aria-label="Espace concepteur">
-                        {% for item in studio_tabs() %}
-                            <a href="{{ path(item.route) }}" class="studio-tab{{ tab == item.key ? ' is-active' : '' }}"{% if tab == item.key %} aria-current="page"{% endif %}>
-                                {{ item.label }}
-                            </a>
-                        {% endfor %}
-                    </nav>
+                    {% if is_designer %}
+                        <nav class="studio-tabs" aria-label="Espace concepteur">
+                            {% for item in studio_tabs() %}
+                                <a href="{{ path(item.route) }}" class="studio-tab{{ tab == item.key ? ' is-active' : '' }}"{% if tab == item.key %} aria-current="page"{% endif %}>
+                                    {{ item.label }}
+                                </a>
+                            {% endfor %}
+                        </nav>
+                    {% endif %}
 
                     {% if active_team %}
                         <p class="studio-active-team">
@@ -106,8 +117,13 @@
             <div class="container studio-container">
                 <a class="studio-footer-logo" href="{{ path('app_home') }}">Re'Quest</a>
                 <a href="{{ path('app_home') }}">Accueil</a>
-                <a href="{{ path('studio_home') }}">Mes chasses</a>
-                <a href="{{ path('app_profile') }}">Mon profil</a>
+                {% if is_designer %}
+                    <a href="{{ path('studio_home') }}">Mes chasses</a>
+                {% endif %}
+                <a href="{{ path('app_faq') }}">FAQ</a>
+                {% if app.user %}
+                    <a href="{{ path('app_profile') }}">Mon profil</a>
+                {% endif %}
                 <span class="ms-auto">© {{ 'now'|date('Y') }}</span>
             </div>
         </footer>

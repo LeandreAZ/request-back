@@ -1,0 +1,29 @@
+{% extends 'studio/layout.html.twig' %}
+
+{% block title %}FAQ{% endblock %}
+
+{% block breadcrumb_root %}{% endblock %}
+
+{% block breadcrumb %}
+    <li>FAQ</li>
+{% endblock %}
+
+{% block heading %}Questions fréquentes{% endblock %}
+
+{% block lead %}Tout ce qu'il faut savoir pour concevoir une chasse. Clique sur une question pour afficher sa réponse.{% endblock %}
+
+{% block content %}
+    <div class="studio-faq">
+        {% for theme in themes %}
+            <section class="studio-faq-theme">
+                <h2 class="studio-faq-theme-title">{{ theme.title }}</h2>
+                {% for entry in theme.entries %}
+                    <details class="studio-faq-item">
+                        <summary class="studio-faq-question">{{ entry.question }}</summary>
+                        <p class="studio-faq-answer">{{ entry.answer }}</p>
+                    </details>
+                {% endfor %}
+            </section>
+        {% endfor %}
+    </div>
+{% endblock %}
