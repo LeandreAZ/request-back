@@ -3,10 +3,6 @@
 {% block title %}Quelle catégorie d'énigme ?{% endblock %}
 {% block studio_tab %}riddles{% endblock %}
 
-{% block breadcrumb %}
-    <li><a href="{{ path('studio_riddle_index', {id: hunt.id}) }}">Énigmes de « {{ hunt.label }} »</a></li>
-    <li>Création</li>
-{% endblock %}
 {% block heading %}Quelle catégorie d'énigme ?{% endblock %}
 {% block lead %}Chaque catégorie ouvre un formulaire dédié, avec ses propres champs. La catégorie ne pourra plus être changée ensuite.{% endblock %}
 

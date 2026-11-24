@@ -1,9 +1,10 @@
 {#
     Mise en page de l'espace concepteur (Studio).
-    Les pages remplissent : title, studio_tab (onglet actif), breadcrumb, heading, lead et content.
-    Une page ouverte aux visiteurs (la FAQ) vide breadcrumb_root : le menu du concepteur ne s'affiche qu'aux concepteurs.
+    Les pages remplissent : title, studio_tab (onglet actif), heading, lead (facultatif) et content.
+    Le menu du concepteur ne s'affiche qu'aux concepteurs.
 #}
 {% set tab = block('studio_tab') is defined ? block('studio_tab')|trim : '' %}
+{% set lead = block('lead') is defined ? block('lead')|trim : '' %}
 {% set active_team = studio_active_team() %}
 {% set is_designer = is_granted('ROLE_DESIGNER') %}
 <!DOCTYPE html>
@@ -69,14 +70,10 @@
 
         <section class="studio-hero">
             <div class="container studio-container">
-                <ol class="studio-breadcrumb">
-                    <li><a href="{{ path('app_home') }}">Accueil</a></li>
-                    {% block breadcrumb_root %}<li><a href="{{ path('studio_home') }}">Espace concepteur</a></li>{% endblock %}
-                    {% block breadcrumb %}{% endblock %}
-                </ol>
-
                 <h1 class="studio-title">{% block heading %}Espace concepteur{% endblock %}</h1>
-                <p class="studio-lead">{% block lead %}{% endblock %}</p>
+                {% if lead is not empty %}
+                    <p class="studio-lead">{{ lead|raw }}</p>
+                {% endif %}
 
                 <div class="studio-hero-bottom">
                     {% if is_designer %}
