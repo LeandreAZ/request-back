@@ -123,30 +123,6 @@ body.studio {
     padding: 2.6rem 0 2.4rem;
 }
 
-.studio-breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem;
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1rem;
-    font-size: .85rem;
-}
-
-.studio-breadcrumb li + li::before {
-    content: "/";
-    margin-right: .4rem;
-    color: var(--studio-muted);
-}
-
-.studio-breadcrumb a {
-    text-decoration: none;
-}
-
-.studio-breadcrumb a:hover {
-    color: var(--studio-gold);
-}
-
 .studio-title {
     font-family: var(--font-title);
     font-size: clamp(1.8rem, 4.5vw, 3rem);
