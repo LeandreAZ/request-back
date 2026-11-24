@@ -215,6 +215,20 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
     /**
+     * Adds a role to the stored roles, unless it is already there (getRoles() always adds ROLE_USER, so it cannot be used to check).
+     * Tells whether something changed.
+     */
+    public function addRole(string $role): bool
+    {
+        if (\in_array($role, $this->roles, true)) {
+            return false;
+        }
+        $this->roles[] = $role;
+
+        return true;
+    }
+
+    /**
      * @see PasswordAuthenticatedUserInterface
      */
     public function getPassword(): ?string
