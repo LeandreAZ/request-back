@@ -9,7 +9,7 @@ use Zenstruck\Foundry\Test\Factories;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
 /**
- * Rôle enregistré en base à l'inscription : joueur depuis le front (API), concepteur depuis le back.
+ * Rôles enregistrés en base à l'inscription : joueur depuis le front (API), joueur et concepteur depuis le back.
  */
 class SignUpRolesTest extends WebTestCase
 {
@@ -42,7 +42,7 @@ class SignUpRolesTest extends WebTestCase
         $this->assertSame(['ROLE_USER'], $this->storedRoles());
     }
 
-    public function testSignUpFromTheBackStoresRoleDesigner(): void
+    public function testSignUpFromTheBackStoresBothRoles(): void
     {
         $crawler = $this->client->request('GET', '/register');
         $form = $crawler->filter('form[name="registration_form"]')->form([
@@ -55,7 +55,7 @@ class SignUpRolesTest extends WebTestCase
         $this->client->submit($form);
 
         $this->assertResponseRedirects();
-        $this->assertSame(['ROLE_DESIGNER'], $this->storedRoles());
+        $this->assertSame(['ROLE_USER', 'ROLE_DESIGNER'], $this->storedRoles());
     }
 
     /**
