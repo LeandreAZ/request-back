@@ -15,8 +15,9 @@
         </div>
     {% else %}
         <div class="studio-grid">
-            {% for hunt in hunts %}
-                {% set riddles = hunt.riddles|length %}
+            {% for row in hunts %}
+                {% set hunt = row.hunt %}
+                {% set riddles = row.riddles %}
                 <article class="studio-item">
                     <h2 class="studio-item-title">{{ hunt.label }}</h2>
                     <div class="studio-chips">
