@@ -35,4 +35,8 @@ RUN composer dump-autoload --optimize \
     && mkdir -p var public/uploads config/jwt \
     && chown -R www-data:www-data var public/uploads config/jwt
 
+COPY docker/php/entrypoint.sh /usr/local/bin/app-entrypoint
+RUN chmod +x /usr/local/bin/app-entrypoint
+
 EXPOSE 80
+CMD ["app-entrypoint"]
