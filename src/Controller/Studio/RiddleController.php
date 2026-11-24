@@ -10,6 +10,7 @@ use App\Form\Studio\Riddle\GpsRiddleType;
 use App\Form\Studio\Riddle\MultipleChoiceRiddleType;
 use App\Form\Studio\Riddle\QrCodeRiddleType;
 use App\Form\Studio\Riddle\TextRiddleType;
+use App\Repository\HuntRepository;
 use App\Repository\RiddleRepository;
 use App\Security\Voter\TeamMemberVoter;
 use App\Service\ActiveTeam;
@@ -48,18 +49,17 @@ final class RiddleController extends AbstractController
      * onglet « Énigmes » : choisir la chasse dont on gère les énigmes.
      */
     #[Route('/riddles', name: 'hunts', methods: ['GET'])]
-    public function hunts(): Response
+    public function hunts(HuntRepository $huntRepository): Response
     {
         $team = $this->activeTeam->get();
         if (null === $team) {
             return $this->redirectToRoute('studio_home');
         }
 
-        $hunts = $team->getHunts()->toArray();
+        $hunts = $huntRepository->findByTeamWithCounts($team);
         if (1 === \count($hunts)) {
-            return $this->redirectToRoute('studio_riddle_index', ['id' => $hunts[0]->getId()]);
+            return $this->redirectToRoute('studio_riddle_index', ['id' => $hunts[0]['hunt']->getId()]);
         }
-        usort($hunts, fn (Hunt $a, Hunt $b) => $b->getDateStart() <=> $a->getDateStart());
 
         return $this->render('studio/riddle/hunts.html.twig', [
             'team' => $team,
