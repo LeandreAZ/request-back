@@ -3,10 +3,6 @@
 {% block title %}Énigmes de « {{ hunt.label }} »{% endblock %}
 {% block studio_tab %}riddles{% endblock %}
 
-{% block breadcrumb %}
-    <li><a href="{{ path('studio_hunt_index') }}">Mes chasses</a></li>
-    <li>Énigmes de « {{ hunt.label }} »</li>
-{% endblock %}
 {% block heading %}Énigmes de la chasse « {{ hunt.label }} »{% endblock %}
 {% block lead %}Les énigmes s'enchaînent dans l'ordre de leur position. Clique sur « Modifier » pour éditer une énigme ou sur « Supprimer » pour la retirer.{% endblock %}
 

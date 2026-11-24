@@ -7,10 +7,6 @@
 {% block title %}{{ page_title }}{% endblock %}
 {% block studio_tab %}riddles{% endblock %}
 
-{% block breadcrumb %}
-    <li><a href="{{ path('studio_riddle_index', {id: hunt.id}) }}">Énigmes de « {{ hunt.label }} »</a></li>
-    <li>{{ editing ? riddle.title : category.label }}</li>
-{% endblock %}
 {% block heading %}{{ page_title }}{% endblock %}
 {% block lead %}{{ category.description }}{% endblock %}
 

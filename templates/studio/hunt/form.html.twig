@@ -6,14 +6,6 @@
 {% block title %}{{ editing ? 'Modifier la chasse « ' ~ hunt.label ~ ' »' : 'Créer une chasse au trésor' }}{% endblock %}
 {% block studio_tab %}{{ editing ? 'hunts' : 'hunt_new' }}{% endblock %}
 
-{% block breadcrumb %}
-    {% if editing %}
-        <li><a href="{{ path('studio_hunt_index') }}">Mes chasses</a></li>
-        <li>{{ hunt.label }}</li>
-    {% else %}
-        <li>Création d'une chasse</li>
-    {% endif %}
-{% endblock %}
 {% block heading %}{{ editing ? 'Modifier la chasse « ' ~ hunt.label ~ ' »' : 'Créer une chasse au trésor' }}{% endblock %}
 {% block lead %}{{ editing ? 'Modifie les informations de la chasse.' : 'Renseigne les informations de la nouvelle chasse de ton équipe. Tu ajouteras ses énigmes ensuite.' }}{% endblock %}
 

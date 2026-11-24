@@ -29,7 +29,7 @@ class FaqPageTest extends StudioTestCase
 
         $this->assertSelectorNotExists('.studio-tabs');
         $this->assertSelectorNotExists('.studio-avatar');
-        $this->assertSelectorTextNotContains('.studio-breadcrumb', 'Espace concepteur');
+        $this->assertSelectorNotExists('.studio-hero a[href="/studio"]');
         $this->assertSelectorExists('.studio-topbar a[href="/login"]');
     }
 
