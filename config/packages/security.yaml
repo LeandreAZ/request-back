@@ -28,7 +28,12 @@ security:
         api:
             pattern: ^/api
             stateless: true
+            entry_point: jwt
             jwt: ~
+            refresh_jwt:
+                check_path: gesdinet_jwt_refresh_token
+            logout:
+                path: api_token_invalidate
             provider: app_user_provider
         main:
             lazy: true
