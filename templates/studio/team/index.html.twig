@@ -19,7 +19,8 @@
         </div>
     {% else %}
         <div class="studio-team-list">
-            {% for team in teams %}
+            {% for row in teams %}
+                {% set team = row.team %}
                 {% set is_active = active is not null and active.id == team.id %}
                 <article class="studio-card{{ is_active ? ' studio-team-active' : '' }}">
                     <div class="studio-item-head">
@@ -27,7 +28,7 @@
                             <h2>{{ team.label }}</h2>
                             <p class="studio-muted mb-0">
                                 {{ team.members|length }} {{ team.members|length > 1 ? 'membres' : 'membre' }},
-                                {{ team.hunts|length }} {{ team.hunts|length > 1 ? 'chasses conçues' : 'chasse conçue' }}
+                                {{ row.hunts }} {{ row.hunts > 1 ? 'chasses conçues' : 'chasse conçue' }}
                             </p>
                         </div>
                         {% if is_active %}
