@@ -157,7 +157,8 @@
             "@test:phpcs",
             "@test:phpstan",
             "@test:twigcs",
-            "@test:yaml"
+            "@test:yaml",
+            "@test:phpunit"
         ],
         "fix": [
             "@fix:phpcs",
