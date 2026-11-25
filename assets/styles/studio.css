@@ -230,6 +230,11 @@ body.studio {
     color: var(--studio-muted);
 }
 
+.studio a.studio-link {
+    color: var(--studio-gold);
+    font-weight: 800;
+}
+
 .studio-empty {
     text-align: center;
     color: var(--studio-muted);
@@ -731,12 +736,14 @@ body.studio {
     object-fit: cover;
 }
 
-.profile-password {
+.profile-password,
+.studio-password {
     display: flex;
     gap: .5rem;
 }
 
-.profile-password input {
+.profile-password input,
+.studio-password input {
     flex: 1;
     min-width: 0;
 }
