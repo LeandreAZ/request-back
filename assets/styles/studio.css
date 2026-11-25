@@ -51,6 +51,14 @@ body.studio {
     text-decoration: none;
 }
 
+/* Sur mobile, la barre est trop collée au bord : on garde une marge devant le logo */
+@media (max-width: 991.98px) {
+    .studio-topbar .navbar {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
 .studio-badge {
     font-family: var(--font-text);
     font-weight: 800;
