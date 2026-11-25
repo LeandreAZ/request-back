@@ -821,16 +821,18 @@ body.studio {
     display: none;
 }
 
-.studio-faq-question::after {
-    content: "+";
+.studio-faq-icon {
     flex-shrink: 0;
-    font-family: var(--font-title);
-    font-size: 1.3rem;
     color: var(--studio-gold);
 }
 
-.studio-faq-item[open] .studio-faq-question::after {
-    content: "−";
+.studio-faq-item .studio-faq-icon-open,
+.studio-faq-item[open] .studio-faq-icon-closed {
+    display: none;
+}
+
+.studio-faq-item[open] .studio-faq-icon-open {
+    display: inline-block;
 }
 
 .studio-faq-question:hover {
