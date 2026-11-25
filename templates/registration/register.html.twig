@@ -1,294 +1,53 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}S'inscrire — Re'Quest{% endblock %}
-
-{% block body %}
-
-    <header class="page-header">
-        <div class="container">
-
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb-request">
-                    <li>
-                        <a href="{{ path('app_home') }}">
-                            Accueil
-                        </a>
-                    </li>
-
-                    <li aria-current="page">
-                        S'inscrire
-                    </li>
-                </ol>
-            </nav>
-
-            <p class="page-eyebrow">
-                COMPTE
-            </p>
-
-            <h1 class="page-title">
-                Rejoins Re'Quest
-            </h1>
-
-            <p class="hero-description mb-0">
-                Re'Quest vous souhaite la bienvenue !
-            </p>
-
-        </div>
-    </header>
-
-    <main class="form-section">
-
-        <div class="container">
-
-            <div class="row justify-content-center">
-
-                <div class="col-12 col-md-8 col-lg-6">
-
-                    <div class="card request-form-card register-card">
-
-                        <div class="card-body">
-
-                            <h2>
-                                S'inscrire
-                            </h2>
-
-                            <p class="form-team">
-                                Veuillez renseigner les informations nécessaires ci-dessous.
-                            </p>
-
-                            {{ form_errors(registrationForm) }}
-
-                            {{ form_start(registrationForm) }}
-
-                            <div class="row g-3">
-
-                                <div class="col-md-6">
-
-                                    <div class="request-field">
-
-                                        {{ form_label(
-                                            registrationForm.firstName,
-                                            'Prénom',
-                                            {
-                                                label_attr: {
-                                                class: 'request-label is-required',
-                                            },
-                                            },
-                                        ) }}
-
-                                        {{ form_widget(
-                                            registrationForm.firstName,
-                                            {
-                                                attr: {
-                                                class: 'request-input',
-                                                placeholder: 'Prénom',
-                                            },
-                                            },
-                                        ) }}
-
-                                        {{ form_errors(
-                                            registrationForm.firstName,
-                                            {
-                                                attr: {
-                                                class: 'request-error',
-                                            },
-                                            },
-                                        ) }}
-
-                                    </div>
-
-                                </div>
-
-                                <div class="col-md-6">
-
-                                    <div class="request-field">
-
-                                        {{ form_label(
-                                            registrationForm.lastName,
-                                            'Nom',
-                                            {
-                                                label_attr: {
-                                                class: 'request-label is-required',
-                                            },
-                                            },
-                                        ) }}
-
-                                        {{ form_widget(
-                                            registrationForm.lastName,
-                                            {
-                                                attr: {
-                                                class: 'request-input',
-                                                placeholder: 'Nom',
-                                            },
-                                            },
-                                        ) }}
-
-                                        {{ form_errors(
-                                            registrationForm.lastName,
-                                            {
-                                                attr: {
-                                                class: 'request-error',
-                                            },
-                                            },
-                                        ) }}
-
-                                    </div>
-
-                                </div>
-
-                                <div class="col-12">
-
-                                    <div class="request-field">
-
-                                        {{ form_label(
-                                            registrationForm.email,
-                                            'Adresse e-mail',
-                                            {
-                                                label_attr: {
-                                                class: 'request-label is-required',
-                                            },
-                                            },
-                                        ) }}
-
-                                        {{ form_widget(
-                                            registrationForm.email,
-                                            {
-                                                attr: {
-                                                class: 'request-input',
-                                                placeholder: 'nom@exemple.com',
-                                                autocomplete: 'email',
-                                            },
-                                            },
-                                        ) }}
-
-                                        {{ form_errors(
-                                            registrationForm.email,
-                                            {
-                                                attr: {
-                                                class: 'request-error',
-                                            },
-                                            },
-                                        ) }}
-
-                                    </div>
-
-                                </div>
-
-                                <div class="col-12">
-
-                                    <div class="password-wrapper">
-                                        {{ form_widget(
-                                            registrationForm.plainPassword,
-                                            {
-                                                attr: {
-                                                class: 'request-input',
-                                                placeholder: '12 caractères, une majuscule, un caractère spécial',
-                                                autocomplete: 'new-password',
-                                            },
-                                            },
-                                        ) }}
-
-                                        <button
-                                            type="button"
-                                            class="password-toggle"
-                                            id="toggle-password"
-                                            aria-label="Afficher le mot de passe"
-                                            aria-pressed="false"
-                                        >
-                                            Afficher
-                                        </button>
-                                    </div>
-
-                                    {{ form_errors(
-                                        registrationForm.plainPassword,
-                                        {
-                                            attr: {
-                                            class: 'request-error',
-                                        },
-                                        },
-                                    ) }}
-
-                                </div>
-
-                                <div class="col-12">
-
-                                    <div class="request-check">
-
-                                        {{ form_widget(
-                                            registrationForm.agreeTerms,
-                                            {
-                                                attr: {
-                                                class: 'form-check-input',
-                                            },
-                                            },
-                                        ) }}
-
-                                        {{ form_label(
-                                            registrationForm.agreeTerms,
-                                            "J'accepte les conditions d'utilisation de Re'Quest.",
-                                            {
-                                                label_attr: {
-                                                class: 'form-check-label',
-                                            },
-                                            },
-                                        ) }}
-
-                                    </div>
-
-                                    {{ form_errors(
-                                        registrationForm.agreeTerms,
-                                        {
-                                            attr: {
-                                            class: 'request-error',
-                                        },
-                                        },
-                                    ) }}
-
-                                </div>
-
-                                <div class="col-12">
-
-                                    <button
-                                        type="submit"
-                                        class="request-submit"
-                                        id="register-submit"
-                                        disabled
-                                    >
-                                        Créer mon compte
-                                    </button>
-
-                                </div>
-
-                            </div>
-
-                            {{ form_end(registrationForm) }}
-
-                            <div class="text-center mt-4">
-
-                                <span class="hunt-meta">
-                                    Déjà un compte ?
-                                </span>
-
-                                <a
-                                    href="{{ path('app_login') }}"
-                                    class="request-link-arrow ms-1"
-                                >
-                                    Se connecter
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+{% extends 'studio/layout.html.twig' %}
+{% form_theme registrationForm 'studio/form_theme.html.twig' %}
+
+{% block title %}S'inscrire{% endblock %}
+{% block heading %}Rejoins Re'Quest{% endblock %}
+{% block lead %}Re'Quest vous souhaite la bienvenue !{% endblock %}
+
+{# le visiteur n'est pas encore connecté : le logo seul dans l'en-tête, sans menu #}
+{% block topbar_menu %}{% endblock %}
+
+{% block content %}
+    <div class="studio-card studio-form studio-form-narrow">
+        <h2>S'inscrire</h2>
+        <p class="studio-muted">Veuillez renseigner les informations nécessaires ci-dessous.</p>
+
+        {{ form_start(registrationForm) }}
+            <div class="studio-form-errors">{{ form_errors(registrationForm) }}</div>
+
+            <div class="studio-row-2">
+                {{ form_row(registrationForm.firstName, {label: 'Prénom', attr: {placeholder: 'Prénom', autocomplete: 'given-name'}}) }}
+                {{ form_row(registrationForm.lastName, {label: 'Nom', attr: {placeholder: 'Nom', autocomplete: 'family-name'}}) }}
             </div>
 
-        </div>
+            {{ form_row(registrationForm.email, {label: 'Adresse e-mail', attr: {placeholder: 'nom@exemple.com', autocomplete: 'email'}}) }}
 
-    </main>
+            <div class="studio-field">
+                {{ form_label(registrationForm.plainPassword, 'Mot de passe') }}
+                <div class="studio-password">
+                    {{ form_widget(registrationForm.plainPassword, {attr: {placeholder: '12 caractères, une majuscule, un caractère spécial', autocomplete: 'new-password'}}) }}
+                    <button type="button" class="studio-btn" id="toggle-password" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button>
+                </div>
+                {{ form_errors(registrationForm.plainPassword) }}
+            </div>
+
+            <div class="studio-field">
+                <div class="studio-check">
+                    {{ form_widget(registrationForm.agreeTerms) }}
+                    {{ form_label(registrationForm.agreeTerms, "J'accepte les conditions d'utilisation de Re'Quest.") }}
+                </div>
+                {{ form_errors(registrationForm.agreeTerms) }}
+            </div>
+
+            <button type="submit" class="studio-btn studio-btn-primary studio-btn-block" id="register-submit" disabled>Créer mon compte</button>
+        {{ form_end(registrationForm) }}
+
+        <p class="studio-muted text-center mt-4 mb-0">
+            Déjà un compte ?
+            <a class="studio-link" href="{{ path('app_login') }}">Se connecter</a>
+        </p>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -323,5 +82,4 @@
             }
         });
     </script>
-
 {% endblock %}

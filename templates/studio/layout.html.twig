@@ -2,6 +2,7 @@
     Mise en page de l'espace concepteur (Studio).
     Les pages remplissent : title, studio_tab (onglet actif), heading, lead (facultatif) et content.
     Le menu du concepteur ne s'affiche qu'aux concepteurs.
+    Les pages de connexion et d'inscription vident le bloc topbar_menu : le logo seul, le visiteur n'est pas encore connecté.
 #}
 {% set tab = block('studio_tab') is defined ? block('studio_tab')|trim : '' %}
 {% set lead = block('lead') is defined ? block('lead')|trim : '' %}
@@ -30,6 +31,7 @@
                     Re'Quest <span class="studio-badge">Studio</span>
                 </a>
 
+                {% block topbar_menu %}
                 <button class="navbar-toggler studio-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#studio-nav" aria-controls="studio-nav" aria-expanded="false" aria-label="Afficher le menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -65,6 +67,7 @@
                         {% endif %}
                     </ul>
                 </div>
+                {% endblock %}
             </nav>
         </header>
 
