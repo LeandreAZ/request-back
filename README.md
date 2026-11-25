@@ -217,10 +217,10 @@ Clone both repositories in the same folder:
 git clone https://example.invalid
 git clone https://example.invalid
 cd sae5-01-back
-docker compose up --build
+docker compose --profile full up --build
 ```
 
-The first build takes a few minutes. Then:
+Without `--profile full`, `docker compose up` only starts the database, Adminer and Mailpit, as in the quick start above. The first build takes a few minutes. Then:
 
 | Service | Address                |
 | ------- | ---------------------- |
@@ -232,8 +232,11 @@ The first build takes a few minutes. Then:
 * The database is reset with the test data at every start: everything created in the app is lost when the stack restarts.
 * The JWT keys are created at the first start and kept in a Docker volume.
 * It works the same on a server: replace `localhost` with the address of the server. The front forwards its API calls to the back itself, so nothing has to be configured.
-* A change in the code is only visible after a new `docker compose up --build`.
-* If the front repository is cloned somewhere else, set its path in `FRONT_PATH` before starting, for example `FRONT_PATH=../my-front docker compose up --build`.
+* A change in the code is only visible after a new `docker compose --profile full up --build`.
+* To stop everything, use `docker compose --profile full down`: without the profile, `app` and `front` keep running.
+* If the front repository is cloned somewhere else, set its path in `FRONT_PATH` before starting, for example `FRONT_PATH=../my-front docker compose --profile full up --build`.
+
+> **On an IUT computer (not a VM), the full profile usually does not start.** Some of the ports it needs (8000, 8080, 5432, 7080) are often already taken by other processes running on these machines, and Docker then stops with "port is already allocated". On these computers, keep the usual setup: `docker compose up -d` for the database, Adminer and Mailpit, then start the back and the front by hand. Use the full profile on your own computer, a VM or a server.
 
 ## Composer Scripts
 
