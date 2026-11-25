@@ -1,225 +1,56 @@
-{% extends 'base.html.twig' %}
+{% extends 'studio/layout.html.twig' %}
 
-{% block title %}Se connecter — Re'Quest{% endblock %}
+{% block title %}Se connecter{% endblock %}
+{% block heading %}Bon retour sur Re'Quest{% endblock %}
+{% block lead %}Connectez-vous pour retrouver vos chasses et vos activités.{% endblock %}
 
-{% block body %}
+{# le visiteur n'est pas encore connecté : le logo seul dans l'en-tête, sans menu #}
+{% block topbar_menu %}{% endblock %}
 
-    <header class="page-header">
-        <div class="container">
+{% block content %}
+    <div class="studio-card studio-form studio-form-narrow">
+        <h2>Se connecter</h2>
+        <p class="studio-muted">Entrez vos identifiants pour accéder à votre compte.</p>
 
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb-request">
+        {% if error %}
+            <div class="studio-form-errors" role="alert"><ul><li>{{ error.messageKey|trans(error.messageData, 'security') }}</li></ul></div>
+        {% endif %}
 
-                    <li>
-                        <a href="{{ path('app_home') }}">
-                            Accueil
-                        </a>
-                    </li>
+        {% if app.user %}
+            <div class="studio-flash studio-flash-danger" role="alert">
+                Vous êtes déjà connecté en tant que {{ app.user.userIdentifier }}.
+                <a class="studio-link" href="{{ logout_path() }}">Se déconnecter</a>
+            </div>
+        {% endif %}
 
-                    <li aria-current="page">
-                        Se connecter
-                    </li>
-
-                </ol>
-            </nav>
-
-            <p class="page-eyebrow">
-                COMPTE
-            </p>
-
-            <h1 class="page-title">
-                Bon retour sur Re'Quest
-            </h1>
-
-            <p class="hero-description mb-0">
-                Connectez-vous pour retrouver vos chasses et vos activités.
-            </p>
-
-        </div>
-    </header>
-
-    <main class="form-section">
-
-        <div class="container">
-
-            <div class="row justify-content-center">
-
-                <div class="col-12 col-md-8 col-lg-6">
-
-                    <div class="card request-form-card register-card">
-
-                        <div class="card-body">
-
-                            <h2>
-                                Se connecter
-                            </h2>
-
-                            <p class="form-team">
-                                Entrez vos identifiants pour accéder à votre compte.
-                            </p>
-
-                            {% if error %}
-
-                                <div class="request-error">
-
-                                    {{ error.messageKey|trans(error.messageData, 'security') }}
-
-                                </div>
-
-                            {% endif %}
-
-                            {% if app.user %}
-
-                                <div class="request-error">
-                                    Vous êtes déjà connecté en tant que
-                                    {{ app.user.userIdentifier }}.
-                                    <br />
-                                    <a href="{{ logout_path() }}">
-                                        Se déconnecter
-                                    </a>
-                                </div>
-
-                                <br />
-
-                            {% endif %}
-
-                            <form method="post">
-
-                                <div class="row g-3">
-
-                                    <div class="col-12">
-
-                                        <div class="request-field">
-
-                                            <label
-                                                for="inputEmail"
-                                                class="request-label is-required"
-                                            >
-                                                Adresse e-mail
-                                            </label>
-
-                                            <input
-                                                type="email"
-                                                value="{{ last_username }}"
-                                                name="email"
-                                                id="inputEmail"
-                                                class="request-input"
-                                                placeholder="nom@exemple.com"
-                                                autocomplete="email"
-                                                required
-                                                autofocus
-                                            >
-
-                                        </div>
-
-                                    </div>
-
-                                    <div class="col-12">
-
-                                        <div class="request-field">
-
-                                            <label
-                                                for="inputPassword"
-                                                class="request-label is-required"
-                                            >
-                                                Mot de passe
-                                            </label>
-
-                                            <div class="password-wrapper">
-                                                <input
-                                                    type="password"
-                                                    name="password"
-                                                    id="inputPassword"
-                                                    class="request-input"
-                                                    placeholder="Votre mot de passe"
-                                                    autocomplete="current-password"
-                                                    required
-                                                >
-
-                                                <button
-                                                    type="button"
-                                                    class="password-toggle"
-                                                    id="toggle-password"
-                                                    aria-label="Afficher le mot de passe"
-                                                    aria-pressed="false"
-                                                >
-                                                    Afficher
-                                                </button>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                    <div class="col-12">
-
-                                        <div class="request-check">
-
-                                            <input
-                                                type="checkbox"
-                                                name="_remember_me"
-                                                id="rememberMe"
-                                                class="form-check-input"
-                                            >
-
-                                            <label
-                                                for="rememberMe"
-                                                class="form-check-label"
-                                            >
-                                                Se souvenir de moi
-                                            </label>
-
-                                        </div>
-
-                                    </div>
-
-                                    <div class="col-12">
-
-                                        <input
-                                            type="hidden"
-                                            name="_csrf_token"
-                                            value="{{ csrf_token('authenticate') }}"
-                                        >
-
-                                        <button
-                                            class="request-submit"
-                                            type="submit"
-                                        >
-                                            Se connecter
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </form>
-
-                            <div class="text-center mt-4">
-
-                                <span class="hunt-meta">
-                                    Pas encore de compte ?
-                                </span>
-
-                                <a
-                                    href="{{ path('app_register') }}"
-                                    class="request-link-arrow ms-1"
-                                >
-                                    S'inscrire
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+        <form method="post">
+            <div class="studio-field">
+                <label for="inputEmail" class="required">Adresse e-mail</label>
+                <input type="email" value="{{ last_username }}" name="email" id="inputEmail" placeholder="nom@exemple.com" autocomplete="email" required autofocus>
             </div>
 
-        </div>
+            <div class="studio-field">
+                <label for="inputPassword" class="required">Mot de passe</label>
+                <div class="studio-password">
+                    <input type="password" name="password" id="inputPassword" placeholder="Votre mot de passe" autocomplete="current-password" required>
+                    <button type="button" class="studio-btn" id="toggle-password" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button>
+                </div>
+            </div>
 
-    </main>
+            <div class="studio-field studio-check">
+                <input type="checkbox" name="_remember_me" id="rememberMe">
+                <label for="rememberMe">Se souvenir de moi</label>
+            </div>
+
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <button class="studio-btn studio-btn-primary studio-btn-block" type="submit">Se connecter</button>
+        </form>
+
+        <p class="studio-muted text-center mt-4 mb-0">
+            Pas encore de compte ?
+            <a class="studio-link" href="{{ path('app_register') }}">S'inscrire</a>
+        </p>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -243,5 +74,4 @@
             });
         });
     </script>
-
 {% endblock %}
