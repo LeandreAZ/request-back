@@ -13,7 +13,11 @@
                 <h2 class="studio-faq-theme-title">{{ theme.title }}</h2>
                 {% for entry in theme.entries %}
                     <details class="studio-faq-item">
-                        <summary class="studio-faq-question">{{ entry.question }}</summary>
+                        <summary class="studio-faq-question">
+                            {{ entry.question }}
+                            <i class="fa-solid fa-plus studio-faq-icon studio-faq-icon-closed" aria-hidden="true"></i>
+                            <i class="fa-solid fa-minus studio-faq-icon studio-faq-icon-open" aria-hidden="true"></i>
+                        </summary>
                         <p class="studio-faq-answer">{{ entry.answer }}</p>
                     </details>
                 {% endfor %}
