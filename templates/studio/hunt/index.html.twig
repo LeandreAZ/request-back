@@ -33,7 +33,13 @@
                     <div class="studio-chips">
                         <span class="studio-chip">{{ riddles == 0 ? '0 énigme configurée' : riddles ~ (riddles > 1 ? ' énigmes' : ' énigme') }}</span>
                         <span class="studio-chip">{{ players }} {{ players > 1 ? 'participants inscrits' : 'participant inscrit' }}</span>
-                        <span class="studio-chip">{{ hunt.isIndividual ? 'Solo' : 'Équipes ≤ ' ~ hunt.nbMaxParticipants }}</span>
+                        <span class="studio-chip">
+                            {% if hunt.isIndividual %}
+                                Solo
+                            {% else %}
+                                <i class="fa-solid fa-users" aria-hidden="true"></i> {{ hunt.nbMaxParticipants }} max
+                            {% endif %}
+                        </span>
                         <span class="studio-chip">{{ hunt.duration|duration }}</span>
                         {% if hunt.private %}<span class="studio-chip">Privée</span>{% endif %}
                     </div>
