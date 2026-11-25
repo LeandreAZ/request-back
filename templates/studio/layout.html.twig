@@ -2,7 +2,6 @@
     Mise en page de l'espace concepteur (Studio).
     Les pages remplissent : title, studio_tab (onglet actif), heading, lead (facultatif) et content.
     Le menu du concepteur ne s'affiche qu'aux concepteurs.
-    Les pages de connexion et d'inscription vident le bloc topbar_menu : le logo seul, le visiteur n'est pas encore connecté.
 #}
 {% set tab = block('studio_tab') is defined ? block('studio_tab')|trim : '' %}
 {% set lead = block('lead') is defined ? block('lead')|trim : '' %}
@@ -39,8 +38,7 @@
 
                 <div class="collapse navbar-collapse" id="studio-nav">
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-4">
-                        <li class="nav-item"><a class="nav-link studio-nav-link" href="{{ path('app_home') }}">Page d'accueil</a></li>
-                        {% if is_designer %}
+                        <li class="nav-item"><a class="nav-link studio-nav-link" href="{{ path('app_home') }}">Accueil</a></li>                        {% if is_designer %}
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle studio-nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Concepteur</a>
                                 <ul class="dropdown-menu dropdown-menu-end studio-dropdown">
@@ -125,7 +123,7 @@
                 {% if app.user %}
                     <a href="{{ path('app_profile') }}">Mon profil</a>
                 {% endif %}
-                <span class="ms-auto">© {{ 'now'|date('Y') }}</span>
+                <span class="ms-auto">Re'quest © {{ 'now'|date('Y') }}</span>
             </div>
         </footer>
     </body>
