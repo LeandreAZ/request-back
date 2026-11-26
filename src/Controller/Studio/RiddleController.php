@@ -17,6 +17,7 @@ use App\Service\ActiveTeam;
 use App\Service\ImageUploader;
 use App\Service\QrCodeManager;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -68,16 +69,13 @@ final class RiddleController extends AbstractController
     }
 
     #[Route('/hunts/{id}/riddles', name: 'index', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function index(Hunt $hunt): Response
+    public function index(#[MapEntity(expr: 'repository.findWithRiddles(id)')] Hunt $hunt): Response
     {
         $this->denyAccessUnlessGranted(TeamMemberVoter::MANAGE, $hunt);
 
-        $riddles = $hunt->getRiddles()->toArray();
-        usort($riddles, fn (Riddle $a, Riddle $b) => $a->getRiddleOrder() <=> $b->getRiddleOrder());
-
         return $this->render('studio/riddle/index.html.twig', [
             'hunt' => $hunt,
-            'riddles' => $riddles,
+            'riddles' => $hunt->getRiddles()->toArray(),
             'locked' => HuntController::hasPlayers($hunt),
             'categories' => self::CATEGORIES,
         ]);
