@@ -92,4 +92,17 @@ class HuntRepository extends ServiceEntityRepository
             'riddles' => (int) $row['riddles'],
         ], $rows);
     }
+
+    public function findWithRiddles(int $id): ?Hunt
+    {
+        return $this->createQueryBuilder('h')
+            ->addSelect('t', 'r')
+            ->innerJoin('h.team', 't')
+            ->leftJoin('h.riddles', 'r')
+            ->andWhere('h.id = :id')
+            ->setParameter('id', $id)
+            ->orderBy('r.riddleOrder', 'ASC')
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }
