@@ -57,6 +57,21 @@ class ParticipateRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    /**
+     * @return list<Participate>
+     */
+    public function findAllWithParticipantAndHunt(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->addSelect('u', 'h')
+            ->innerJoin('p.participant', 'u')
+            ->innerJoin('p.hunt', 'h')
+            ->orderBy('h.id', 'ASC')
+            ->addOrderBy('p.score', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
     public function hasCrewStarted(Crew $crew, Hunt $hunt): bool
     {
         $participation = $this->getEntityManager()
