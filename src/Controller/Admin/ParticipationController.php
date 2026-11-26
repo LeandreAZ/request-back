@@ -16,7 +16,7 @@ class ParticipationController extends AbstractController
     public function index(ParticipateRepository $participateRepository): Response
     {
         return $this->render('admin/participations.html.twig', [
-            'participations' => $participateRepository->findBy([], ['hunt' => 'ASC', 'score' => 'ASC']),
+            'participations' => $participateRepository->findAllWithParticipantAndHunt(),
         ]);
     }
 }
