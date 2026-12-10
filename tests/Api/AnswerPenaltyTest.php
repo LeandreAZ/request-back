@@ -24,8 +24,8 @@ class AnswerPenaltyTest extends WebTestCase
     use Factories;
     use ResetDatabase;
 
-    private const float LATITUDE = 49.243100;
-    private const float LONGITUDE = 4.062900;
+    private const float LATITUDE = 49.343100;
+    private const float LONGITUDE = 4.162900;
 
     private KernelBrowser $client;
     private string $token;
@@ -116,7 +116,7 @@ class AnswerPenaltyTest extends WebTestCase
         ]);
         RiddleFactory::createOne(['hunt' => $this->hunt, 'riddleOrder' => 2, 'type' => RiddleType::TEXT, 'solution' => 'fin']);
 
-        $player = UserFactory::createOne(['email' => 'contributor@example.test']);
+        $player = UserFactory::createOne(['email' => 'joueur@example.test']);
         ParticipateFactory::createOne([
             'participant' => $player,
             'hunt' => $this->hunt,
@@ -129,7 +129,7 @@ class AnswerPenaltyTest extends WebTestCase
         ]);
 
         $this->client->request('POST', '/api/login', server: ['CONTENT_TYPE' => 'application/json'], content: json_encode([
-            'email' => 'contributor@example.test',
+            'email' => 'joueur@example.test',
             'password' => UserFactory::DEFAULT_PASSWORD,
         ], \JSON_THROW_ON_ERROR));
         $this->token = json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR)['token'];

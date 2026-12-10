@@ -38,16 +38,16 @@ class TeamPagesTest extends StudioTestCase
     public function testTeamsPageListsOnlyMyTeamsAndTheirMembers(): void
     {
         $me = $this->designer();
-        $colleague = $this->designer('contributor@example.test');
-        $this->teamOf('Équipe Bâtiment M', $me, $colleague);
-        $this->teamOf('Équipe des autres', $this->designer('contributor@example.test'));
+        $colleague = $this->designer('collegue@example.test');
+        $this->teamOf('Équipe Pavillon', $me, $colleague);
+        $this->teamOf('Équipe des autres', $this->designer('autre@example.test'));
 
         $this->loginAs($me);
         $this->client->request('GET', '/studio/teams');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.studio-team-list', 'Équipe Bâtiment M');
-        $this->assertSelectorTextContains('.studio-team-list', 'contributor@example.test');
+        $this->assertSelectorTextContains('.studio-team-list', 'Équipe Pavillon');
+        $this->assertSelectorTextContains('.studio-team-list', 'collegue@example.test');
         $this->assertSelectorTextNotContains('.studio-team-list', 'Équipe des autres');
     }
 
@@ -58,30 +58,30 @@ class TeamPagesTest extends StudioTestCase
 
         $this->client->request('GET', '/studio/teams/new');
         $this->client->submitForm('Créer l\'équipe', [
-            'team[label]' => 'Équipe Bâtiment M',
+            'team[label]' => 'Équipe Pavillon',
             'team[plainPassword][first]' => 'TeamQuest2026!',
             'team[plainPassword][second]' => 'TeamQuest2026!',
         ]);
 
         $this->assertResponseRedirects('/studio/teams');
-        $team = TeamFactory::repository()->findOneBy(['label' => 'Équipe Bâtiment M']);
+        $team = TeamFactory::repository()->findOneBy(['label' => 'Équipe Pavillon']);
         $this->assertNotNull($team);
         $this->assertSame($me->getId(), $team->getFounder()?->getId());
         $this->assertSame([$me->getId()], array_map(fn ($member) => $member->getId(), $team->getMembers()));
         $this->assertTrue(password_verify('TeamQuest2026!', (string) $team->getPassword()));
 
         $this->client->followRedirect();
-        $this->assertSelectorTextContains('.studio-active-team', 'Équipe Bâtiment M');
+        $this->assertSelectorTextContains('.studio-active-team', 'Équipe Pavillon');
     }
 
     public function testDuplicateNameAndWeakPasswordAreRefused(): void
     {
-        $this->teamOf('Équipe Bâtiment M', $this->designer('contributor@example.test'));
+        $this->teamOf('Équipe Pavillon', $this->designer('autre@example.test'));
         $this->loginAs($this->designer());
 
         $this->client->request('GET', '/studio/teams/new');
         $this->client->submitForm('Créer l\'équipe', [
-            'team[label]' => 'Équipe Bâtiment M',
+            'team[label]' => 'Équipe Pavillon',
             'team[plainPassword][first]' => 'faible',
             'team[plainPassword][second]' => 'faible',
         ]);
@@ -89,7 +89,7 @@ class TeamPagesTest extends StudioTestCase
         $this->assertResponseStatusCodeSame(422);
         $this->assertSelectorTextContains('form', 'déjà utilisé');
         $this->assertSelectorTextContains('form', 'au moins 12 caractères');
-        $this->assertSame(1, TeamFactory::repository()->count(['label' => 'Équipe Bâtiment M']));
+        $this->assertSame(1, TeamFactory::repository()->count(['label' => 'Équipe Pavillon']));
     }
 
     public function testSwitchingTheActiveTeam(): void
@@ -111,7 +111,7 @@ class TeamPagesTest extends StudioTestCase
 
     public function testCannotActivateATeamIAmNotIn(): void
     {
-        $other = $this->teamOf('Équipe des autres', $this->designer('contributor@example.test'));
+        $other = $this->teamOf('Équipe des autres', $this->designer('autre@example.test'));
         $this->loginAs($this->designer());
 
         $this->client->request('POST', '/studio/teams/'.$other->getId().'/activate', ['_token' => 'x']);

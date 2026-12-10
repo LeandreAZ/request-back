@@ -64,13 +64,13 @@ final class RiddleFactory extends PersistentObjectFactory
      * @var list<array{title: string, locationText: string, latitude: float, longitude: float}>
      */
     private const GPS_PLACES = [
-        ['title' => 'Le parvis de la cathédrale', 'locationText' => 'Face à la façade, au pied de la statue de Jeanne d\'Arc.', 'latitude' => 49.253600, 'longitude' => 4.033400],
-        ['title' => 'La place d\'Erlon', 'locationText' => 'Près de la fontaine, au cœur de la place piétonne.', 'latitude' => 49.255900, 'longitude' => 4.029300],
-        ['title' => 'La porte de Mars', 'locationText' => 'Au pied de l\'arc romain, côté boulevard.', 'latitude' => 49.261000, 'longitude' => 4.030000],
-        ['title' => 'La basilique Saint-Remi', 'locationText' => 'Sur le parvis de la basilique.', 'latitude' => 49.242000, 'longitude' => 4.042000],
-        ['title' => 'Le parc de Champagne', 'locationText' => 'À l\'entrée principale du parc.', 'latitude' => 49.240500, 'longitude' => 4.048000],
-        ['title' => 'La gare centre', 'locationText' => 'Devant l\'horloge de la gare.', 'latitude' => 49.259400, 'longitude' => 4.024500],
-        ['title' => 'Le campus Moulin de la Housse', 'locationText' => 'Devant la bibliothèque universitaire du campus.', 'latitude' => 49.243500, 'longitude' => 4.062000],
+        ['title' => 'Le parvis de la cathédrale', 'locationText' => 'Face à la façade, au pied de la statue de Jeanne d\'Arc.', 'latitude' => 49.353600, 'longitude' => 4.133400],
+        ['title' => 'La place d\'Erlon', 'locationText' => 'Près de la fontaine, au cœur de la place piétonne.', 'latitude' => 49.355900, 'longitude' => 4.129300],
+        ['title' => 'La porte de Mars', 'locationText' => 'Au pied de l\'arc romain, côté boulevard.', 'latitude' => 49.361000, 'longitude' => 4.130000],
+        ['title' => 'La basilique Saint-Remi', 'locationText' => 'Sur le parvis de la basilique.', 'latitude' => 49.342000, 'longitude' => 4.142000],
+        ['title' => 'Le parc de Champagne', 'locationText' => 'À l\'entrée principale du parc.', 'latitude' => 49.340500, 'longitude' => 4.148000],
+        ['title' => 'La gare centre', 'locationText' => 'Devant l\'horloge de la gare.', 'latitude' => 49.359400, 'longitude' => 4.124500],
+        ['title' => 'Le parc de démonstration', 'locationText' => 'Devant la bibliothèque universitaire du campus.', 'latitude' => 49.343500, 'longitude' => 4.162000],
     ];
 
     private static UniqueGenerator $catalogDraw;

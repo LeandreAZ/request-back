@@ -46,10 +46,10 @@ class JoinHuntDurationTest extends WebTestCase
             'duration' => $durationSeconds,
         ]);
         RiddleFactory::createOne(['hunt' => $hunt, 'riddleOrder' => 1]);
-        UserFactory::createOne(['email' => 'contributor@example.test']);
+        UserFactory::createOne(['email' => 'joueur@example.test']);
 
         $client->request('POST', '/api/login', server: ['CONTENT_TYPE' => 'application/json'], content: json_encode([
-            'email' => 'contributor@example.test',
+            'email' => 'joueur@example.test',
             'password' => UserFactory::DEFAULT_PASSWORD,
         ], \JSON_THROW_ON_ERROR));
         $token = json_decode((string) $client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR)['token'];

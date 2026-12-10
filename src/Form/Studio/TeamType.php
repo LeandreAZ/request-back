@@ -22,7 +22,7 @@ class TeamType extends AbstractType
         $builder
             ->add('label', TextType::class, [
                 'label' => 'Nom de l\'équipe',
-                'attr' => ['placeholder' => 'Équipe Bâtiment M', 'maxlength' => 50],
+                'attr' => ['placeholder' => 'Équipe Pavillon', 'maxlength' => 50],
             ])
             ->add('plainPassword', RepeatedType::class, [
                 // lu et haché par le contrôleur

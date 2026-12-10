@@ -21,7 +21,7 @@ class RiddlePagesTest extends StudioTestCase
     {
         parent::setUp();
         $me = $this->designer();
-        $this->hunt = HuntFactory::createOne(['label' => 'Chasse du bâtiment M', 'team' => $this->teamOf('Équipe Bâtiment M', $me)]);
+        $this->hunt = HuntFactory::createOne(['label' => 'Chasse du pavillon', 'team' => $this->teamOf('Équipe Pavillon', $me)]);
         $this->loginAs($me);
     }
 
@@ -70,16 +70,16 @@ class RiddlePagesTest extends StudioTestCase
         $this->submitNew('gps', [
             'gps_riddle[title]' => 'Le point de rendez-vous',
             'gps_riddle[locationText]' => 'Approchez-vous du point indiqué.',
-            'gps_riddle[latitude]' => '49.243100',
-            'gps_riddle[longitude]' => '4.062900',
+            'gps_riddle[latitude]' => '49.343100',
+            'gps_riddle[longitude]' => '4.162900',
             'gps_riddle[malus][minutes]' => '1',
             'gps_riddle[malus][seconds]' => '0',
         ]);
 
         $this->assertResponseRedirects();
         $riddle = RiddleFactory::repository()->findOneBy(['title' => 'Le point de rendez-vous']);
-        $this->assertSame('49.243100', $riddle->getLatitude());
-        $this->assertSame('4.062900', $riddle->getLongitude());
+        $this->assertSame('49.343100', $riddle->getLatitude());
+        $this->assertSame('4.162900', $riddle->getLongitude());
         $this->assertSame(0, $riddle->getMalus());
     }
 
@@ -175,7 +175,7 @@ class RiddlePagesTest extends StudioTestCase
 
     public function testRiddleOfAnotherTeamIsForbidden(): void
     {
-        $otherHunt = HuntFactory::createOne(['team' => $this->teamOf('Autre équipe', $this->designer('contributor@example.test'))]);
+        $otherHunt = HuntFactory::createOne(['team' => $this->teamOf('Autre équipe', $this->designer('autre@example.test'))]);
         $riddle = RiddleFactory::createOne(['hunt' => $otherHunt, 'riddleOrder' => 1]);
 
         $this->client->request('GET', '/studio/riddles/'.$riddle->getId().'/edit');

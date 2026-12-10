@@ -48,7 +48,7 @@ class UserCrudController extends AbstractCrudController
             ->setEntityLabelInSingular('Utilisateur')
             ->setEntityLabelInPlural('Utilisateurs')
             ->setSearchFields(['email', 'firstName', 'lastName'])
-            ->setDefaultSort(['lastName' => 'Demo', 'firstName' => 'Demo']);
+            ->setDefaultSort(['lastName' => 'ASC', 'firstName' => 'ASC']);
     }
 
     public function configureActions(Actions $actions): Actions

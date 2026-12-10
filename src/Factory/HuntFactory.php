@@ -12,10 +12,10 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
  */
 final class HuntFactory extends PersistentObjectFactory
 {
-    // déjà précédés de « de » pour se lire dans « Chasse du bâtiment M » ou « autour de la cafétéria »
+    // déjà précédés de « de » pour se lire dans « Chasse du pavillon » ou « autour de la cafétéria »
     private const PLACES = [
-        'du bâtiment M', 'du bâtiment Z', 'du bâtiment 13', 'de la bibliothèque', 'de la cafétéria',
-        'de l\'amphi Recherche', 'du campus Moulin de la Housse', 'du campus Croix-Rouge',
+        'du pavillon', 'du bâtiment Z', 'du bâtiment 13', 'de la bibliothèque', 'de la cafétéria',
+        'de l\'amphi Recherche', 'du parc de démonstration', 'du jardin de démonstration',
         'du parc de Champagne', 'du centre-ville de Reims',
     ];
 

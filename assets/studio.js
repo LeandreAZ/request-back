@@ -71,14 +71,14 @@ if (mapElement) {
     const latInput = document.querySelector(mapElement.dataset.lat);
     const lngInput = document.querySelector(mapElement.dataset.lng);
 
-    // par défaut : le campus Moulin de la Housse de l'URCA
+    // par défaut : le parc de démonstration
     const current = () => {
         const lat = parseFloat(latInput.value);
         const lng = parseFloat(lngInput.value);
         return Number.isFinite(lat) && Number.isFinite(lng) ? [lat, lng] : null;
     };
 
-    const map = L.map(mapElement).setView(current() ?? [49.2443, 4.0628], current() ? 18 : 16);
+    const map = L.map(mapElement).setView(current() ?? [49.3443, 4.1628], current() ? 18 : 16);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',

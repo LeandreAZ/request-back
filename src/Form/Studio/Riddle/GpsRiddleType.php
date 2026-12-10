@@ -27,7 +27,7 @@ class GpsRiddleType extends RiddleType
         ];
 
         $builder
-            ->add('latitude', NumberType::class, $coordinate('Latitude', 90, '49.258300'))
-            ->add('longitude', NumberType::class, $coordinate('Longitude', 180, '4.031100'));
+            ->add('latitude', NumberType::class, $coordinate('Latitude', 90, '49.358300'))
+            ->add('longitude', NumberType::class, $coordinate('Longitude', 180, '4.131100'));
     }
 }

@@ -21,19 +21,19 @@ class HuntPagesTest extends StudioTestCase
     {
         parent::setUp();
         $this->me = $this->designer();
-        $this->myTeam = $this->teamOf('Équipe Bâtiment M', $this->me);
+        $this->myTeam = $this->teamOf('Équipe Pavillon', $this->me);
         $this->loginAs($this->me);
     }
 
     public function testListShowsOnlyTheHuntsOfTheActiveTeam(): void
     {
         HuntFactory::createOne(['label' => 'Ma chasse', 'team' => $this->myTeam]);
-        HuntFactory::createOne(['label' => 'Chasse des autres', 'team' => $this->teamOf('Autre équipe', $this->designer('contributor@example.test'))]);
+        HuntFactory::createOne(['label' => 'Chasse des autres', 'team' => $this->teamOf('Autre équipe', $this->designer('autre@example.test'))]);
 
         $this->client->request('GET', '/studio/hunts');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1', 'Équipe Bâtiment M');
+        $this->assertSelectorTextContains('h1', 'Équipe Pavillon');
         $this->assertSelectorTextContains('.studio-grid', 'Ma chasse');
         $this->assertSelectorTextNotContains('.studio-grid', 'Chasse des autres');
     }
@@ -42,7 +42,7 @@ class HuntPagesTest extends StudioTestCase
     {
         $this->client->request('GET', '/studio/hunts/new');
         $this->client->submitForm('Créer la chasse', [
-            'hunt[label]' => 'Chasse du bâtiment M',
+            'hunt[label]' => 'Chasse du pavillon',
             'hunt[difficulty]' => 'medium',
             'hunt[duration][hours]' => '1',
             'hunt[duration][minutes]' => '30',
@@ -54,7 +54,7 @@ class HuntPagesTest extends StudioTestCase
         ]);
 
         $this->assertResponseRedirects('/studio/hunts');
-        $hunt = HuntFactory::repository()->findOneBy(['label' => 'Chasse du bâtiment M']);
+        $hunt = HuntFactory::repository()->findOneBy(['label' => 'Chasse du pavillon']);
         $this->assertNotNull($hunt);
         $this->assertSame($this->myTeam->getId(), $hunt->getTeam()?->getId());
         $this->assertSame(5400, $hunt->getDuration());
@@ -137,7 +137,7 @@ class HuntPagesTest extends StudioTestCase
 
     public function testHuntOfAnotherTeamIsForbidden(): void
     {
-        $other = HuntFactory::createOne(['team' => $this->teamOf('Autre équipe', $this->designer('contributor@example.test'))]);
+        $other = HuntFactory::createOne(['team' => $this->teamOf('Autre équipe', $this->designer('autre@example.test'))]);
 
         $this->client->request('GET', '/studio/hunts/'.$other->getId().'/edit');
         $this->assertResponseStatusCodeSame(403);

@@ -1,5 +1,7 @@
 # SAÉ 5.REAL.01-Back - Advanced Development
 
+Dépôt complémentaire : [request-front](https://github.com/LeandreAZ/request-front).
+
 Back-end and API part of Re'Quest, a treasure hunt application for the computer science department of the IUT of Reims. This repository contains the Symfony application intended for designers as well as the Web API consumed by the front-end.
 
 ## Features
@@ -8,7 +10,6 @@ Re'Quest is used by three kinds of people, each with their own space.
 
 | Role | Space | What they do |
 | --- | --- | --- |
-| Player | React application ([front-end repository](https://example.invalid)), through the API | Registers, joins hunts alone or in a crew, solves the riddles, checks the leaderboards |
 | Designer | Studio (`/studio`) | Creates design teams, then the hunts and riddles of these teams |
 | Administrator | Back office (`/admin`) | Manages every user, team, hunt, riddle and participation |
 
@@ -99,8 +100,7 @@ Copy the whole block and paste it in a terminal. It installs everything and star
 To copy a block, hover it and click the copy icon in its top-right corner. This works for every command block in this README.
 
 ```bash
-git clone https://example.invalid
-cd sae5-01-back
+cd request-back
 composer install
 composer jwt:keys
 docker compose up -d
@@ -190,13 +190,11 @@ To check that authentication works, request a token with a test account (the ser
 Linux, macOS, Git Bash:
 
 ```bash
-curl -k -X POST https://127.0.0.1:8000/api/login -H "Content-Type: application/json" -d '{"email":"contributor@example.test","password":"PlayerQuest2026!"}'
 ```
 
 Windows PowerShell:
 
 ```powershell
-curl.exe -k -X POST https://127.0.0.1:8000/api/login -H "Content-Type: application/json" -d '{\"email\":\"contributor@example.test\",\"password\":\"PlayerQuest2026!\"}'
 ```
 
 The response contains a `token`. Send it in the `Authorization: Bearer <token>` header to call the protected routes (current participation, riddle, answers, profile).
@@ -214,9 +212,7 @@ Docker can also run the whole project, back and front, with nothing else install
 Clone both repositories in the same folder:
 
 ```bash
-git clone https://example.invalid
-git clone https://example.invalid
-cd sae5-01-back
+cd request-back
 docker compose --profile full up --build
 ```
 
@@ -236,7 +232,6 @@ Without `--profile full`, `docker compose up` only starts the database, Adminer 
 * To stop everything, use `docker compose --profile full down`: without the profile, `app` and `front` keep running.
 * If the front repository is cloned somewhere else, set its path in `FRONT_PATH` before starting, for example `FRONT_PATH=../my-front docker compose --profile full up --build`.
 
-> **On an IUT computer (not a VM), the full profile usually does not start.** Some of the ports it needs (8000, 8080, 5432, 7080) are often already taken by other processes running on these machines, and Docker then stops with "port is already allocated". On these computers, keep the usual setup: `docker compose up -d` for the database, Adminer and Mailpit, then start the back and the front by hand. Use the full profile on your own computer, a VM or a server.
 
 ## Composer Scripts
 
@@ -269,4 +264,3 @@ These tests need the database, so they are not part of `composer test` nor of th
 ## Code Quality
 
 Controls are automated via GrumPHP: any commit that does not comply with style rules, contains a debugging call, or whose message does not follow conventional commit standards will be rejected. The maximum length of a commit subject is set to 150 characters, so that Conventional Commits messages stay descriptive.
-

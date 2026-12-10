@@ -21,7 +21,7 @@ class HuntCourseTest extends WebTestCase
     use Factories;
     use ResetDatabase;
 
-    private const string EMAIL = 'contributor@example.test';
+    private const string EMAIL = 'joueur@example.test';
     private const int MALUS = 30;
 
     private KernelBrowser $client;

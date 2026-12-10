@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "da17020539f9474f91011bd3d016515a",
+    "content-hash": "2a119619455d04d691130c6f655b05c4",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -1272,7 +1272,7 @@
                 },
                 {
                     "name": "Rob Bast",
-                    "email": "contributor@example.test",
+                    "email": "rob.bast@gmail.com",
                     "homepage": "http://robbast.nl"
                 }
             ],
@@ -1389,7 +1389,7 @@
             "authors": [
                 {
                     "name": "Guilherme Blanco",
-                    "email": "contributor@example.test"
+                    "email": "guilhermeblanco@gmail.com"
                 },
                 {
                     "name": "Roman Borschel",
@@ -1401,11 +1401,11 @@
                 },
                 {
                     "name": "Jonathan Wage",
-                    "email": "contributor@example.test"
+                    "email": "jonwage@gmail.com"
                 },
                 {
                     "name": "Johannes Schmitt",
-                    "email": "contributor@example.test"
+                    "email": "schmittjoh@gmail.com"
                 }
             ],
             "description": "PHP Doctrine Collections library that adds additional functionality on top of PHP arrays.",
@@ -1477,7 +1477,7 @@
             "authors": [
                 {
                     "name": "Guilherme Blanco",
-                    "email": "contributor@example.test"
+                    "email": "guilhermeblanco@gmail.com"
                 },
                 {
                     "name": "Roman Borschel",
@@ -1489,15 +1489,15 @@
                 },
                 {
                     "name": "Jonathan Wage",
-                    "email": "contributor@example.test"
+                    "email": "jonwage@gmail.com"
                 },
                 {
                     "name": "Johannes Schmitt",
-                    "email": "contributor@example.test"
+                    "email": "schmittjoh@gmail.com"
                 },
                 {
                     "name": "Marco Pivetta",
-                    "email": "contributor@example.test"
+                    "email": "ocramius@gmail.com"
                 }
             ],
             "description": "PHP Doctrine Common project is a library that provides additional functionality that other Doctrine projects depend on such as better reflection support, proxies and much more.",
@@ -1576,7 +1576,7 @@
             "authors": [
                 {
                     "name": "Guilherme Blanco",
-                    "email": "contributor@example.test"
+                    "email": "guilhermeblanco@gmail.com"
                 },
                 {
                     "name": "Roman Borschel",
@@ -1588,7 +1588,7 @@
                 },
                 {
                     "name": "Jonathan Wage",
-                    "email": "contributor@example.test"
+                    "email": "jonwage@gmail.com"
                 }
             ],
             "description": "Powerful PHP database abstraction layer (DBAL) with many features for database schema introspection and management.",
@@ -1930,7 +1930,7 @@
             "authors": [
                 {
                     "name": "Guilherme Blanco",
-                    "email": "contributor@example.test"
+                    "email": "guilhermeblanco@gmail.com"
                 },
                 {
                     "name": "Roman Borschel",
@@ -1942,15 +1942,15 @@
                 },
                 {
                     "name": "Jonathan Wage",
-                    "email": "contributor@example.test"
+                    "email": "jonwage@gmail.com"
                 },
                 {
                     "name": "Johannes Schmitt",
-                    "email": "contributor@example.test"
+                    "email": "schmittjoh@gmail.com"
                 },
                 {
                     "name": "Marco Pivetta",
-                    "email": "contributor@example.test"
+                    "email": "ocramius@gmail.com"
                 }
             ],
             "description": "The Doctrine Event Manager is a simple PHP event system that was built to be used with the various Doctrine projects.",
@@ -2019,7 +2019,7 @@
             "authors": [
                 {
                     "name": "Guilherme Blanco",
-                    "email": "contributor@example.test"
+                    "email": "guilhermeblanco@gmail.com"
                 },
                 {
                     "name": "Roman Borschel",
@@ -2031,11 +2031,11 @@
                 },
                 {
                     "name": "Jonathan Wage",
-                    "email": "contributor@example.test"
+                    "email": "jonwage@gmail.com"
                 },
                 {
                     "name": "Johannes Schmitt",
-                    "email": "contributor@example.test"
+                    "email": "schmittjoh@gmail.com"
                 }
             ],
             "description": "PHP Doctrine Inflector is a small library that can perform string manipulations with regard to upper/lowercase and singular/plural forms of words.",
@@ -2111,7 +2111,7 @@
             "authors": [
                 {
                     "name": "Marco Pivetta",
-                    "email": "contributor@example.test",
+                    "email": "ocramius@gmail.com",
                     "homepage": "https://ocramius.github.io/"
                 }
             ],
@@ -2176,7 +2176,7 @@
             "authors": [
                 {
                     "name": "Guilherme Blanco",
-                    "email": "contributor@example.test"
+                    "email": "guilhermeblanco@gmail.com"
                 },
                 {
                     "name": "Roman Borschel",
@@ -2184,7 +2184,7 @@
                 },
                 {
                     "name": "Johannes Schmitt",
-                    "email": "contributor@example.test"
+                    "email": "schmittjoh@gmail.com"
                 }
             ],
             "description": "PHP Doctrine Lexer parser library that can be used in Top-Down, Recursive Descent Parsers.",
@@ -2285,7 +2285,7 @@
                 },
                 {
                     "name": "Jonathan Wage",
-                    "email": "contributor@example.test"
+                    "email": "jonwage@gmail.com"
                 },
                 {
                     "name": "Michael Simonson",
@@ -2378,7 +2378,7 @@
             "authors": [
                 {
                     "name": "Guilherme Blanco",
-                    "email": "contributor@example.test"
+                    "email": "guilhermeblanco@gmail.com"
                 },
                 {
                     "name": "Roman Borschel",
@@ -2390,11 +2390,11 @@
                 },
                 {
                     "name": "Jonathan Wage",
-                    "email": "contributor@example.test"
+                    "email": "jonwage@gmail.com"
                 },
                 {
                     "name": "Marco Pivetta",
-                    "email": "contributor@example.test"
+                    "email": "ocramius@gmail.com"
                 }
             ],
             "description": "Object-Relational-Mapper for PHP",
@@ -2451,7 +2451,7 @@
             "authors": [
                 {
                     "name": "Guilherme Blanco",
-                    "email": "contributor@example.test"
+                    "email": "guilhermeblanco@gmail.com"
                 },
                 {
                     "name": "Roman Borschel",
@@ -2463,15 +2463,15 @@
                 },
                 {
                     "name": "Jonathan Wage",
-                    "email": "contributor@example.test"
+                    "email": "jonwage@gmail.com"
                 },
                 {
                     "name": "Johannes Schmitt",
-                    "email": "contributor@example.test"
+                    "email": "schmittjoh@gmail.com"
                 },
                 {
                     "name": "Marco Pivetta",
-                    "email": "contributor@example.test"
+                    "email": "ocramius@gmail.com"
                 }
             ],
             "description": "The Doctrine Persistence project is a set of shared interfaces and functionality that the different Doctrine object mappers share.",
@@ -2941,7 +2941,7 @@
             "authors": [
                 {
                     "name": "Luís Cobucci",
-                    "email": "contributor@example.test",
+                    "email": "lcobucci@gmail.com",
                     "role": "Developer"
                 }
             ],
@@ -3047,7 +3047,7 @@
                 },
                 {
                     "name": "Robin Chalas",
-                    "email": "contributor@example.test",
+                    "email": "robin.chalas@gmail.com",
                     "homepage": "https://github.com/chalasr"
                 },
                 {
@@ -3117,7 +3117,7 @@
             "authors": [
                 {
                     "name": "Marcus Jaschen",
-                    "email": "contributor@example.test",
+                    "email": "mjaschen@gmail.com",
                     "homepage": "https://www.marcusjaschen.de/"
                 }
             ],
@@ -3149,7 +3149,7 @@
             ],
             "support": {
                 "docs": "https://phpgeo.marcusjaschen.de/Installation.html",
-                "email": "contributor@example.test",
+                "email": "mjaschen@gmail.com",
                 "issues": "https://github.com/mjaschen/phpgeo/issues",
                 "source": "https://github.com/mjaschen/phpgeo/tree/6.0.4"
             },
@@ -5385,7 +5385,7 @@
             "authors": [
                 {
                     "name": "Fabien Potencier",
-                    "email": "contributor@example.test"
+                    "email": "fabien.potencier@gmail.com"
                 }
             ],
             "description": "Composer plugin for Symfony",
@@ -6100,7 +6100,7 @@
             "authors": [
                 {
                     "name": "Bernhard Schussek",
-                    "email": "contributor@example.test"
+                    "email": "bschussek@gmail.com"
                 },
                 {
                     "name": "Eriksen Costa",
@@ -6294,7 +6294,7 @@
             "authors": [
                 {
                     "name": "Samuel Roze",
-                    "email": "contributor@example.test"
+                    "email": "samuel.roze@gmail.com"
                 },
                 {
                     "name": "Symfony Community",
@@ -6773,7 +6773,7 @@
             "authors": [
                 {
                     "name": "Robin Chalas",
-                    "email": "contributor@example.test"
+                    "email": "robin.chalas@gmail.com"
                 },
                 {
                     "name": "Symfony Community",
@@ -7835,7 +7835,7 @@
             "authors": [
                 {
                     "name": "Kévin Dunglas",
-                    "email": "contributor@example.test"
+                    "email": "dunglas@gmail.com"
                 },
                 {
                     "name": "Symfony Community",
@@ -9267,11 +9267,11 @@
             "authors": [
                 {
                     "name": "Mathias Arlaud",
-                    "email": "contributor@example.test"
+                    "email": "mathias.arlaud@gmail.com"
                 },
                 {
                     "name": "Baptiste LEDUC",
-                    "email": "contributor@example.test"
+                    "email": "baptiste.leduc@gmail.com"
                 },
                 {
                     "name": "Symfony Community",
@@ -9892,7 +9892,7 @@
             "authors": [
                 {
                     "name": "Kévin Dunglas",
-                    "email": "contributor@example.test"
+                    "email": "dunglas@gmail.com"
                 },
                 {
                     "name": "Symfony Community",
@@ -10281,11 +10281,11 @@
             "authors": [
                 {
                     "name": "Bernhard Schussek",
-                    "email": "contributor@example.test"
+                    "email": "bschussek@gmail.com"
                 },
                 {
                     "name": "Woody Gilk",
-                    "email": "contributor@example.test"
+                    "email": "woody.gilk@gmail.com"
                 }
             ],
             "description": "Assertions to validate method input/output with nice error messages.",
@@ -11066,7 +11066,7 @@
             "authors": [
                 {
                     "name": "Daniel Lowrey",
-                    "email": "contributor@example.test"
+                    "email": "rdlowrey@gmail.com"
                 },
                 {
                     "name": "Aaron Piotrowski",
@@ -11482,7 +11482,7 @@
             "authors": [
                 {
                     "name": "Jonathan Wage",
-                    "email": "contributor@example.test"
+                    "email": "jonwage@gmail.com"
                 }
             ],
             "description": "Data Fixtures for all Doctrine Object Managers",
@@ -11817,7 +11817,7 @@
             "authors": [
                 {
                     "name": "Théo FIDRY",
-                    "email": "contributor@example.test"
+                    "email": "theo.fidry@gmail.com"
                 }
             ],
             "description": "Tiny utility to get the number of CPU cores.",
@@ -11919,7 +11919,7 @@
                 },
                 {
                     "name": "Dariusz Rumiński",
-                    "email": "contributor@example.test"
+                    "email": "dariusz.ruminski@gmail.com"
                 }
             ],
             "description": "A tool to automatically fix PHP code style",
@@ -11985,7 +11985,7 @@
                 },
                 {
                     "name": "Julien Didier",
-                    "email": "contributor@example.test",
+                    "email": "genzo.wm@gmail.com",
                     "homepage": "https://github.com/juliendidier"
                 },
                 {
@@ -11995,7 +11995,7 @@
                 },
                 {
                     "name": "Alexandre Salomé",
-                    "email": "contributor@example.test",
+                    "email": "alexandre.salome@gmail.com",
                     "homepage": "https://github.com/alexandresalome"
                 }
             ],
@@ -12185,7 +12185,7 @@
             "authors": [
                 {
                     "name": "Ignace Nyamagana Butera",
-                    "email": "contributor@example.test",
+                    "email": "nyamsprod@gmail.com",
                     "homepage": "https://nyamsprod.com"
                 }
             ],
@@ -12274,7 +12274,7 @@
             "authors": [
                 {
                     "name": "Ignace Nyamagana Butera",
-                    "email": "contributor@example.test",
+                    "email": "nyamsprod@gmail.com",
                     "homepage": "https://nyamsprod.com"
                 }
             ],
@@ -12352,7 +12352,7 @@
             "authors": [
                 {
                     "name": "Matt Butcher",
-                    "email": "contributor@example.test"
+                    "email": "technosophos@gmail.com"
                 },
                 {
                     "name": "Matt Farina",
@@ -12360,7 +12360,7 @@
                 },
                 {
                     "name": "Asmir Mustafic",
-                    "email": "contributor@example.test"
+                    "email": "goetas@gmail.com"
                 }
             ],
             "description": "An HTML5 parser and serializer.",
@@ -12536,7 +12536,7 @@
             "authors": [
                 {
                     "name": "Ondřej Machulda",
-                    "email": "contributor@example.test"
+                    "email": "ondrej.machulda@gmail.com"
                 }
             ],
             "description": "Detect continuous integration environment and provide unified access to properties of current build",
@@ -13505,12 +13505,12 @@
                 },
                 {
                     "name": "Jan Sorgalla",
-                    "email": "contributor@example.test",
+                    "email": "jsorgalla@gmail.com",
                     "homepage": "https://sorgalla.com/"
                 },
                 {
                     "name": "Chris Boden",
-                    "email": "contributor@example.test",
+                    "email": "cboden@gmail.com",
                     "homepage": "https://cboden.dev/"
                 }
             ],
@@ -13581,12 +13581,12 @@
                 },
                 {
                     "name": "Jan Sorgalla",
-                    "email": "contributor@example.test",
+                    "email": "jsorgalla@gmail.com",
                     "homepage": "https://sorgalla.com/"
                 },
                 {
                     "name": "Chris Boden",
-                    "email": "contributor@example.test",
+                    "email": "cboden@gmail.com",
                     "homepage": "https://cboden.dev/"
                 }
             ],
@@ -13656,12 +13656,12 @@
                 },
                 {
                     "name": "Jan Sorgalla",
-                    "email": "contributor@example.test",
+                    "email": "jsorgalla@gmail.com",
                     "homepage": "https://sorgalla.com/"
                 },
                 {
                     "name": "Chris Boden",
-                    "email": "contributor@example.test",
+                    "email": "cboden@gmail.com",
                     "homepage": "https://cboden.dev/"
                 }
             ],
@@ -13730,12 +13730,12 @@
                 },
                 {
                     "name": "Jan Sorgalla",
-                    "email": "contributor@example.test",
+                    "email": "jsorgalla@gmail.com",
                     "homepage": "https://sorgalla.com/"
                 },
                 {
                     "name": "Chris Boden",
-                    "email": "contributor@example.test",
+                    "email": "cboden@gmail.com",
                     "homepage": "https://cboden.dev/"
                 }
             ],
@@ -13793,7 +13793,7 @@
             "authors": [
                 {
                     "name": "Jan Sorgalla",
-                    "email": "contributor@example.test",
+                    "email": "jsorgalla@gmail.com",
                     "homepage": "https://sorgalla.com/"
                 },
                 {
@@ -13808,7 +13808,7 @@
                 },
                 {
                     "name": "Chris Boden",
-                    "email": "contributor@example.test",
+                    "email": "cboden@gmail.com",
                     "homepage": "https://cboden.dev/"
                 }
             ],
@@ -13880,12 +13880,12 @@
                 },
                 {
                     "name": "Jan Sorgalla",
-                    "email": "contributor@example.test",
+                    "email": "jsorgalla@gmail.com",
                     "homepage": "https://sorgalla.com/"
                 },
                 {
                     "name": "Chris Boden",
-                    "email": "contributor@example.test",
+                    "email": "cboden@gmail.com",
                     "homepage": "https://cboden.dev/"
                 }
             ],
@@ -13955,12 +13955,12 @@
                 },
                 {
                     "name": "Jan Sorgalla",
-                    "email": "contributor@example.test",
+                    "email": "jsorgalla@gmail.com",
                     "homepage": "https://sorgalla.com/"
                 },
                 {
                     "name": "Chris Boden",
-                    "email": "contributor@example.test",
+                    "email": "cboden@gmail.com",
                     "homepage": "https://cboden.dev/"
                 }
             ],
@@ -14032,7 +14032,7 @@
                 },
                 {
                     "name": "Cees-Jan Kiewiet",
-                    "email": "contributor@example.test"
+                    "email": "ceesjank@gmail.com"
                 },
                 {
                     "name": "Christian Lück",
@@ -14177,7 +14177,7 @@
                 },
                 {
                     "name": "Jeff Welch",
-                    "email": "contributor@example.test"
+                    "email": "whatthejeff@gmail.com"
                 },
                 {
                     "name": "Volker Dusch",
@@ -14489,7 +14489,7 @@
                 },
                 {
                     "name": "Jeff Welch",
-                    "email": "contributor@example.test"
+                    "email": "whatthejeff@gmail.com"
                 },
                 {
                     "name": "Volker Dusch",
@@ -14501,7 +14501,7 @@
                 },
                 {
                     "name": "Bernhard Schussek",
-                    "email": "contributor@example.test"
+                    "email": "bschussek@gmail.com"
                 }
             ],
             "description": "Provides the functionality to export PHP variables for visualization",
@@ -14996,7 +14996,7 @@
                 },
                 {
                     "name": "Jeff Welch",
-                    "email": "contributor@example.test"
+                    "email": "whatthejeff@gmail.com"
                 },
                 {
                     "name": "Adam Harvey",
@@ -16011,7 +16011,7 @@
             "authors": [
                 {
                     "name": "Kevin Bond",
-                    "email": "contributor@example.test"
+                    "email": "kevinbond@gmail.com"
                 }
             ],
             "description": "Standalone, lightweight, framework agnostic, test assertion library.",
@@ -16131,11 +16131,11 @@
             "authors": [
                 {
                     "name": "Kevin Bond",
-                    "email": "contributor@example.test"
+                    "email": "kevinbond@gmail.com"
                 },
                 {
                     "name": "Nicolas PHILIPPE",
-                    "email": "contributor@example.test"
+                    "email": "nikophil@gmail.com"
                 }
             ],
             "description": "A model factory library for creating expressive, auto-completable, on-demand dev/test fixtures with Symfony and Doctrine.",

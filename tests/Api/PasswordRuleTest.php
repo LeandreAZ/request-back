@@ -37,7 +37,7 @@ class PasswordRuleTest extends WebTestCase
 
         $this->assertResponseStatusCodeSame(422);
         $this->assertPasswordViolation($data);
-        UserFactory::assert()->notExists(['email' => 'contributor@example.test']);
+        UserFactory::assert()->notExists(['email' => 'nouveau@example.test']);
     }
 
     public function testSignUpAcceptsValidPassword(): void
@@ -46,14 +46,14 @@ class PasswordRuleTest extends WebTestCase
         $this->json($client, 'POST', '/api/users', $this->signUp('PlayerQuest2026!'));
 
         $this->assertResponseStatusCodeSame(201);
-        UserFactory::assert()->exists(['email' => 'contributor@example.test']);
+        UserFactory::assert()->exists(['email' => 'nouveau@example.test']);
     }
 
     public function testProfileUpdateRefusesWeakPassword(): void
     {
         $client = static::createClient();
-        UserFactory::createOne(['email' => 'contributor@example.test']);
-        $token = $this->login($client, 'contributor@example.test', UserFactory::DEFAULT_PASSWORD);
+        UserFactory::createOne(['email' => 'joueur@example.test']);
+        $token = $this->login($client, 'joueur@example.test', UserFactory::DEFAULT_PASSWORD);
 
         $data = $this->json($client, 'PATCH', '/api/me', ['plainPassword' => 'court'], $token);
 
@@ -65,9 +65,9 @@ class PasswordRuleTest extends WebTestCase
     {
         $client = static::createClient();
         // compte créé avant la règle : son ancien mot de passe doit continuer à fonctionner
-        UserFactory::createOne(['email' => 'contributor@example.test', 'password' => 'ancien']);
+        UserFactory::createOne(['email' => 'ancien@example.test', 'password' => 'ancien']);
 
-        $this->assertNotEmpty($this->login($client, 'contributor@example.test', 'ancien'));
+        $this->assertNotEmpty($this->login($client, 'ancien@example.test', 'ancien'));
     }
 
     /**
@@ -76,9 +76,9 @@ class PasswordRuleTest extends WebTestCase
     private function signUp(string $password): array
     {
         return [
-            'email' => 'contributor@example.test',
-            'firstName' => 'Demo',
-            'lastName' => 'Demo',
+            'email' => 'nouveau@example.test',
+            'firstName' => 'Nina',
+            'lastName' => 'Durand',
             'plainPassword' => $password,
         ];
     }

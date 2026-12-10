@@ -26,7 +26,7 @@ services:
   front:
     profiles: [full]
     build:
-      context: ${FRONT_PATH:-../sae5-01-front}
+      context: ${FRONT_PATH:-../request-front}
     depends_on:
       - app
     ports:

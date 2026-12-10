@@ -17,7 +17,7 @@ class FirstLoginRoleTest extends WebTestCase
     use Factories;
     use ResetDatabase;
 
-    private const EMAIL = 'contributor@example.test';
+    private const EMAIL = 'joueur@example.test';
 
     private KernelBrowser $client;
 

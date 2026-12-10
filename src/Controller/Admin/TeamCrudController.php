@@ -204,7 +204,7 @@ class TeamCrudController extends AbstractCrudController
     /** @return list<User> */
     private function designers(): array
     {
-        $users = $this->userRepository->findBy([], ['lastName' => 'Demo', 'firstName' => 'Demo']);
+        $users = $this->userRepository->findBy([], ['lastName' => 'ASC', 'firstName' => 'ASC']);
 
         return array_values(array_filter(
             $users,

@@ -16,7 +16,7 @@ class SignUpRolesTest extends WebTestCase
     use Factories;
     use ResetDatabase;
 
-    private const EMAIL = 'contributor@example.test';
+    private const EMAIL = 'nouveau@example.test';
     private const PASSWORD = 'PlayerQuest2026!';
 
     private KernelBrowser $client;
@@ -68,8 +68,8 @@ class SignUpRolesTest extends WebTestCase
             'HTTP_ACCEPT' => 'application/ld+json',
         ], content: json_encode([
             'email' => self::EMAIL,
-            'firstName' => 'Demo',
-            'lastName' => 'Demo',
+            'firstName' => 'Nina',
+            'lastName' => 'Durand',
             'plainPassword' => self::PASSWORD,
             ...$extra,
         ], \JSON_THROW_ON_ERROR));

@@ -32,7 +32,7 @@ class MyParticipationsCrewTest extends WebTestCase
     protected function setUp(): void
     {
         $this->client = static::createClient();
-        $this->player = UserFactory::createOne(['email' => 'contributor@example.test']);
+        $this->player = UserFactory::createOne(['email' => 'joueur@example.test']);
     }
 
     /**

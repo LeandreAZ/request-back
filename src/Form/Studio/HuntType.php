@@ -36,12 +36,12 @@ class HuntType extends AbstractType
         $builder
             ->add('label', TextType::class, [
                 'label' => 'Nom de la chasse',
-                'attr' => ['placeholder' => 'Chasse du bâtiment M', 'maxlength' => 50],
+                'attr' => ['placeholder' => 'Chasse du pavillon', 'maxlength' => 50],
             ])
             ->add('description', TextareaType::class, [
                 'label' => 'Description',
                 'required' => false,
-                'attr' => ['rows' => 3, 'placeholder' => 'Parcours en quatre étapes dans le bâtiment M', 'maxlength' => 255],
+                'attr' => ['rows' => 3, 'placeholder' => 'Parcours en quatre étapes dans le pavillon', 'maxlength' => 255],
             ])
             ->add('difficulty', EnumType::class, [
                 'class' => HuntDifficulty::class,

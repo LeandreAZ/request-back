@@ -32,9 +32,9 @@ final class UserFactory extends PersistentObjectFactory
         $firstName = mb_substr(self::faker()->firstName(), 0, 50);
         $lastName = mb_substr(self::faker()->lastName(), 0, 50);
 
-        // contributor@example.test : réaliste et unique grâce au suffixe numérique
+        // prenom.nom42@example.test : réaliste et unique grâce au suffixe numérique
         $email = sprintf(
-            '%contributor@example.test',
+            '%s.%s%d@example.test',
             u($firstName)->ascii()->lower()->replaceMatches('/[^a-z]/', ''),
             u($lastName)->ascii()->lower()->replaceMatches('/[^a-z]/', ''),
             self::faker()->unique()->numberBetween(1, 99999)

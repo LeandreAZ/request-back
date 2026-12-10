@@ -23,7 +23,7 @@ final class UserTeamHuntStory extends Story
     }
 
     /**
-     * données non factices : valeurs imposées par le dossier d'analyse.
+     * Données fictives de démonstration.
      *  un compte par rôle (participant, concepteur, administrateur)
      *  une chasse indisponible (huntNoel) qui ne doit pas apparaître aux participants
      *  claire et hugo appartiennent à l'équipe M.
@@ -32,62 +32,62 @@ final class UserTeamHuntStory extends Story
     private function buildNonFakeData(): void
     {
         $claire = UserFactory::new()->designer()->create([
-            'lastName' => 'Demo',
-            'firstName' => 'Demo',
-            'email' => 'contributor@example.test',
-            'password' => 'DesignQuest2026!',
-            'image' => '/images/users/1.jpg',
+            'lastName' => 'Démo',
+            'firstName' => 'Ari',
+            'email' => 'designer.one@example.test',
+            'password' => 'DemoDesign-Local42!',
+            'image' => null,
             'createdAt' => new \DateTimeImmutable('2026-09-01 09:00:00'),
         ]);
         $hugo = UserFactory::new()->designer()->create([
-            'lastName' => 'Demo',
-            'firstName' => 'Demo',
-            'email' => 'contributor@example.test',
-            'password' => 'DesignQuest2026!',
+            'lastName' => 'Démo',
+            'firstName' => 'Noa',
+            'email' => 'designer.two@example.test',
+            'password' => 'DemoDesign-Local42!',
             'image' => null,
             'createdAt' => new \DateTimeImmutable('2026-09-01 09:10:00'),
         ]);
         $nadia = UserFactory::new()->admin()->create([
-            'lastName' => 'Demo',
-            'firstName' => 'Demo',
-            'email' => 'contributor@example.test',
-            'password' => 'AdminQuest2026!',
-            'image' => '/images/users/3.jpg',
+            'lastName' => 'Démo',
+            'firstName' => 'Sam',
+            'email' => 'admin.demo@example.test',
+            'password' => 'DemoAdmin-Local42!',
+            'image' => null,
             'createdAt' => new \DateTimeImmutable('2026-09-01 09:20:00'),
         ]);
         $lucas = UserFactory::createOne([
-            'lastName' => 'Demo',
-            'firstName' => 'Demo',
-            'email' => 'contributor@example.test',
-            'password' => 'PlayerQuest2026!',
+            'lastName' => 'Démo',
+            'firstName' => 'Alex',
+            'email' => 'player.one@example.test',
+            'password' => 'DemoPlayer-Local42!',
             'image' => null,
             'createdAt' => new \DateTimeImmutable('2026-09-05 11:00:00'),
         ]);
         $emma = UserFactory::createOne([
-            'lastName' => 'Demo',
-            'firstName' => 'Demo',
-            'email' => 'contributor@example.test',
-            'password' => 'PlayerQuest2026!',
-            'image' => '/images/users/5.jpg',
+            'lastName' => 'Démo',
+            'firstName' => 'Lou',
+            'email' => 'player.two@example.test',
+            'password' => 'DemoPlayer-Local42!',
+            'image' => null,
             'createdAt' => new \DateTimeImmutable('2026-09-05 11:30:00'),
         ]);
         $thomas = UserFactory::createOne([
-            'lastName' => 'Demo',
-            'firstName' => 'Demo',
-            'email' => 'contributor@example.test',
-            'password' => 'PlayerQuest2026!',
+            'lastName' => 'Démo',
+            'firstName' => 'Camille',
+            'email' => 'player.three@example.test',
+            'password' => 'DemoPlayer-Local42!',
             'image' => null,
             'createdAt' => new \DateTimeImmutable('2026-09-06 08:45:00'),
         ]);
         $teamM = TeamFactory::createOne([
-            'label' => 'Équipe Bâtiment M',
+            'label' => 'Équipe Pavillon',
             'founder' => $claire,
-            'password' => 'TeamQuest2026!',
+            'password' => 'DemoTeam-Local42!',
         ]);
         $teamCroixRouge = TeamFactory::createOne([
-            'label' => 'Équipe Croix-Rouge',
+            'label' => 'Équipe du Jardin',
             'founder' => $nadia,
-            'password' => 'TeamQuest2026!',
+            'password' => 'DemoTeam-Local42!',
         ]);
         BelongFactory::createOne(['participant' => $claire, 'team' => $teamM]);
         BelongFactory::createOne(['participant' => $hugo, 'team' => $teamM]);
@@ -96,20 +96,20 @@ final class UserTeamHuntStory extends Story
         $crewExplorateurs = CrewFactory::createOne([
             'label' => 'Les Explorateurs',
             'founder' => $lucas,
-            'password' => 'CrewQuest2026!',
+            'password' => 'DemoCrew-Local42!',
         ]);
         $crewCurieux = CrewFactory::createOne([
             'label' => 'Les Curieux',
             'founder' => $thomas,
-            'password' => 'CrewQuest2026!',
+            'password' => 'DemoCrew-Local42!',
         ]);
         JoinFactory::createOne(['participant' => $lucas, 'crew' => $crewExplorateurs]);
         JoinFactory::createOne(['participant' => $emma, 'crew' => $crewExplorateurs]);
         JoinFactory::createOne(['participant' => $thomas, 'crew' => $crewCurieux]);
 
         $huntM = HuntFactory::createOne([
-            'label' => 'Chasse du bâtiment M',
-            'description' => 'Parcours en quatre étapes dans le bâtiment M',
+            'label' => 'Chasse du pavillon',
+            'description' => 'Parcours en quatre étapes dans le pavillon',
             'difficulty' => HuntDifficulty::MEDIUM,
             'duration' => 45 * 60,
             'dateStart' => new \DateTimeImmutable('2026-09-15 08:00:00'),
@@ -122,8 +122,8 @@ final class UserTeamHuntStory extends Story
             'password' => null,
         ]);
         $huntCroixRouge = HuntFactory::createOne([
-            'label' => 'Parcours Croix-Rouge',
-            'description' => 'Découverte du campus Croix-Rouge',
+            'label' => 'Parcours du Jardin',
+            'description' => 'Découverte du jardin de démonstration',
             'difficulty' => HuntDifficulty::EASY,
             'duration' => 20 * 60,
             'dateStart' => new \DateTimeImmutable('2026-09-10 08:00:00'),
@@ -147,7 +147,7 @@ final class UserTeamHuntStory extends Story
             // privée et en équipe : une équipe compte au plus 5 joueurs
             'isIndividual' => false,
             'nbMaxParticipants' => 5,
-            'password' => 'Noel2026!',
+            'password' => 'DemoHunt-Local42!',
         ]);
         // publique, en équipe et en cours : une équipe compte au plus 4 joueurs
         $huntCentreVille = HuntFactory::createOne([

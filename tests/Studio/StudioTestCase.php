@@ -27,7 +27,7 @@ abstract class StudioTestCase extends WebTestCase
         $this->client = static::createClient();
     }
 
-    protected function designer(string $email = 'contributor@example.test'): User
+    protected function designer(string $email = 'concepteur@example.test'): User
     {
         return UserFactory::new()->designer()->create(['email' => $email]);
     }

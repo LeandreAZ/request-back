@@ -1,5 +1,5 @@
 {
-    "name": "contributor/sae5-01-back",
+    "name": "request/backend",
     "description": "Application de chasses au trésor Re'Quest, partie back-end et API",
     "type": "project",
     "license": "proprietary",
@@ -7,7 +7,7 @@
     "prefer-stable": true,
     "authors": [
         {
-            "name": "contributor"
+            "name": "Antoine Barthélémy"
         },
         {
             "name": "Simisola Agbe"

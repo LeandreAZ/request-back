@@ -55,7 +55,7 @@ class FaqPageTest extends StudioTestCase
     public function testStudioPagesLinkToTheFaq(): void
     {
         $me = $this->designer();
-        $this->teamOf('Équipe Bâtiment M', $me);
+        $this->teamOf('Équipe Pavillon', $me);
         $this->loginAs($me);
 
         $crawler = $this->client->request('GET', '/studio/teams');

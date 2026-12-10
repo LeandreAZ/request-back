@@ -88,13 +88,13 @@ class CrewLockTest extends WebTestCase
             'dateEnd' => new \DateTimeImmutable('+1 day'),
         ]);
 
-        $founder = UserFactory::createOne(['email' => 'contributor@example.test']);
+        $founder = UserFactory::createOne(['email' => 'fondateur@example.test']);
         $this->member = UserFactory::createOne();
         $crew = $this->addCrew($label, $founder);
         JoinFactory::createOne(['crew' => $crew, 'participant' => $this->member]);
 
         $this->client->request('POST', '/api/login', server: ['CONTENT_TYPE' => 'application/json'], content: json_encode([
-            'email' => 'contributor@example.test',
+            'email' => 'fondateur@example.test',
             'password' => UserFactory::DEFAULT_PASSWORD,
         ], \JSON_THROW_ON_ERROR));
         $this->token = json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR)['token'];
